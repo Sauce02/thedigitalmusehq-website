@@ -1,0 +1,18 @@
+---
+// A 3D book built in CSS from the real cover image, so it updates if the cover changes.
+interface Props { src: string; alt: string; width?: number; tilt?: number; eager?: boolean; class?: string }
+const { src, alt, width = 300, tilt = -18, eager = false, class: cls } = Astro.props;
+---
+<figure class:list={['book', cls]} style={`--w:${width}px;--tilt:${tilt}deg`}>
+  <div class="obj">
+    <img src={src} alt={alt} width="900" height="1273" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+    <span class="spine" aria-hidden="true"></span>
+  </div>
+</figure>
+<style>
+  .book { margin: 0; width: min(var(--w), 100%); perspective: 1600px; }
+  .obj { position: relative; aspect-ratio: 900 / 1273; transform: rotateY(var(--tilt)) rotateX(2deg); transform-style: preserve-3d; transition: transform 400ms var(--ease); }
+  .book:hover .obj { transform: rotateY(calc(var(--tilt) * 0.6)) rotateX(1deg); }
+  img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 2px 4px 4px 2px; box-shadow: 4px 3px 0 -1px #eef1f5, 5px 4px 0 -1px #c9cfd8, 8px 6px 0 -2px #eef1f5, 9px 7px 0 -2px #c9cfd8, 0 28px 48px -16px rgba(10,18,30,.5); transform: translateZ(8px); }
+  .spine { position: absolute; top: 0; bottom: 0; left: 0; width: 6%; background: rgba(0,0,0,.18); transform: translateZ(9px); border-radius: 2px 0 0 2px; }
+</style>

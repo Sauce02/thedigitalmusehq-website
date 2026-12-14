@@ -1,0 +1,376 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import BookMockup from '../components/BookMockup.astro';
+import CollectionCard from '../components/CollectionCard.astro';
+import Price from '../components/Price.astro';
+import BuyButton from '../components/BuyButton.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import Testimonial from '../components/Testimonial.astro';
+import Icon from '../components/Icon.astro';
+import { collections } from '../data/collections';
+import { testimonials } from '../data/testimonials';
+import { site } from '../data/site';
+
+const products = (await getCollection('products')).filter((p) => p.data.status !== 'draft');
+const complete = products.find((p) => p.id === 'remote-work-playbook-2027-complete')!;
+const starter = products.find((p) => p.id === 'remote-work-playbook-2027-starter')!;
+const c = complete.data;
+const s = starter.data;
+const [lead, ...rest] = collections;
+
+const offers = [
+  'Digital guides and playbooks',
+  'Career development resources',
+  'AI tools and productivity resources',
+  'Professional templates',
+  'Business and income-building resources',
+  'Practical workbooks and learning materials',
+];
+
+const reasons = [
+  { t: 'Practical, actionable resources', d: 'Every guide ends in something you do: a CV you rewrite, a list you build, a message you send. Exercises and trackers come with it.' },
+  { t: 'Carefully organised information', d: 'Facts are dated and labelled as verified, estimate, recommendation or illustrative, so you know what you can rely on and what to check.' },
+  { t: 'Modern tools and technology', d: 'AI prompts, spreadsheet trackers and templates you can open in Word, Excel, Google Docs or Sheets, built for how people work now.' },
+  { t: 'Made for real-world implementation', d: 'Written for people in different countries, with country notes on getting paid, staying legal and avoiding scams.' },
+  { t: 'A growing library', d: 'The Remote Work Playbook is the first title. AI productivity, business and template collections are being prepared, each labelled until it is ready.' },
+];
+
+const steps = [
+  { t: 'Discover', d: 'Find the resources that match your goals. Compare editions and see exactly what is inside before you pay.' },
+  { t: 'Access', d: 'Pay through a secure checkout and receive your download link by email straight away.' },
+  { t: 'Implement', d: 'Work through the guides, fill in the templates and track your progress with the tools.' },
+];
+
+const expect = [
+  { t: 'Facts with dates and sources', d: 'Platform rules, prices and laws change. Our guides date each fact and point you to the official source.' },
+  { t: 'Files you can edit', d: 'Templates, workbooks and trackers come as Word and Excel files you can fill in, not locked PDFs.' },
+  { t: 'Honest about results', d: 'Our resources are educational. They give you a method and tools; they do not promise jobs, clients or income.' },
+  { t: 'Help when you need it', d: `Questions about a download, access or a refund go to ${site.email.support}.` },
+  { t: 'A 14-day refund policy', d: 'If a resource is not right for you, ask for a refund within 14 days of purchase.' },
+];
+
+const figures = [
+  { n: '208', l: 'pages in the Complete Edition' },
+  { n: '12', l: 'career guides, each in 22 parts' },
+  { n: '150', l: 'AI prompts for job search and client work' },
+  { n: '20', l: 'editable Word and Excel files' },
+];
+
+const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
+---
+<Base
+  title="The Digital Muse: practical digital resources for careers, AI and income"
+  fullTitle
+  description="Practical digital guides, templates and tools to build skills, advance your career, work smarter with AI and create income. Home of The Remote Work Playbook 2027."
+  jsonLd={[websiteLd]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Your next opportunity starts with the right <span class="route">resources.</span></h1>
+      <p class="lede">Discover practical digital products, intelligent tools and expertly organised resources designed to help you build skills, advance your career, work smarter and create new opportunities.</p>
+      <div class="ctas">
+        <a class="btn" href="/shop/">Explore our products</a>
+        <a class="btn ghost" href="/about/">Discover The Digital Muse</a>
+      </div>
+    </div>
+    <div class="hero-stage dark" aria-label="The Remote Work Playbook 2027">
+      <div class="stage-inner">
+        <BookMockup src={s.cover.small} alt={s.cover.alt} width={210} tilt={-24} class="b-starter" />
+        <BookMockup src={c.cover.src} alt={c.cover.alt} width={330} tilt={-16} eager class="b-complete" />
+        <figure class="page-card">
+          <img src="/images/previews/rwp27-complete-p49.webp" alt="" width="820" height="1161" loading="eager" />
+        </figure>
+      </div>
+      <p class="stage-cap">
+        <span>New: <a href="/products/remote-work-playbook-2027-complete/">The Remote Work Playbook 2027</a></span>
+        <span class="muted">Starter and Complete editions</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="figures" aria-label="The Remote Work Playbook in numbers">
+    <div class="wrap fig-row">
+      {figures.map((f) => <p><span class="fig num">{f.n}</span><span class="fl">{f.l}</span></p>)}
+    </div>
+  </section>
+
+  <!-- Brand introduction -->
+  <section class="band intro">
+    <div class="wrap intro-grid">
+      <div>
+        <h2>A smarter way to learn, work and build.</h2>
+        <p class="lede">The Digital Muse makes useful knowledge accessible and actionable. We turn research, experience and tested methods into resources you can open today and use this week.</p>
+        <p class="muted measure">Each product is organised around a goal, such as getting hired remotely or pricing your services, and gives you the steps, the templates and the tools to reach it.</p>
+      </div>
+      <div class="offers">
+        <h3 class="visually-hidden">What you will find here</h3>
+        <ul>{offers.map((o) => <li>{o}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="band surface" aria-labelledby="col-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="col-h">Explore our collections</h2>
+        <p class="lede">Start with Career &amp; Remote Work. The other collections are in preparation and marked as coming soon.</p>
+      </div>
+      <div class="col-grid">
+        <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
+        {rest.map((x) => <div><CollectionCard c={x} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured product -->
+  <section class="band featured" aria-labelledby="fp-h">
+    <div class="wrap">
+      <div class="fp-top">
+        <div class="fp-visual">
+          <BookMockup src={c.cover.src} alt={c.cover.alt} width={360} tilt={-14} />
+          <div class="thumbs" aria-label="Pages from the book">
+            {c.previews.slice(0, 3).map((p) => (
+              <figure><img src={p.src} alt={p.alt} width="820" height="1161" loading="lazy" /><figcaption class="small muted">{p.caption}</figcaption></figure>
+            ))}
+          </div>
+        </div>
+        <div class="fp-copy">
+          <p class="pub muted">Published by The Digital Muse</p>
+          <h2 id="fp-h">The Remote Work Playbook 2027</h2>
+          <p class="fp-tag">{c.tagline}</p>
+          <p class="lede">A complete guide to building a global career and remote income: international remote jobs, freelancing, consulting, digital products and supplementary work, with the tools to act on each.</p>
+          <h3 class="h-sm">What it helps you do</h3>
+          <ul class="checks">{c.benefits.map((b) => <li><Icon name="check" size={20} />{b}</li>)}</ul>
+        </div>
+      </div>
+
+      <h3 class="ed-h" id="editions">Choose your edition</h3>
+      <div class="editions">
+        <article class="ed ed-complete dark">
+          <div class="ed-head">
+            <h4>{c.edition}</h4>
+            <p class="muted">{c.short}</p>
+          </div>
+          <ul class="ed-list">{c.included.slice(0, 6).map((i) => <li><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></li>)}</ul>
+          <div class="ed-foot">
+            <Price usd={c.price.usd} ngn={c.price.ngn} size="lg" />
+            <BuyButton url={c.checkout.url} provider={c.checkout.provider} label={`Buy the ${c.edition}`} tone="gold" />
+            <a class="link-arrow" href="/products/remote-work-playbook-2027-complete/"><span>Full details and preview pages</span><Icon name="arrow" /></a>
+          </div>
+        </article>
+        <article class="ed ed-starter">
+          <div class="ed-head">
+            <h4>{s.edition}</h4>
+            <p class="muted">{s.short}</p>
+          </div>
+          <ul class="ed-list">{s.included.map((i) => <li><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></li>)}</ul>
+          <div class="ed-foot">
+            <Price usd={s.price.usd} ngn={s.price.ngn} size="lg" />
+            <BuyButton url={s.checkout.url} provider={s.checkout.provider} label={`Buy the ${s.edition}`} />
+            <a class="link-arrow" href="/products/remote-work-playbook-2027-starter/"><span>Full details</span><Icon name="arrow" /></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="fp-bottom">
+        <div>
+          <h3 class="h-sm">Who it is for</h3>
+          <ul class="plain">{c.forWho.map((w) => <li>{w}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="h-sm">Format and delivery</h3>
+          <p>{c.format.summary}</p>
+          <p class="muted">{c.format.delivery} Works with a PDF reader and Word, Excel, Google Docs and Sheets or LibreOffice.</p>
+        </div>
+        <div>
+          <h3 class="h-sm">What it is not</h3>
+          <p class="muted">{c.notFor[0]}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why -->
+  <section class="band surface" aria-labelledby="why-h">
+    <div class="wrap why">
+      <div class="why-head">
+        <h2 id="why-h">Why The Digital Muse?</h2>
+        <p class="lede">Plenty of information is free. What saves time is information that has been checked, put in order and turned into steps.</p>
+      </div>
+      <dl class="why-list">
+        {reasons.map((r) => <div><dt>{r.t}</dt><dd class="muted">{r.d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="band how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <ol class="steps">
+        {steps.map((st, i) => (
+          <li><span class="stn" aria-hidden="true">{i + 1}</span><h3>{st.t}</h3><p class="muted">{st.d}</p></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="band dark join" id="join" aria-labelledby="join-h">
+    <div class="wrap join-grid">
+      <div>
+        <h2 id="join-h">Get more from your next move.</h2>
+        <p class="lede">Join The Digital Muse community and receive useful resources, practical insights and updates on new digital products.</p>
+      </div>
+      <NewsletterForm />
+    </div>
+  </section>
+
+  <!-- Testimonials or expectations -->
+  <section class="band surface" aria-labelledby="exp-h">
+    <div class="wrap">
+      {testimonials.length > 0 ? (
+        <>
+          <h2 id="exp-h">What customers say</h2>
+          <div class="tm-grid">{testimonials.map((t) => <Testimonial {...t} />)}</div>
+        </>
+      ) : (
+        <div class="exp">
+          <div>
+            <h2 id="exp-h">What you can expect</h2>
+            <p class="lede">Our first customer reviews will appear here once buyers share them. Until then, this is what every resource is built to deliver.</p>
+          </div>
+          <dl class="exp-list">
+            {expect.map((e) => <div><dt>{e.t}</dt><dd class="muted">{e.d}</dd></div>)}
+          </dl>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="band final charcoal" aria-labelledby="final-h">
+    <div class="wrap final-in">
+      <h2 id="final-h">Stop waiting for the right opportunity. Start building <span class="route">towards it.</span></h2>
+      <a class="btn gold" href="/shop/">Explore The Digital Muse</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero: copy on the left, the product on a navy stage that runs to the edge */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(820px, calc(100svh - 76px)); }
+  .hero-copy { display: grid; align-content: center; gap: var(--s5); padding: var(--s8) var(--s7) var(--s8) max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); }
+  .hero h1 { max-width: 13ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s2); }
+  .hero-stage { position: relative; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
+  .stage-inner { position: relative; display: grid; place-items: center; padding: var(--s8) var(--s6) var(--s4); }
+  .stage-inner :global(.b-complete) { position: relative; z-index: 2; transform: translateX(-4%); }
+  .stage-inner :global(.b-starter) { position: absolute; z-index: 1; left: 12%; top: 50%; transform: translateY(-30%); }
+  .page-card { position: absolute; z-index: 3; right: 7%; bottom: 10%; width: min(190px, 30%); margin: 0; transform: rotate(4deg); box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); border-radius: 3px; overflow: hidden; background: #fff; }
+  .stage-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding: var(--s4) var(--s6) var(--s5); font-size: 0.9375rem; }
+  .stage-cap a { color: var(--on-dark); font-weight: 700; }
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    .hero-copy { padding: var(--s7) var(--gutter) var(--s7); }
+    .stage-inner { min-height: 440px; }
+  }
+  @media (max-width: 520px) {
+    .stage-inner { min-height: 380px; padding-top: var(--s6); }
+    .stage-inner :global(.b-complete) { width: 220px; }
+    .stage-inner :global(.b-starter) { width: 150px; }
+    .page-card { width: 120px; right: 4%; }
+  }
+
+  .figures { background: var(--navy-2); color: var(--on-dark); }
+  .fig-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding-block: var(--s6); }
+  .fig-row p { display: grid; gap: var(--s2); align-content: start; margin: 0; }
+  .fig { font-family: var(--serif); font-size: var(--step-3); line-height: 1; color: var(--on-dark); }
+  .fl { color: var(--on-dark-muted); font-size: 0.9375rem; max-width: 22ch; }
+  @media (max-width: 720px) { .fig-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
+  .intro-grid h2 { margin-bottom: var(--s5); max-width: 16ch; }
+  .intro-grid .lede { margin-bottom: var(--s4); }
+  .offers ul { list-style: none; margin: 0; padding: 0; counter-reset: none; }
+  .offers li { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; padding-block: var(--s3); }
+  .offers li + li { border-top: 1px solid var(--line); }
+  @media (max-width: 900px) { .intro-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s8); align-items: end; margin-bottom: var(--s7); }
+  @media (max-width: 800px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+  .col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
+  .col-lead { grid-column: 1 / -1; }
+  @media (max-width: 1000px) { .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .col-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .fp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s8); align-items: start; }
+  .fp-visual { display: grid; justify-items: center; gap: var(--s6); position: sticky; top: 110px; }
+  .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); width: 100%; max-width: 420px; }
+  .thumbs figure { margin: 0; display: grid; gap: var(--s2); }
+  .thumbs img { border: 1px solid var(--line); border-radius: 3px; }
+  .pub { font-size: 0.9375rem; margin-bottom: var(--s2); }
+  .fp-tag { font-family: var(--serif); font-style: italic; font-size: var(--step-2); margin: var(--s2) 0 var(--s5); }
+  .h-sm { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin: var(--s6) 0 var(--s3); }
+  .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); }
+  .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+  .checks :global(svg) { margin-top: 3px; color: var(--navy); }
+  @media (max-width: 900px) { .fp-top { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .fp-visual { position: static; } .fp-visual :global(.book) { width: min(260px, 70%); } }
+  @media (max-width: 560px) { .checks { grid-template-columns: minmax(0, 1fr); } }
+
+  .ed-h { margin: var(--s9) 0 var(--s5); font-size: var(--step-3); }
+  .editions { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
+  .ed { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s5); padding: var(--s6); border-radius: var(--r3); }
+  .ed-starter { background: var(--raised); border: 1px solid var(--line); }
+  .ed h4 { font-family: var(--serif); font-size: var(--step-2); font-weight: 500; margin-bottom: var(--s2); }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 0.9375rem; }
+  .ed-foot { display: grid; gap: var(--s4); justify-items: start; padding-top: var(--s4); }
+  .ed-complete .link-arrow { color: var(--on-dark); }
+  @media (max-width: 860px) { .editions { grid-template-columns: minmax(0, 1fr); } }
+
+  .fp-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); margin-top: var(--s8); }
+  .fp-bottom .h-sm { margin-top: 0; }
+  .plain { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }
+  @media (max-width: 860px) { .fp-bottom { grid-template-columns: minmax(0, 1fr); } }
+
+  .why { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: var(--s8); }
+  .why-head { position: sticky; top: 120px; align-self: start; }
+  .why-head h2 { margin-bottom: var(--s4); }
+  .why-list, .exp-list { margin: 0; display: grid; gap: var(--s6); }
+  dt { font-family: var(--serif); font-size: var(--step-2); line-height: 1.15; margin-bottom: var(--s2); }
+  dd { margin: 0; max-width: 60ch; }
+  @media (max-width: 900px) { .why { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .why-head { position: static; } }
+
+  .how h2 { margin-bottom: var(--s7); }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); position: relative; }
+  .steps::before { content: ''; position: absolute; left: 24px; right: 10%; top: 23px; height: 4px; background: var(--line-strong); border-radius: 2px; }
+  .steps li { position: relative; display: grid; gap: var(--s3); align-content: start; }
+  .stn { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--bg); border: 4px solid var(--navy); font-weight: 700; font-size: 1.125rem; }
+  .steps li:last-child .stn { background: var(--accent); border-color: var(--navy); }
+  .steps h3 { margin-top: var(--s3); }
+  @media (max-width: 760px) {
+    .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
+    .steps::before { left: 23px; right: auto; top: 24px; bottom: 24px; width: 4px; height: auto; }
+    .steps li { grid-template-columns: 50px minmax(0, 1fr); column-gap: var(--s4); }
+    .steps li > :not(.stn) { grid-column: 2; }
+    .steps h3 { margin-top: 0; align-self: center; }
+    .stn { grid-row: 1 / span 2; }
+  }
+
+  .join-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+  .join-grid h2 { margin-bottom: var(--s4); }
+  @media (max-width: 860px) { .join-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  .exp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: var(--s8); }
+  .exp h2 { margin-bottom: var(--s4); }
+  .exp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s6); }
+  .tm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s7); margin-top: var(--s6); }
+  @media (max-width: 900px) { .exp { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+  @media (max-width: 560px) { .exp-list { grid-template-columns: minmax(0, 1fr); } }
+
+  .final-in { display: grid; justify-items: start; gap: var(--s6); }
+  .final h2 { font-size: var(--step-4); max-width: 18ch; }
+</style>

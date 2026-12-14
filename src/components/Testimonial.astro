@@ -1,0 +1,14 @@
+---
+// For verified customer feedback only. Add entries to src/data/testimonials.ts with the customer's permission.
+interface Props { quote: string; name: string; context?: string }
+const { quote, name, context } = Astro.props;
+---
+<figure class="tm">
+  <blockquote><p>{quote}</p></blockquote>
+  <figcaption><strong>{name}</strong>{context && <span class="muted">, {context}</span>}</figcaption>
+</figure>
+<style>
+  .tm { margin: 0; display: grid; gap: var(--s4); }
+  blockquote { margin: 0; font-family: var(--serif); font-size: var(--step-2); line-height: 1.3; text-indent: -0.4em; }
+  blockquote p::before { content: '“'; } blockquote p::after { content: '”'; }
+</style>

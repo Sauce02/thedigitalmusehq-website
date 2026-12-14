@@ -1,0 +1,43 @@
+---
+import CollectionArt from './CollectionArt.astro';
+import Icon from './Icon.astro';
+import type { Collection } from '../data/collections';
+interface Props { c: Collection; size?: 'lead' | 'small' }
+const { c, size = 'small' } = Astro.props;
+const live = c.status === 'live';
+---
+<article class:list={['ccard', size, live ? 'live' : 'soon']}>
+  <div class="pic"><CollectionArt art={c.art} live={live} /></div>
+  <div class="body">
+    <h3><a href={`/shop/${c.slug}/`}>{c.name}</a></h3>
+    <p class="muted">{c.short}</p>
+    {live ? (
+      <span class="link-arrow"><span>Explore collection</span><Icon name="arrow" /></span>
+    ) : (
+      <p class="small soon-note"><strong>Coming soon.</strong> Planned: {c.planned.slice(0, 3).join(', ')}.</p>
+    )}
+  </div>
+</article>
+<style>
+  .ccard { position: relative; display: grid; height: 100%; grid-template-rows: auto 1fr; background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); overflow: hidden; transition: border-color 200ms var(--ease), transform 200ms var(--ease); }
+  .ccard:hover { border-color: var(--line-strong); }
+  .ccard.live:hover { transform: translateY(-2px); }
+  .pic { aspect-ratio: 16 / 9; background: var(--surface); }
+  .live .pic { background: var(--navy); }
+  .body { display: grid; gap: var(--s3); padding: var(--s5); align-content: start; }
+  h3 { font-size: var(--step-1); font-family: var(--serif); font-weight: 600; }
+  .lead h3 { font-size: var(--step-2); }
+  h3 a { text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  h3 a:hover { text-decoration: underline; }
+  .soon-note { color: var(--text-muted); }
+  .lead { grid-template-rows: auto; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .lead .pic { aspect-ratio: auto; min-height: 260px; }
+  .lead .body { align-content: center; padding: var(--s6); }
+  @media (max-width: 560px) {
+    .small { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto; }
+    .small .pic { aspect-ratio: auto; height: 100%; min-height: 120px; }
+    .small .body { padding: var(--s4); }
+  }
+  @media (max-width: 720px) { .lead { grid-template-rows: auto; grid-template-columns: minmax(0, 1fr); } .lead .pic { min-height: 0; aspect-ratio: 16/9; } }
+</style>

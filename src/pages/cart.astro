@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { getProducts } from '../lib/products';
+import { site } from '../data/site';
+const products = (await getProducts()).filter((p) => p.data.status === 'live');
+---
+<Base title="Your basket" description="How buying from The Digital Muse works: choose a product, pay on a secure checkout and receive your download link by email." noindex>
+  <PageHeader title="Your basket" lede="Each product is bought on its own secure checkout, so there is nothing to keep in a basket. Choose a product below, pay, and your download link arrives by email." />
+  <section class="band tight">
+    <div class="wrap">
+      <ol class="how">
+        <li><strong>Choose a product</strong> and press its buy button.</li>
+        <li><strong>Pay on the secure checkout</strong> run by our payment partner. Card details never pass through this website.</li>
+        <li><strong>Check your email</strong> for your receipt and download link. Can’t find it? See <a href="/account/">your purchases</a> or email <a href={`mailto:${site.email.support}`}>{site.email.support}</a>.</li>
+      </ol>
+      <div class="grid">{products.map((p) => <ProductCard p={p} headingLevel="h2" />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .how { margin: 0 0 var(--s7); padding-left: 1.4em; display: grid; gap: var(--s3); max-width: 70ch; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: var(--s4); }
+</style>

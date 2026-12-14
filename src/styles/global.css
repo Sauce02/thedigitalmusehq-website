@@ -1,0 +1,163 @@
+/* The Digital Muse design tokens.
+   Quality line: reads like the catalogue of a serious independent publisher,
+   and lets someone on a phone in Lagos or London pick and buy the right resource in under a minute.
+   Fonts: Newsreader (an editorial serif drawn for on-screen reading) for headings;
+   Atkinson Hyperlegible Next (drawn for legibility) for text and interface.
+   Contrast (WCAG 2.2, calculated): text on bg 14.71, text on surface 13.80, muted on bg 7.08,
+   muted on surface 6.64, on-dark text on navy 14.71, on-dark muted on navy 8.68,
+   accent (gold) on navy 6.83, navy on gold 6.83. Gold is never used as text on light grounds (2.15). */
+
+:root {
+  color-scheme: light;
+  --navy: #14243a;
+  --navy-2: #1b2e48;
+  --charcoal: #20242b;
+  --white: #ffffff;
+
+  --bg: #f7f8fa;
+  --surface: #eef1f5;
+  --raised: #ffffff;
+  --line: #e7e9ed;
+  --line-strong: #c9cfd8;
+  --text: #14243a;
+  --text-muted: #4a5568;
+  --on-dark: #f7f8fa;
+  --on-dark-muted: #b8c2d0;
+  --accent: #c7a76c;
+  --danger: #b42318;
+  --focus: #2f6fd6;
+
+  --serif: 'Newsreader Variable', 'Newsreader', Georgia, 'Times New Roman', serif;
+  --sans: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --step--1: 0.875rem;
+  --step-0: 1.0625rem;
+  --step-1: 1.25rem;
+  --step-2: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --step-3: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.375rem, 1.7rem + 3vw, 4.25rem);
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+
+  --r1: 6px; --r2: 10px; --r3: 16px;
+  --page: 1320px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --shadow: 0 1px 2px rgba(20, 36, 58, 0.06), 0 8px 24px rgba(20, 36, 58, 0.08);
+}
+
+@font-face { font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 var(--step-0) / 1.5 var(--sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: var(--navy); }
+img, svg { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+.dark :focus-visible { outline-color: var(--accent); }
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); line-height: 1.02; letter-spacing: -0.025em; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); font-family: var(--sans); font-weight: 700; letter-spacing: 0; line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+p + p { margin-top: var(--s4); }
+.lede { font-size: var(--step-1); line-height: 1.5; color: var(--text-muted); max-width: 58ch; }
+.muted { color: var(--text-muted); }
+.small { font-size: var(--step--1); line-height: 1.5; }
+.num { font-variant-numeric: tabular-nums lining-nums; }
+
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--gutter); }
+.band { padding-block: clamp(64px, 9vw, 128px); }
+.band.tight { padding-block: clamp(48px, 6vw, 80px); }
+.surface { background: var(--surface); }
+.dark { background: var(--navy); color: var(--on-dark); }
+.dark .muted, .dark .lede { color: var(--on-dark-muted); }
+.charcoal { background: var(--charcoal); color: var(--on-dark); }
+.measure { max-width: 65ch; }
+.stack > * + * { margin-top: var(--s4); }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The highlight idea: a route line drawn under a phrase, ending at a station,
+   taken from the metro map on the Playbook cover. Used once or twice per page. */
+.route { position: relative; white-space: nowrap; display: inline-block; padding-bottom: 0.1em; }
+.route::after {
+  content: ''; position: absolute; left: 0; right: 0.22em; bottom: 0.02em;
+  height: 0.075em; min-height: 3px; background: var(--accent); border-radius: 2px;
+}
+.route::before {
+  content: ''; position: absolute; right: 0; bottom: -0.06em;
+  width: 0.24em; height: 0.24em; min-width: 9px; min-height: 9px;
+  border-radius: 50%; background: var(--accent);
+}
+
+/* Buttons */
+.btn {
+  --b-bg: var(--navy); --b-ink: var(--white); --b-line: var(--navy);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s2);
+  min-height: 48px; padding: 12px 22px;
+  border: 1.5px solid var(--b-line); border-radius: var(--r1);
+  background: var(--b-bg); color: var(--b-ink);
+  font: 700 0.9375rem/1.2 var(--sans); letter-spacing: 0.01em;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 180ms var(--ease), color 180ms var(--ease), transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+.btn:hover { --b-bg: var(--navy-2); --b-line: var(--navy-2); }
+.btn:active { transform: translateY(1px); }
+.btn.ghost { --b-bg: transparent; --b-ink: var(--text); --b-line: var(--line-strong); }
+.btn.ghost:hover { --b-line: var(--navy); --b-bg: var(--raised); }
+.btn.gold { --b-bg: var(--accent); --b-ink: var(--navy); --b-line: var(--accent); }
+.btn.gold:hover { --b-bg: #d4b780; --b-line: #d4b780; }
+.dark .btn.ghost { --b-ink: var(--on-dark); --b-line: #4a5d78; }
+.dark .btn.ghost:hover { --b-bg: var(--navy-2); --b-line: var(--on-dark-muted); }
+.btn[disabled], .btn[aria-disabled='true'] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.btn svg { width: 18px; height: 18px; }
+
+.link-arrow {
+  display: inline-flex; align-items: center; gap: var(--s2); min-height: 44px;
+  font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.link-arrow span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+.link-arrow svg { width: 18px; height: 18px; transition: transform 200ms var(--ease); }
+.link-arrow:hover svg { transform: translateX(4px); }
+
+/* Forms */
+.field { display: grid; gap: var(--s2); }
+.field label { font-weight: 700; font-size: 0.9375rem; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 12px 14px;
+  font: 400 1rem/1.4 var(--sans); color: var(--text);
+  background: var(--raised); border: 1.5px solid var(--line-strong); border-radius: var(--r1);
+  transition: border-color 160ms var(--ease);
+}
+.field input:hover, .field textarea:hover, .field select:hover { border-color: #8d97a6; }
+.field input:focus-visible, .field textarea:focus-visible, .field select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--navy); }
+.field [aria-invalid='true'] { border-color: var(--danger); }
+.field .error { color: var(--danger); font-size: var(--step--1); min-height: 1.3em; }
+.dark .field label { color: var(--on-dark); }
+.dark .field .error { color: #ffb4ab; }
+
+.status-note { padding: var(--s4) var(--s5); border-radius: var(--r2); background: var(--surface); color: var(--text); }
+.dark .status-note { background: var(--navy-2); color: var(--on-dark); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
+}

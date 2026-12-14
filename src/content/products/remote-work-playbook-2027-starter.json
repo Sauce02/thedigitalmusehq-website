@@ -1,0 +1,62 @@
+{
+  "name": "The Remote Work Playbook 2027",
+  "edition": "Starter Edition",
+  "series": "remote-work-playbook-2027",
+  "collection": "career-remote-work",
+  "status": "live",
+  "featured": false,
+  "order": 2,
+  "tagline": "Stop searching. Start building.",
+  "short": "The foundations and the safety module: a 65-page book plus 10 editable workbooks, templates and trackers to get you started.",
+  "overview": [
+    "The Starter Edition gives you the foundations of the Remote Work Playbook: an honest picture of remote work in 2027, a map of your skills, a clear direction, a remote-ready CV and LinkedIn profile, and how to avoid scams.",
+    "It is the right first step if you want to get organised and start applying, and you can upgrade to the Complete Edition within 30 days."
+  ],
+  "benefits": [
+    "Understand where remote work really is in 2027",
+    "Map the skills you already have",
+    "Choose a direction that suits your situation",
+    "Rewrite your CV and LinkedIn profile for remote roles",
+    "Spot and avoid remote-job scams",
+    "Start your job search with 50 AI prompts and two trackers"
+  ],
+  "forWho": [
+    "Anyone starting a remote job search",
+    "Graduates and early-career workers",
+    "People who want to try the method before buying the full playbook"
+  ],
+  "notFor": [
+    "Freelancers, consultants and product builders who need the five pathways and career guides. Choose the Complete Edition."
+  ],
+  "included": [
+    { "title": "The book (65 pages, PDF)", "detail": "Modules 1 to 4 (Foundations) and Module 13 (Stay Safe)." },
+    { "title": "Workbooks", "detail": "30-day implementation workbook and LinkedIn optimisation workbook." },
+    { "title": "Templates", "detail": "Two CV templates: entry-level and career change." },
+    { "title": "AI prompt library", "detail": "50 starter prompts." },
+    { "title": "Spreadsheet tools", "detail": "Starter opportunity tracker, job-search tracker, skills map and pathway chooser." },
+    { "title": "Safety checklist", "detail": "Remote-work safety checklist." }
+  ],
+  "format": {
+    "summary": "One ZIP download: the book as a PDF plus 10 editable Word (.docx) and Excel (.xlsx) files.",
+    "pages": 65,
+    "files": 10,
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": { "usd": 19, "ngn": 9999 },
+  "checkout": { "provider": "Selar", "url": "" },
+  "cover": { "src": "/images/products/rwp27-starter-cover-900.webp", "small": "/images/products/rwp27-starter-cover-480.webp", "alt": "Cover of The Remote Work Playbook 2027, Starter Edition, with the same metro-map design", "width": 900, "height": 1273 },
+  "previews": [
+    { "src": "/images/previews/rwp27-complete-p9.webp", "alt": "Module 1 opening page with its module card and lesson 1.1", "caption": "Module 1: the 2027 reality" },
+    { "src": "/images/previews/rwp27-complete-p155.webp", "alt": "First page of the 30-Day Implementation Workbook", "caption": "30-Day Implementation Workbook" }
+  ],
+  "faqs": [
+    { "q": "How do I receive the playbook?", "a": "After payment you get an email with your download link. The download is one ZIP file containing the book and the editable files." },
+    { "q": "What is the difference from the Complete Edition?", "a": "The Starter Edition has the foundations and safety modules and 10 tools. The Complete Edition adds the five income pathways, getting paid internationally, all 12 career guides and 20 tools in total." },
+    { "q": "Can I upgrade later?", "a": "Yes, within 30 days, by paying the difference. Email support for the link." },
+    { "q": "Can I get a refund?", "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details." }
+  ],
+  "seo": {
+    "title": "The Remote Work Playbook 2027, Starter Edition",
+    "description": "Start your remote job search: a 65-page guide to the 2027 remote market, your skills, your CV and LinkedIn and staying safe, with 10 editable templates and trackers."
+  }
+}

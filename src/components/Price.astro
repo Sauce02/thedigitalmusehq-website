@@ -1,0 +1,22 @@
+---
+// Shows the USD price, and the naira price for buyers in Nigeria. null = "Price to be confirmed".
+interface Props { usd: number | null; ngn: number | null; size?: 'lg' | 'md' }
+const { usd, ngn, size = 'md' } = Astro.props;
+const fmtUsd = (n: number) => `$${n.toLocaleString('en-US')}`;
+const fmtNgn = (n: number) => `₦${n.toLocaleString('en-NG')}`;
+---
+<div class:list={['price', size]}>
+  {usd !== null ? <span class="usd num">{fmtUsd(usd)}<span class="cur"> USD</span></span> : <span class="usd tbc">Price to be confirmed</span>}
+  {ngn !== null && <span class="ngn num">{fmtNgn(ngn)} for buyers in Nigeria</span>}
+</div>
+<style>
+  .price { display: grid; gap: 2px; }
+  .usd { font-family: var(--serif); font-weight: 500; line-height: 1; }
+  .md .usd { font-size: 1.75rem; }
+  .lg .usd { font-size: 2.75rem; }
+  .cur { font-family: var(--sans); font-size: 0.875rem; font-weight: 700; color: var(--text-muted); }
+  :global(.dark) .cur { color: var(--on-dark-muted); }
+  .ngn { font-size: 0.9375rem; color: var(--text-muted); }
+  :global(.dark) .ngn { color: var(--on-dark-muted); }
+  .tbc { font-size: 1.125rem; font-family: var(--sans); font-weight: 700; }
+</style>

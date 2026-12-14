@@ -1,0 +1,25 @@
+{
+  "name": "the-digital-muse",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "astro": "^5.18.2"
+  },
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "puppeteer-core": "^26.1.0"
+  }
+}

@@ -1,0 +1,34 @@
+---
+// Flat line drawings for each collection, in the route-map language of the brand.
+interface Props { art: string; live?: boolean }
+const { art, live = false } = Astro.props;
+const ink = live ? '#C7A76C' : '#8D97A6';
+---
+<svg class="art" viewBox="0 0 320 180" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+  {art === 'routes' && (<g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-10 140H90l50-50h80l40-40h70" stroke={ink}/>
+    <path d="M-10 60h70l40 40h110l40 40h70" stroke="#B8C2D0"/>
+    <path d="M140 200V120l30-30V-10" stroke="#5B6F8C"/>
+    {[[90,140],[140,90],[220,90],[100,100],[210,100],[170,90]].map(([x,y]) => <circle cx={x} cy={y} r="7" fill="#F7F8FA" stroke="#14243A" stroke-width="4"/>)}
+  </g>)}
+  {art === 'prompt' && (<g fill="none" stroke-linecap="round">
+    <rect x="40" y="40" width="240" height="100" rx="10" stroke="#B8C2D0" stroke-width="4"/>
+    <path d="M64 72h120M64 94h170M64 116h80" stroke="#5B6F8C" stroke-width="7"/>
+    <path d="M160 116v0" stroke={ink} stroke-width="7"/><path d="M164 106v20" stroke={ink} stroke-width="4"/>
+  </g>)}
+  {art === 'ledger' && (<g fill="none" stroke-linecap="round">
+    <path d="M40 150h240" stroke="#B8C2D0" stroke-width="4"/>
+    <path d="M70 150v-40M120 150v-62M170 150v-50M220 150v-90" stroke="#5B6F8C" stroke-width="18"/>
+    <path d="M60 104l60-30 50 14 60-50" stroke={ink} stroke-width="5" stroke-linejoin="round"/>
+  </g>)}
+  {art === 'grid' && (<g fill="none" stroke-width="4">
+    {[0,1,2,3].map((c) => [0,1].map((r) => <rect x={52 + c*56} y={44 + r*52} width="44" height="40" rx="6" stroke={c===1&&r===0? ink : '#B8C2D0'} fill={c===1&&r===0? 'none' : (c+r)%2? '#5B6F8C' : 'none'}/>))}
+  </g>)}
+  {art === 'sheet' && (<g fill="none" stroke-width="3">
+    <rect x="44" y="34" width="232" height="112" rx="6" stroke="#B8C2D0"/>
+    <path d="M44 62h232M44 90h232M44 118h232M110 34v112M176 34v112M232 34v112" stroke="#B8C2D0"/>
+    <rect x="110" y="62" width="66" height="28" stroke={ink} stroke-width="4"/>
+    <path d="M56 48h40M122 48h40M188 48h30" stroke="#5B6F8C" stroke-width="7" stroke-linecap="round"/>
+  </g>)}
+</svg>
+<style>.art { width: 100%; height: 100%; }</style>

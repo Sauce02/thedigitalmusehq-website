@@ -1,0 +1,74 @@
+{
+  "name": "The Remote Work Playbook 2027",
+  "edition": "Complete Edition",
+  "series": "remote-work-playbook-2027",
+  "collection": "career-remote-work",
+  "status": "live",
+  "featured": true,
+  "order": 1,
+  "tagline": "Stop searching. Start building.",
+  "short": "All five income pathways, twelve career guides and the full toolkit: a 208-page book plus 20 editable Word and Excel files.",
+  "overview": [
+    "A step-by-step system for building remote income from wherever you live: an international remote job, freelance clients, consulting, a digital product or flexible supplementary work.",
+    "It is honest about what works, what does not and what depends on your country. Facts are dated and labelled as verified, estimate, recommendation or illustrative, so you know what you can rely on."
+  ],
+  "benefits": [
+    "Discover the marketable skills you already have",
+    "Choose a remote career pathway that fits your country and situation",
+    "Rebuild your CV and LinkedIn profile for remote roles",
+    "Find international opportunities and check you can legally take them",
+    "Package and price freelance services",
+    "Find and win clients with tested scripts",
+    "Use AI and automation for real work, with 150 prompts",
+    "Organise your development with 90-day and 12-month roadmaps",
+    "Get paid internationally and track income and expenses"
+  ],
+  "forWho": [
+    "Professionals who want an international remote job",
+    "People changing career who need to see which skills transfer",
+    "Freelancers and consultants who want steadier clients",
+    "Graduates and early-career workers starting from zero",
+    "Anyone building a second income alongside a job"
+  ],
+  "notFor": [
+    "Anyone looking for a guaranteed job, clients or income. No book can promise that, and this one does not.",
+    "Legal, tax or immigration advice. The playbook is educational and points you to official sources."
+  ],
+  "included": [
+    { "title": "The book (208 pages, PDF)", "detail": "14 modules in three parts: Foundations, the five pathways, and getting paid, staying safe and keeping going." },
+    { "title": "12 career guides", "detail": "Customer service, virtual assistance, operations, marketing and sales, writing, tech and IT, finance, design, data, HR, education and consulting, each in 22 parts." },
+    { "title": "Workbooks", "detail": "30-day implementation workbook, LinkedIn optimisation workbook and interview preparation workbook." },
+    { "title": "Templates", "detail": "Four CV templates, professional communication scripts, and portfolio and case-study templates." },
+    { "title": "AI prompt library", "detail": "150 prompts for job search, client work and productivity." },
+    { "title": "Spreadsheet tools", "detail": "Opportunity tracker, job-search tracker, income and expense tracker, service pricing calculator, skills map, pathway chooser and roadmap." },
+    { "title": "Reference guides", "detail": "International payment reference guide for seven countries, opportunity directory and remote-work safety checklist." },
+    { "title": "Six illustrative journeys", "detail": "Worked examples of how the pathways fit together. They are illustrations, not real customers." }
+  ],
+  "format": {
+    "summary": "One ZIP download: the book as a PDF plus 20 editable Word (.docx) and Excel (.xlsx) files.",
+    "pages": 208,
+    "files": 20,
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": { "usd": 39, "ngn": 19999 },
+  "checkout": { "provider": "Selar", "url": "" },
+  "cover": { "src": "/images/products/rwp27-complete-cover-900.webp", "small": "/images/products/rwp27-complete-cover-480.webp", "alt": "Cover of The Remote Work Playbook 2027, Complete Edition: a metro map linking Lagos, London, Toronto, New York, Mumbai, Johannesburg and Manila on a deep purple background", "width": 900, "height": 1273 },
+  "previews": [
+    { "src": "/images/previews/rwp27-complete-p3.webp", "alt": "Contents page listing parts A to E, modules 01 to 14 and the career guides", "caption": "Contents" },
+    { "src": "/images/previews/rwp27-complete-p9.webp", "alt": "Module 1 opening page with its module card and lesson 1.1", "caption": "Module 1: the 2027 reality" },
+    { "src": "/images/previews/rwp27-complete-p49.webp", "alt": "Module 7 page on international remote employment with a table of verified job sources", "caption": "Module 7: Pathway A" },
+    { "src": "/images/previews/rwp27-complete-p155.webp", "alt": "First page of the 30-Day Implementation Workbook", "caption": "30-Day Implementation Workbook" }
+  ],
+  "faqs": [
+    { "q": "How do I receive the playbook?", "a": "After payment you get an email with your download link. The download is one ZIP file containing the book and the editable files." },
+    { "q": "What do I need to open the files?", "a": "A PDF reader for the book, and Microsoft Word and Excel, Google Docs and Sheets, or LibreOffice for the editable files." },
+    { "q": "Does it work outside Nigeria?", "a": "Yes. It covers seven countries in detail: Nigeria, South Africa, India, the Philippines, the UK, the US and Canada, and most of the method applies anywhere." },
+    { "q": "Can I get a refund?", "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details." },
+    { "q": "Can I upgrade from the Starter Edition later?", "a": "Yes. If you bought the Starter Edition, you can upgrade within 30 days by paying the difference. Email support for the link." },
+    { "q": "Does it guarantee a job or income?", "a": "No. It gives you a clear method, tested tools and checked information. Results depend on your effort, skills and market." }
+  ],
+  "seo": {
+    "title": "The Remote Work Playbook 2027, Complete Edition",
+    "description": "A 208-page step-by-step system for remote jobs, freelancing, consulting and digital income, with 12 career guides, 150 AI prompts and 20 editable templates and trackers."
+  }
+}

@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import NewsletterForm from '../../components/NewsletterForm.astro';
+import Icon from '../../components/Icon.astro';
+import { getArticles } from '../../lib/articles';
+import { resourceCategories, slugify } from '../../data/site';
+const articles = await getArticles();
+const featured = articles.find((a) => a.data.featured) ?? articles[0];
+const rest = articles.filter((a) => a !== featured);
+const counts = Object.fromEntries(resourceCategories.map((c) => [c, articles.filter((a) => a.data.category === c).length]));
+---
+<Base title="Resources: careers, remote work and AI" description="Practical articles on remote work, careers, freelancing, AI tools, productivity and digital business from The Digital Muse.">
+  <PageHeader title="Resources" lede="Practical articles on careers, remote work, AI, productivity and digital business. Every figure is dated and sourced." />
+
+  <section class="band tight">
+    <div class="wrap">
+      <form class="filters" role="search" aria-label="Search articles" data-af onsubmit="return false">
+        <div class="field grow">
+          <label for="aq">Search articles</label>
+          <div class="qrow"><Icon name="search" /><input id="aq" type="search" autocomplete="off" placeholder="e.g. scams, freelancing" /></div>
+        </div>
+        <fieldset class="cats">
+          <legend class="small">Categories</legend>
+          <label class="chip"><input type="radio" name="cat" value="" checked /> All</label>
+          {resourceCategories.filter((c) => counts[c] > 0).map((c) => <label class="chip"><input type="radio" name="cat" value={slugify(c)} /> {c}</label>)}
+        </fieldset>
+      </form>
+
+      {articles.length === 0 ? (
+        <p class="status-note">The first articles are being written. Join the list below to get them by email.</p>
+      ) : (
+        <>
+          <div class="list" data-alist>
+            {featured && <div class="feat"><ArticleCard a={featured} size="lead" level="h2" /></div>}
+            {rest.map((a) => <ArticleCard a={a} level="h2" />)}
+          </div>
+          <p class="status-note" data-aempty hidden>No articles match. Try another word or category.</p>
+        </>
+      )}
+
+      <nav class="allcats" aria-label="All categories">
+        <h2 class="h-sm">Browse by category</h2>
+        <ul>{resourceCategories.map((c) => <li><a href={`/resources/category/${slugify(c)}/`}>{c}</a> <span class="small muted">{counts[c] ? `${counts[c]} ${counts[c] === 1 ? 'article' : 'articles'}` : 'coming soon'}</span></li>)}</ul>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band dark" id="join" aria-labelledby="nl-h">
+    <div class="wrap jgrid">
+      <div><h2 id="nl-h">New articles by email</h2><p class="lede">Get new articles, practical insights and product updates. No more than a few emails a month.</p></div>
+      <NewsletterForm />
+    </div>
+  </section>
+</Base>
+<style>
+  .filters { display: grid; gap: var(--s5); margin-bottom: var(--s7); }
+  .grow { max-width: 560px; }
+  .qrow { display: flex; align-items: center; gap: var(--s2); padding-left: 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r1); background: var(--raised); }
+  .qrow:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--navy); }
+  .qrow input { border: 0 !important; outline: none !important; padding-left: 0 !important; }
+  .cats { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .cats legend { margin-bottom: var(--s2); font-weight: 700; color: var(--text); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1.5px solid var(--line-strong); border-radius: 999px; cursor: pointer; font-size: 0.9375rem; background: var(--raised); }
+  .chip:has(input:checked) { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .chip:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .chip input { position: absolute; opacity: 0; pointer-events: none; }
+  .list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7) var(--s6); }
+  .feat { grid-column: 1 / -1; max-width: 900px; }
+  @media (max-width: 760px) { .list { grid-template-columns: minmax(0, 1fr); } }
+  .allcats { margin-top: var(--s9); }
+  .h-sm { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin-bottom: var(--s4); }
+  .allcats ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: var(--s2) var(--s6); }
+  .allcats a { display: inline-block; padding-block: 8px; font-weight: 700; }
+  .jgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
+  .jgrid h2 { margin-bottom: var(--s4); }
+  @media (max-width: 860px) { .jgrid { grid-template-columns: minmax(0, 1fr); } }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-af]');
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-article]')];
+  const empty = document.querySelector<HTMLElement>('[data-aempty]');
+  f?.addEventListener('input', () => {
+    const q = (f.querySelector('#aq') as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
+    const cat = (f.querySelector('input[name=cat]:checked') as HTMLInputElement).value;
+    let n = 0;
+    cards.forEach((c) => { const ok = (!cat || c.dataset.cat === cat) && q.every((t) => c.dataset.search!.includes(t)); (c.closest('.feat') ?? c).toggleAttribute('hidden', !ok); if (ok) n++; });
+    if (empty) empty.hidden = n > 0;
+  });
+</script>

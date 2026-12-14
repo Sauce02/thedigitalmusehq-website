@@ -1,0 +1,47 @@
+---
+import Price from './Price.astro';
+import Icon from './Icon.astro';
+import { productUrl, productTitle, collectionOf, isBuyable, type Product } from '../lib/products';
+interface Props { p: Product; headingLevel?: 'h2' | 'h3' }
+const { p, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const d = p.data;
+const col = collectionOf(p);
+const search = [d.name, d.edition, d.short, col?.name, ...d.benefits].join(' ').toLowerCase();
+---
+<article class="pcard" data-product data-collection={d.collection} data-price={d.price.usd ?? ''} data-order={d.order} data-search={search}>
+  <a class="cover" href={productUrl(p)} tabindex="-1" aria-hidden="true">
+    <img src={d.cover.small} alt="" width="480" height="679" loading="lazy" decoding="async" />
+  </a>
+  <div class="body">
+    <p class="cat small">{col?.name}</p>
+    <H class="title"><a href={productUrl(p)}>{d.name}{d.edition && <span class="ed">{d.edition}</span>}</a></H>
+    <p class="muted short">{d.short}</p>
+    <p class="small fmt">{d.format.pages && `${d.format.pages}-page PDF`}{d.format.files ? ` plus ${d.format.files} editable files` : ''}</p>
+    <div class="foot">
+      <Price usd={d.price.usd} ngn={d.price.ngn} />
+      <div class="acts">
+        <a class="btn ghost" href={productUrl(p)}>View details</a>
+        {isBuyable(p) ? <a class="btn" href={d.checkout.url} rel="noopener">Buy now</a> : <span class="soon small">Checkout opens soon</span>}
+      </div>
+    </div>
+  </div>
+</article>
+<style>
+  .pcard { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s5); padding: var(--s5); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); transition: border-color 200ms var(--ease); }
+  .pcard:hover { border-color: var(--line-strong); }
+  .cover { display: block; align-self: start; background: var(--surface); padding: var(--s4); border-radius: var(--r1); }
+  .cover img { box-shadow: 0 12px 24px -10px rgba(10,18,30,.45); border-radius: 2px; transition: transform 250ms var(--ease); }
+  .pcard:hover .cover img { transform: translateY(-3px); }
+  .body { display: grid; gap: var(--s3); align-content: start; }
+  .cat { color: var(--text-muted); }
+  .title { font-family: var(--serif); font-size: var(--step-2); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
+  .title a { text-decoration: none; }
+  .title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .ed { display: block; font-style: italic; font-size: 0.8em; margin-top: 4px; }
+  .fmt { color: var(--text-muted); }
+  .foot { display: grid; gap: var(--s4); margin-top: var(--s3); }
+  .acts { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+  .soon { font-weight: 700; color: var(--text-muted); padding-inline: var(--s2); }
+  @media (max-width: 520px) { .pcard { grid-template-columns: minmax(0, 1fr); } .cover { max-width: 220px; } }
+</style>

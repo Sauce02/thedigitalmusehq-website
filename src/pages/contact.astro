@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { site } from '../data/site';
+const live = site.contactFormLive;
+---
+<Base title="Contact The Digital Muse" description="Contact The Digital Muse for customer support, business enquiries, or collaboration and partnership ideas.">
+  <PageHeader title="Contact us" lede="Questions about a purchase, a business enquiry or an idea for working together. We reply by email, usually within two working days." />
+  <section class="band tight">
+    <div class="wrap grid">
+      <aside class="side">
+        <h2 class="h-sm">Customer support</h2>
+        <p>For downloads, access and refunds, email <a href={`mailto:${site.email.support}`}>{site.email.support}</a> with your order number.</p>
+        <p class="muted small">Looking for a download? <a href="/account/">Find your purchase</a> first: the answer may be there.</p>
+        {site.email.business && (<><h2 class="h-sm">Business enquiries</h2><p><a href={`mailto:${site.email.business}`}>{site.email.business}</a></p></>)}
+      </aside>
+
+      <form class="cform" data-contact data-live={live ? 'yes' : 'no'} novalidate>
+        {!live && <p class="status-note">The contact form is being connected. Until then, please email <a href={`mailto:${site.email.support}`}>{site.email.support}</a>. Messages typed here are not sent.</p>}
+        <fieldset class="topics">
+          <legend>What is it about?</legend>
+          <label class="opt"><input type="radio" name="topic" value="support" checked /> Customer support</label>
+          <label class="opt"><input type="radio" name="topic" value="business" /> Business enquiry</label>
+          <label class="opt"><input type="radio" name="topic" value="partnership" /> Collaboration and partnership</label>
+          <label class="opt"><input type="radio" name="topic" value="other" /> Something else</label>
+        </fieldset>
+        <div class="row2">
+          <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" autocomplete="name" required maxlength="120" aria-describedby="e-name" /><p class="error" id="e-name"></p></div>
+          <div class="field"><label for="c-email">Email</label><input id="c-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" aria-describedby="e-email" /><p class="error" id="e-email"></p></div>
+        </div>
+        <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject" required maxlength="200" aria-describedby="e-subject" /><p class="error" id="e-subject"></p></div>
+        <div class="field"><label for="c-message">Message</label><textarea id="c-message" name="message" rows="7" required maxlength="5000" aria-describedby="e-message"></textarea><p class="error" id="e-message"></p></div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+        {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey}></div>}
+        <p class="small muted">We use what you send only to reply to you. See the <a href="/privacy/">privacy policy</a>.</p>
+        <button class="btn" type="submit">Send message</button>
+        <p class="status-note" data-result role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+  {site.turnstileSiteKey && live && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr); gap: var(--s8); align-items: start; }
+  @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+  .side p { margin-bottom: var(--s4); }
+  .h-sm { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin: 0 0 var(--s3); }
+  .cform { display: grid; gap: var(--s4); max-width: 720px; }
+  .topics { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
+  .topics legend { font-weight: 700; margin-bottom: var(--s2); }
+  .opt { display: flex; align-items: center; gap: var(--s3); min-height: 48px; padding: 0 var(--s4); border: 1.5px solid var(--line-strong); border-radius: var(--r1); background: var(--raised); cursor: pointer; }
+  .opt:has(input:checked) { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
+  .opt input { width: 20px; height: 20px; accent-color: var(--navy); margin: 0; }
+  .row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+  @media (max-width: 560px) { .topics, .row2 { grid-template-columns: minmax(0, 1fr); } }
+  .hp { position: absolute; left: -9999px; }
+  .cform .btn { justify-self: start; }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  const out = f.querySelector<HTMLElement>('[data-result]')!;
+  const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const rules: Record<string, (v: string) => string> = {
+    name: (v) => (v.trim() ? '' : 'Enter your name.'),
+    email: (v) => (!v.trim() ? 'Enter your email address.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter an email address like name@example.com.'),
+    subject: (v) => (v.trim() ? '' : 'Enter a subject.'),
+    message: (v) => (v.trim().length >= 10 ? '' : 'Write a message of at least 10 characters.'),
+  };
+  const show = (name: string, msg: string) => {
+    const el = f.elements.namedItem(name) as HTMLInputElement;
+    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+    f.querySelector<HTMLElement>(`#e-${name}`)!.textContent = msg;
+  };
+  Object.keys(rules).forEach((n) => {
+    const el = f.elements.namedItem(n) as HTMLInputElement;
+    el.addEventListener('blur', () => { if (el.value) show(n, rules[n](el.value)); });
+  });
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    let first: HTMLInputElement | null = null;
+    for (const n of Object.keys(rules)) {
+      const el = f.elements.namedItem(n) as HTMLInputElement; const m = rules[n](el.value); show(n, m);
+      if (m && !first) first = el;
+    }
+    if (first) { first.focus(); return; }
+    out.hidden = false;
+    if (f.dataset.live !== 'yes') { out.textContent = 'The form is not connected yet, so this message was not sent. Please email support@thedigitalmusehq.com instead.'; return; }
+    btn.disabled = true; btn.style.minWidth = btn.offsetWidth + 'px'; btn.textContent = 'Sending…'; out.hidden = true;
+    const data = Object.fromEntries(new FormData(f) as unknown as Iterable<[string, string]>);
+    data.token = (f.querySelector('[name="cf-turnstile-response"]') as HTMLInputElement | null)?.value ?? '';
+    try {
+      const r = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      out.hidden = false;
+      if (j.ok) { f.reset(); out.textContent = 'Thank you. Your message has been sent, and we will reply by email.'; }
+      else if (j.errors) { Object.entries(j.errors as Record<string, string>).forEach(([k, v]) => show(k, v)); out.textContent = 'Please check the highlighted fields.'; }
+      else if (j.error === 'spam-check') out.textContent = 'The spam check did not pass. Please try again.';
+      else out.textContent = 'Your message could not be sent just now. Please try again, or email support@thedigitalmusehq.com.';
+    } catch { out.hidden = false; out.textContent = 'Your message could not be sent just now. Please try again, or email support@thedigitalmusehq.com.'; }
+    btn.disabled = false; btn.textContent = 'Send message';
+  });
+</script>

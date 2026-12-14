@@ -1,0 +1,70 @@
+---
+import { site } from '../data/site';
+// MailerLite embedded form. Without site.newsletterAction the form says sign-up is not open yet.
+const action = site.newsletterAction;
+---
+<form class="nl" action={action || undefined} method="post" novalidate data-nl data-ready={action ? 'yes' : 'no'}>
+  <div class="field">
+    <label for="nl-email">Email address</label>
+    <div class="row">
+      <input id="nl-email" name="fields[email]" type="email" inputmode="email" autocomplete="email" required aria-describedby="nl-err nl-consent" />
+      <button class="btn gold" type="submit">Join the list</button>
+    </div>
+    <p id="nl-err" class="error" aria-live="polite"></p>
+  </div>
+  <label class="consent" for="nl-ok">
+    <input id="nl-ok" name="consent" type="checkbox" required />
+    <span id="nl-consent">I agree to receive emails from The Digital Muse about resources and new products. I can unsubscribe at any time. See the <a href="/privacy/">privacy policy</a>.</span>
+  </label>
+  <p class="error" data-consent-err aria-live="polite"></p>
+  <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <p class="status-note" data-done hidden role="status"></p>
+</form>
+<style>
+  .nl { display: grid; gap: var(--s3); max-width: 560px; }
+  .row { display: flex; gap: var(--s2); flex-wrap: wrap; }
+  .row input { flex: 1 1 240px; }
+  .consent { display: flex; gap: var(--s3); align-items: flex-start; font-size: 0.9375rem; line-height: 1.45; color: var(--on-dark-muted); cursor: pointer; }
+  .consent a { color: var(--on-dark); }
+  .consent input { width: 22px; height: 22px; margin: 0; flex: none; accent-color: var(--accent); cursor: pointer; }
+  .hp { position: absolute; left: -9999px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-nl]').forEach((f) => {
+    const email = f.querySelector<HTMLInputElement>('input[type=email]')!;
+    const ok = f.querySelector<HTMLInputElement>('input[name=consent]')!;
+    const err = f.querySelector<HTMLElement>('#nl-err')!;
+    const cErr = f.querySelector<HTMLElement>('[data-consent-err]')!;
+    const done = f.querySelector<HTMLElement>('[data-done]')!;
+    const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const checkEmail = () => {
+      const bad = !email.value.trim() ? 'Enter your email address.' : !email.validity.valid ? 'Enter an email address like name@example.com.' : '';
+      err.textContent = bad; email.setAttribute('aria-invalid', bad ? 'true' : 'false'); return !bad;
+    };
+    email.addEventListener('blur', () => { if (email.value) checkEmail(); });
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const a = checkEmail();
+      cErr.textContent = ok.checked ? '' : 'Tick the box to agree to receive emails.';
+      if (!a || !ok.checked) return;
+      if ((f.querySelector<HTMLInputElement>('input[name=website]')!).value) return;
+      if (f.dataset.ready !== 'yes') {
+        done.hidden = false;
+        done.textContent = 'Sign-up is not open yet. Nothing was sent or saved. Please check back soon.';
+        return;
+      }
+      btn.disabled = true; const w = btn.offsetWidth; btn.style.minWidth = w + 'px'; btn.textContent = 'Joining…';
+      try {
+        const r = await fetch(f.action, { method: 'POST', body: new FormData(f) });
+        if (!r.ok) throw new Error(String(r.status));
+        f.querySelectorAll('.field, .consent').forEach((el) => ((el as HTMLElement).hidden = true));
+        done.hidden = false;
+        done.textContent = 'Nearly there. Check your inbox and confirm your email to join the list.';
+      } catch {
+        done.hidden = false;
+        done.textContent = 'We could not add you just now. Please try again in a minute.';
+        btn.disabled = false; btn.textContent = 'Join the list';
+      }
+    });
+  });
+</script>

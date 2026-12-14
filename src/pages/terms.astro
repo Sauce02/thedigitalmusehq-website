@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
+const m = site.email.support;
+---
+<Base title="Terms and conditions" description="Terms for using the thedigitalmusehq.com website and buying digital products from The Digital Muse, including your licence.">
+  <PageHeader title="Terms and conditions" />
+  <Prose updated="14 December 2026">
+    <p>These terms cover your use of thedigitalmusehq.com and your purchase of digital products from The Digital Muse, the trading name of Damilola Ibrahim, 1 Adeola Adeoye, Ikeja, Lagos, Nigeria. Contact: <a href={`mailto:${m}`}>{m}</a>.</p>
+    <h2>Buying a product</h2>
+    <p>Prices are shown on each product page. Payment is taken by our checkout partner, Selar, on its own secure checkout, and its terms also apply to the payment. Your contract with us starts when the payment is confirmed. Buyers in Nigeria may pay in naira; buyers elsewhere pay the price shown in US dollars or the currency the checkout offers.</p>
+    <h2>Delivery</h2>
+    <p>Products are delivered digitally. You receive a download link by email after payment. If you do not receive it, see <a href="/account/">your purchases</a> or contact us.</p>
+    <h2>Refunds</h2>
+    <p>Our <a href="/refund-policy/">refund policy</a> lets you ask for a refund within 14 days of purchase.</p>
+    <h2>Your licence</h2>
+    <p>Each product is © {site.copyrightYear} {site.legalName}. All rights reserved. When you buy a product, you get a personal, non-transferable licence for one person to use it.</p>
+    <h3>You may</h3>
+    <ul>
+      <li>Read, print and use the product for your own career and business.</li>
+      <li>Fill in and adapt the templates, trackers, scripts and prompts for your own job applications, clients and work, including documents that you send to your own clients.</li>
+      <li>Keep the files on your own devices and cloud storage.</li>
+    </ul>
+    <h3>You may not</h3>
+    <ul>
+      <li>Share, upload, resell, give away or lend the product or its files, in full or in part, including in groups, courses or file-sharing sites.</li>
+      <li>Sell or distribute the templates or prompts as templates or prompts, even if changed.</li>
+      <li>Use the content to create a competing product or training course.</li>
+      <li>Remove copyright notices.</li>
+    </ul>
+    <p>Teams, schools and organisations that want to use a product with several people should contact <a href={`mailto:${m}`}>{m}</a> about a group licence.</p>
+    <h2>Educational content</h2>
+    <p>Our products are educational. They are not legal, tax, financial or immigration advice, and they do not guarantee employment, clients or income. Platform rules, prices and laws change; check the official source before you rely on a fact.</p>
+    <h2>Using this website</h2>
+    <p>Please don’t misuse the website, try to break its security or copy its content for commercial use. We may change or pause the website or a product listing at any time.</p>
+    <h2>Liability</h2>
+    <p>To the extent the law allows, our total liability to you for a product is limited to the price you paid for it. Nothing in these terms limits liability that cannot be limited by law, or your legal rights as a consumer in your country.</p>
+    <h2>Changes</h2>
+    <p>We may update these terms and will post the new version here with a new date. The terms in force when you bought a product apply to that purchase.</p>
+    <p class="note small">Draft for the owner’s review: these terms reuse the approved licence wording and have not been checked by a lawyer.</p>
+  </Prose>
+</Base>

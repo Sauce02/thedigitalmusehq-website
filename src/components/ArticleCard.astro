@@ -1,0 +1,22 @@
+---
+import { fmtDate, readMins, type Article } from '../lib/articles';
+import { slugify } from '../data/site';
+interface Props { a: Article; size?: 'lead' | 'normal'; level?: 'h2' | 'h3' }
+const { a, size = 'normal', level = 'h3' } = Astro.props;
+const H = level;
+const text = `${a.data.title} ${a.data.description} ${a.data.category}`.toLowerCase();
+---
+<article class:list={['acard', size]} data-article data-cat={slugify(a.data.category)} data-search={text}>
+  <p class="meta small"><a href={`/resources/category/${slugify(a.data.category)}/`}>{a.data.category}</a><span class="muted">, {fmtDate(a.data.date)}, {readMins(a)} min read</span></p>
+  <H class="t"><a href={`/resources/${a.id}/`}>{a.data.title}</a></H>
+  <p class="muted">{a.data.description}</p>
+</article>
+<style>
+  .acard { display: grid; gap: var(--s3); align-content: start; padding-top: var(--s5); border-top: 1.5px solid var(--text); }
+  .meta a { font-weight: 700; text-decoration: none; display: inline-block; padding-block: 8px; }
+  .meta a:hover { text-decoration: underline; }
+  .t { font-size: var(--step-2); }
+  .lead .t { font-size: var(--step-3); }
+  .t a { text-decoration: none; }
+  .t a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+</style>

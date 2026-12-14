@@ -1,0 +1,89 @@
+---
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/atkinson-hyperlegible-next/index.css';
+import '../styles/global.css';
+import serifUrl from '@fontsource-variable/newsreader/files/newsreader-latin-opsz-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;            // page-specific title; the brand name is appended
+  description: string;
+  image?: string;
+  type?: 'website' | 'product' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  fullTitle?: boolean;      // true = use title as-is
+}
+const { title, description, image = site.ogImage, type = 'website', noindex = false, jsonLd = [], fullTitle = false } = Astro.props;
+const pageTitle = fullTitle ? title : `${title} | ${site.name}`;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL(image, site.url).href;
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: site.url,
+  email: site.email.support,
+  logo: new URL('/favicon-512.png', site.url).href,
+  slogan: site.tagline,
+};
+---
+<!doctype html>
+<html lang="en-GB" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="preload" href={serifUrl} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#14243A" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content={type === 'article' ? 'article' : 'website'} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify([orgLd, ...jsonLd])} />
+    <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    {site.cfAnalyticsToken && (
+      <script defer is:inline src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.cfAnalyticsToken })}></script>
+    )}
+    <script>
+      // Dialogs (menu, search)
+      document.querySelectorAll<HTMLElement>('[data-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const d = document.getElementById(btn.dataset.open!) as HTMLDialogElement | null;
+          if (!d) return;
+          d.showModal();
+          d.querySelector<HTMLInputElement>('input')?.focus();
+        });
+      });
+      document.querySelectorAll<HTMLDialogElement>('dialog.sheet').forEach((d) => {
+        d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+        d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
+      });
+    </script>
+  </body>
+</html>

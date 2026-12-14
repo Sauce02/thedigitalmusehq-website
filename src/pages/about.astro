@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+const principles = [
+  { t: 'Useful before impressive', d: 'A resource earns its place when someone can act on it the same week. We cut what does not help you do something.' },
+  { t: 'Honest about what is known', d: 'We date every fact, say where it came from, and label estimates, recommendations and examples as what they are. We do not promise jobs, clients or income.' },
+  { t: 'Built for many countries', d: 'We write for people in Lagos, London, Toronto, Manila and many places in between, and we check what applies where, from payments to eligibility.' },
+  { t: 'Tools, not only reading', d: 'Guides come with templates, trackers and prompts you can edit, so the method turns into finished work.' },
+];
+---
+<Base title="About The Digital Muse" description="The Digital Muse is a digital resource brand that makes useful knowledge, tools and templates accessible to people building careers and income in the digital economy.">
+  <PageHeader title="About The Digital Muse" lede="A digital resource brand for people who want to learn, work smarter and build opportunities in an increasingly digital world." />
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Why we exist</h2>
+      </div>
+      <div class="body">
+        <p>Most of what you need to build a career or an income online is already out there. It is scattered across forums, threads and out-of-date articles, and much of it is written for one country or one moment.</p>
+        <p>The Digital Muse exists to do the sorting for you: to check the information, put it in order, and turn it into guides, templates and tools you can use straight away. More than downloadable files, our products are organised systems for making progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark mv" aria-label="Mission and vision">
+    <div class="wrap mv-grid">
+      <div>
+        <h2 class="lbl">Our mission</h2>
+        <p class="big">To make useful knowledge, digital resources and modern tools accessible to people seeking to grow, work smarter and create opportunities in an increasingly digital world.</p>
+      </div>
+      <div>
+        <h2 class="lbl">Our vision</h2>
+        <p class="big">To become a trusted global destination for practical digital resources, career development, productivity and innovation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="ph-h">
+    <div class="wrap two">
+      <div>
+        <h2 id="ph-h">How we work</h2>
+        <p class="muted">Our philosophy, and our approach to digital learning and resources.</p>
+      </div>
+      <dl class="pr">
+        {principles.map((p) => <div><dt>{p.t}</dt><dd class="muted">{p.d}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="band surface" aria-labelledby="q-h">
+    <div class="wrap two">
+      <div><h2 id="q-h">Our commitment to quality</h2></div>
+      <div class="body">
+        <p>Before a product is released, its facts are checked against dated sources and its spreadsheet formulas are tested with sample data. When platform rules or prices change, we update the product and date the change.</p>
+        <p>If a file is faulty or missing, we fix or replace it. If a product is not right for you, our <a href="/refund-policy/">14-day refund policy</a> applies.</p>
+        <p class="ctas"><a class="btn" href="/shop/">Explore our products</a> <a class="link-arrow" href="/contact/"><span>Contact us</span><Icon name="arrow" /></a></p>
+      </div>
+    </div>
+  </section>
+  <!-- Founder profile: add a section here when you want your photo and profile on the page. -->
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s8); }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
+  h2 { margin-bottom: var(--s3); }
+  .body p { font-size: var(--step-1); line-height: 1.55; max-width: 60ch; }
+  .mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); }
+  @media (max-width: 860px) { .mv-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s7); } }
+  .lbl { font-family: var(--sans); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--accent); margin-bottom: var(--s4); }
+  .big { font-family: var(--serif); font-size: var(--step-2); line-height: 1.3; }
+  .pr { margin: 0; display: grid; gap: var(--s6); }
+  dt { font-family: var(--serif); font-size: var(--step-2); margin-bottom: var(--s2); }
+  dd { margin: 0; max-width: 60ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; margin-top: var(--s6); }
+</style>

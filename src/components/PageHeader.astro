@@ -1,0 +1,36 @@
+---
+// Interior page header: breadcrumbs (with structured data), title and intro.
+import { site } from '../data/site';
+interface Props { title: string; lede?: string; crumbs?: { label: string; href: string }[]; tone?: 'plain' | 'surface'; crumbsOnly?: boolean }
+const { title, lede, crumbs = [], tone = 'surface', crumbsOnly = false } = Astro.props;
+const trail = [{ label: 'Home', href: '/' }, ...crumbs];
+---
+<header class:list={['ph', tone === 'surface' && 'surface', crumbsOnly && 'only']}>
+  <div class="wrap">
+    <nav aria-label="Breadcrumb" class="crumbs small">
+      <ol>
+        {trail.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
+        <li aria-current="page">{title}</li>
+      </ol>
+    </nav>
+    {!crumbsOnly && <h1>{title}</h1>}
+    {lede && <p class="lede">{lede}</p>}
+    <slot />
+  </div>
+</header>
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [...trail, { label: title, href: Astro.url.pathname }].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, site.url).href })),
+})} />
+<style>
+  .ph { padding-block: clamp(40px, 6vw, 80px) clamp(40px, 5vw, 64px); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 0; list-style: none; margin: 0 0 var(--s5); padding: 0; color: var(--text-muted); }
+  .crumbs li + li::before { content: '/'; margin-inline: 10px; color: var(--line-strong); }
+  .crumbs a { color: var(--text-muted); display: inline-block; padding-block: 10px; }
+  .crumbs a:hover { color: var(--text); }
+  .crumbs [aria-current] { padding-block: 10px; color: var(--text); }
+  .only { padding-block: var(--s5) var(--s3); }
+  .only .crumbs ol { margin: 0; }
+  h1 { font-size: var(--step-4); max-width: 18ch; }
+  .lede { margin-top: var(--s4); }
+</style>

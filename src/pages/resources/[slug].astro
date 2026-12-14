@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { getArticles, fmtDate, readMins, type Article } from '../../lib/articles';
+import { getProducts } from '../../lib/products';
+import { site, slugify } from '../../data/site';
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, all } }));
+}
+const { a, all } = Astro.props as { a: Article; all: Article[] };
+const { Content } = await render(a);
+const products = (await getProducts()).filter((p) => a.data.relatedProducts.includes(p.id));
+const more = all.filter((x) => x.id !== a.id).slice(0, 2);
+const ld = { '@context': 'https://schema.org', '@type': 'Article', headline: a.data.title, description: a.data.description, datePublished: a.data.date.toISOString().slice(0, 10), author: { '@type': 'Organization', name: site.name }, publisher: { '@type': 'Organization', name: site.name } };
+---
+<Base title={a.data.title} description={a.data.description} type="article" jsonLd={[ld]}>
+  <PageHeader title={a.data.title} crumbs={[{ label: 'Resources', href: '/resources/' }, { label: a.data.category, href: `/resources/category/${slugify(a.data.category)}/` }]} lede={a.data.description} tone="plain">
+    <p class="small muted meta">{fmtDate(a.data.date)}, {readMins(a)} min read</p>
+  </PageHeader>
+  <article class="wrap prose"><Content /></article>
+  {products.length > 0 && (
+    <section class="band surface" aria-labelledby="rp-h">
+      <div class="wrap">
+        <h2 id="rp-h" class="sh">Go further</h2>
+        <div class="grid">{products.map((p) => <ProductCard p={p} />)}</div>
+      </div>
+    </section>
+  )}
+  {more.length > 0 && (
+    <section class="band" aria-labelledby="ma-h">
+      <div class="wrap"><h2 id="ma-h" class="sh">More articles</h2><div class="grid">{more.map((m) => <ArticleCard a={m} />)}</div></div>
+    </section>
+  )}
+</Base>
+<style>
+  .meta { margin-top: var(--s4); }
+  .prose { max-width: calc(68ch + 2 * var(--gutter)); padding-bottom: var(--s9); font-size: 1.125rem; line-height: 1.65; }
+  .prose :global(h2) { font-size: var(--step-2); margin: var(--s7) 0 var(--s3); }
+  .prose :global(p) { margin: 0 0 var(--s4); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 var(--s5); display: grid; gap: var(--s2); }
+  .prose :global(strong) { font-weight: 700; }
+  .sh { font-size: var(--step-3); margin-bottom: var(--s6); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr)); gap: var(--s5); }
+</style>

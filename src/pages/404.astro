@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Page not found" description="This page could not be found." noindex>
+  <section class="band nf">
+    <div class="wrap">
+      <svg class="line" viewBox="0 0 600 80" aria-hidden="true"><path d="M0 40h360" stroke="#14243A" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M380 40h40" stroke="#C9CFD8" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14" fill="none"/><circle cx="360" cy="40" r="12" fill="#F7F8FA" stroke="#14243A" stroke-width="5"/></svg>
+      <h1>This line doesn’t go any further.</h1>
+      <p class="lede">The page you were looking for has moved or never existed. Try one of these stops instead.</p>
+      <ul class="stops">
+        <li><a class="link-arrow" href="/"><span>Home</span><Icon name="arrow" /></a></li>
+        <li><a class="link-arrow" href="/shop/"><span>Shop</span><Icon name="arrow" /></a></li>
+        <li><a class="link-arrow" href="/resources/"><span>Resources</span><Icon name="arrow" /></a></li>
+        <li><a class="link-arrow" href="/contact/"><span>Contact</span><Icon name="arrow" /></a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
+<style>
+  .line { width: min(600px, 100%); margin-bottom: var(--s6); }
+  h1 { max-width: 16ch; margin-bottom: var(--s4); }
+  .stops { list-style: none; padding: 0; margin: var(--s6) 0 0; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+</style>

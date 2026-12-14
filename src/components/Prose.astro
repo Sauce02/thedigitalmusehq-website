@@ -1,0 +1,18 @@
+---
+// Long-form text pages (policies, help). Content goes in the slot as plain HTML.
+interface Props { updated?: string }
+const { updated } = Astro.props;
+---
+<div class="wrap prose">
+  {updated && <p class="small muted upd">Last updated: {updated}</p>}
+  <slot />
+</div>
+<style>
+  .prose { max-width: calc(70ch + 2 * var(--gutter)); padding-block: var(--s7) var(--s9); font-size: 1.0625rem; line-height: 1.6; }
+  .upd { margin-bottom: var(--s6); }
+  .prose :global(h2) { font-size: var(--step-2); margin: var(--s7) 0 var(--s3); }
+  .prose :global(h3) { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin: var(--s5) 0 var(--s2); }
+  .prose :global(p) { margin: 0 0 var(--s4); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; margin: 0 0 var(--s5); display: grid; gap: var(--s2); }
+  .prose :global(.note) { padding: var(--s4) var(--s5); background: var(--surface); border-radius: var(--r2); }
+</style>

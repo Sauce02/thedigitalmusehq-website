@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
+---
+<Base title="Your purchases and downloads" description="How to find and download your purchases from The Digital Muse, and how to get help with access or refunds.">
+  <PageHeader title="Your purchases" lede="You don’t need an account to buy or download. Here is how to find your files and get help." />
+  <Prose>
+    <h2>Find your download</h2>
+    <ol>
+      <li>Search your email for the receipt from our checkout partner, Selar, sent to the address you used at checkout. Check spam and promotions folders too.</li>
+      <li>Open the link in that email. You can also sign in at selar.co with the email you paid with, switch to Customer Profile, open My Purchases and select View Receipt to reach your product.</li>
+      <li>The download is a ZIP file. On a phone, save it to Files (iPhone) or Downloads (Android), then open it with a file app. On a computer, double-click to unzip it.</li>
+    </ol>
+    <h2>Still can’t find it?</h2>
+    <p>Email <a href={`mailto:${site.email.support}`}>{site.email.support}</a> with the email address you paid with and, if you have it, your order number. We will send your link again.</p>
+    <h2>Refunds and upgrades</h2>
+    <p>You can ask for a refund within 14 days of purchase: see the <a href="/refund-policy/">refund policy</a>. Starter Edition buyers can upgrade to the Complete Edition within 30 days by paying the difference.</p>
+    <p class="note small">Customer accounts with order history are planned for a later stage of the website. Your purchases will carry over.</p>
+  </Prose>
+</Base>

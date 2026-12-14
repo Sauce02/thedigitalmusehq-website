@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CollectionCard from '../../components/CollectionCard.astro';
+import Icon from '../../components/Icon.astro';
+import { getProducts } from '../../lib/products';
+import { collections } from '../../data/collections';
+const products = await getProducts();
+const live = collections.filter((c) => products.some((p) => p.data.collection === c.slug));
+const soon = collections.filter((c) => c.status === 'coming-soon');
+---
+<Base title="Shop digital guides, templates and tools" description="Browse The Digital Muse catalogue: career and remote-work guides, editable templates, trackers and AI prompt libraries, with clear prices and instant digital delivery.">
+  <PageHeader title="Shop" lede="Guides, templates and tools you can download and use straight away. Filter by collection or search by what you need." />
+
+  <section class="band tight">
+    <div class="wrap">
+      <form class="filters" role="search" aria-label="Filter products" data-filters onsubmit="return false">
+        <div class="field grow">
+          <label for="q">Search products</label>
+          <div class="qrow">
+            <Icon name="search" />
+            <input id="q" name="q" type="search" autocomplete="off" placeholder="e.g. CV, LinkedIn, freelance" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="col">Collection</label>
+          <select id="col" name="col">
+            <option value="">All collections</option>
+            {live.map((c) => <option value={c.slug}>{c.name}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="sort">Sort by</label>
+          <select id="sort" name="sort">
+            <option value="order">Recommended</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+          </select>
+        </div>
+      </form>
+      <p class="count small muted" aria-live="polite" data-count>{products.length} products</p>
+      <div class="grid" data-grid>
+        {products.map((p) => <ProductCard p={p} headingLevel="h2" />)}
+      </div>
+      <div class="empty" data-empty hidden>
+        <h2>No products match that search.</h2>
+        <p class="muted">Try a shorter word, or <button type="button" class="linkish" data-reset>clear the filters</button>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band surface" aria-labelledby="soon-h">
+    <div class="wrap">
+      <h2 id="soon-h">Coming to the shop</h2>
+      <p class="lede">These collections are being prepared. Each will open here when its first product is ready.</p>
+      <div class="soon-grid">{soon.map((c) => <CollectionCard c={c} />)}</div>
+    </div>
+  </section>
+</Base>
+<style>
+  .filters { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: end; margin-bottom: var(--s4); }
+  .qrow { display: flex; align-items: center; gap: var(--s2); padding-left: 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r1); background: var(--raised); }
+  .qrow:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--navy); }
+  .qrow input { border: 0 !important; outline: none !important; padding-left: 0 !important; }
+  .count { margin-bottom: var(--s5); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: var(--s4); }
+  .empty { padding: var(--s7) 0; }
+  .empty h2 { font-size: var(--step-2); margin-bottom: var(--s3); }
+  .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; min-height: 44px; }
+  .soon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s6); }
+  @media (max-width: 1000px) { .soon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .soon-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 760px) { .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grow { grid-column: 1 / -1; } }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-filters]')!;
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('[data-product]')];
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const empty = document.querySelector<HTMLElement>('[data-empty]')!;
+  const q = f.querySelector<HTMLInputElement>('#q')!;
+  const col = f.querySelector<HTMLSelectElement>('#col')!;
+  const sort = f.querySelector<HTMLSelectElement>('#sort')!;
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q')!;
+  if (params.get('collection')) col.value = params.get('collection')!;
+  function apply() {
+    const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok = (!col.value || c.dataset.collection === col.value) && terms.every((t) => c.dataset.search!.includes(t));
+      c.hidden = !ok; if (ok) shown++;
+    });
+    const key = (c: HTMLElement) => Number(c.dataset.price || 0);
+    const sorted = [...cards].sort((a, b) => sort.value === 'price-asc' ? key(a) - key(b) : sort.value === 'price-desc' ? key(b) - key(a) : Number(a.dataset.order) - Number(b.dataset.order));
+    sorted.forEach((c) => grid.appendChild(c));
+    count.textContent = `${shown} ${shown === 1 ? 'product' : 'products'}`;
+    empty.hidden = shown > 0;
+  }
+  f.addEventListener('input', apply);
+  document.querySelector('[data-reset]')?.addEventListener('click', () => { f.reset(); apply(); q.focus(); });
+  apply();
+</script>

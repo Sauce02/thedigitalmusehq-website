@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
+---
+<Base title="Refund policy" description="The Digital Muse refund policy: ask for a full refund within 14 days of purchase.">
+  <PageHeader title="Refund policy" />
+  <Prose updated="14 December 2026">
+    <p>We want our resources to be useful to you. If a product isn’t right for you, email <a href={`mailto:${site.email.support}`}>{site.email.support}</a> within 14 days of your purchase, with your order number, and tell us briefly why. We will refund the full price to your original payment method, usually within 10 working days. Payment provider fees are refunded where the provider returns them to us.</p>
+    <p>After a refund, your licence to use the product ends, and please delete the files.</p>
+    <p>We may decline repeated refund requests from the same person.</p>
+    <p>If a file is faulty or missing, tell us and we will fix or replace it first.</p>
+    <h2>Upgrades</h2>
+    <p>Bought the Starter Edition of The Remote Work Playbook 2027? Within 30 days of your purchase you can upgrade to the Complete Edition by paying only the difference. Email <a href={`mailto:${site.email.support}`}>{site.email.support}</a> with your order number and we will send you the upgrade link.</p>
+    <h2>Your rights</h2>
+    <p>This policy does not affect your legal rights as a consumer in your country.</p>
+  </Prose>
+</Base>

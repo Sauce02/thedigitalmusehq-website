@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icon from '../components/Icon.astro';
+---
+<Base title="Search" description="Search The Digital Muse products, collections and articles." noindex>
+  <PageHeader title="Search" lede="Find products, collections and articles.">
+    <form class="sform" role="search" data-sform>
+      <label for="sq" class="visually-hidden">Search terms</label>
+      <div class="qrow"><Icon name="search" /><input id="sq" name="q" type="search" autocomplete="off" placeholder="e.g. CV template, freelance, AI prompts" /></div>
+      <button class="btn" type="submit">Search</button>
+    </form>
+  </PageHeader>
+  <section class="band tight">
+    <div class="wrap">
+      <p class="small muted" aria-live="polite" data-status></p>
+      <ol class="results" data-results></ol>
+    </div>
+  </section>
+</Base>
+<style>
+  .sform { display: flex; gap: var(--s2); flex-wrap: wrap; margin-top: var(--s6); max-width: 720px; }
+  .qrow { flex: 1 1 280px; display: flex; align-items: center; gap: var(--s2); padding-left: 14px; border: 1.5px solid var(--line-strong); border-radius: var(--r1); background: var(--raised); }
+  .qrow:focus-within { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--navy); }
+  .qrow input { flex: 1; min-height: 48px; border: 0; background: transparent; font: 1.0625rem var(--sans); color: var(--text); }
+  .qrow input:focus { outline: none; }
+  .results { list-style: none; margin: var(--s5) 0 0; padding: 0; display: grid; gap: var(--s5); max-width: 760px; }
+  .results :global(a) { font-family: var(--serif); font-size: var(--step-2); text-decoration: none; }
+  .results :global(a:hover) { text-decoration: underline; }
+  .results :global(.t) { font-size: 0.875rem; color: var(--text-muted); }
+</style>
+<script>
+  type Item = { type: string; title: string; url: string; text: string; keywords: string };
+  const form = document.querySelector<HTMLFormElement>('[data-sform]')!;
+  const input = form.querySelector<HTMLInputElement>('input')!;
+  const out = document.querySelector<HTMLOListElement>('[data-results]')!;
+  const status = document.querySelector<HTMLElement>('[data-status]')!;
+  let index: Item[] | null = null;
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  async function run(q: string) {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { out.innerHTML = ''; status.textContent = 'Type what you are looking for.'; return; }
+    status.textContent = 'Searching…';
+    try { index ??= await (await fetch('/search.json')).json(); } catch { status.textContent = 'Search is not available right now. Browse the shop instead.'; return; }
+    const scored = index!.map((it) => {
+      const title = it.title.toLowerCase(), hay = `${it.title} ${it.text} ${it.keywords}`.toLowerCase();
+      if (!terms.every((t) => hay.includes(t))) return null;
+      return { it, score: terms.reduce((s, t) => s + (title.includes(t) ? 3 : 1), 0) };
+    }).filter(Boolean).sort((a, b) => b!.score - a!.score) as { it: Item }[];
+    status.textContent = scored.length ? `${scored.length} ${scored.length === 1 ? 'result' : 'results'} for “${q}”` : `Nothing found for “${q}”. Try a shorter word or browse the shop.`;
+    out.innerHTML = scored.map(({ it }) => `<li><p class="t">${esc(it.type)}</p><a href="${esc(it.url)}">${esc(it.title)}</a><p class="muted">${esc(it.text)}</p></li>`).join('');
+  }
+  const q0 = new URLSearchParams(location.search).get('q') ?? '';
+  input.value = q0; run(q0);
+  form.addEventListener('submit', (e) => { e.preventDefault(); history.replaceState(null, '', `?q=${encodeURIComponent(input.value)}`); run(input.value); });
+</script>
