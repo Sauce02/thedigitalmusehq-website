@@ -1,0 +1,145 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Admin editor for thedigitalmusehq.com. Sign in with a GitHub token ("Sign In with Token").
+# Every save is a commit to main, which republishes the site in about 2 minutes.
+backend:
+  name: github
+  repo: Sauce02/thedigitalmusehq-website
+  branch: main
+  commit_messages:
+    create: "Admin: add {{collection}} {{slug}}"
+    update: "Admin: update {{collection}} {{slug}}"
+    delete: "Admin: delete {{collection}} {{slug}}"
+    uploadMedia: "Admin: upload {{path}}"
+    deleteMedia: "Admin: delete {{path}}"
+
+site_url: https://thedigitalmusehq.com
+display_url: https://thedigitalmusehq.com
+media_folder: /public/images/products
+public_folder: /images/products
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Each product has its own page in the shop. Set Status to Live to show it, Draft to hide it.
+    folder: /src/content/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    summary: "{{name}} {{edition}} ({{status}})"
+    slug: "{{name}} {{edition}}"
+    sortable_fields: [order, name]
+    fields:
+      - { label: Product name, name: name, widget: string }
+      - { label: Edition, name: edition, widget: string, required: false, hint: "e.g. Starter Edition. Leave empty if there is only one edition." }
+      - { label: Series id, name: series, widget: string, required: false, hint: "Same value for editions of one product, e.g. remote-work-playbook-2027. Lower case with hyphens." }
+      - label: Collection
+        name: collection
+        widget: select
+        options:
+          - { label: "Career & Remote Work", value: career-remote-work }
+          - { label: "AI & Digital Productivity", value: ai-productivity }
+          - { label: "Business & Entrepreneurship", value: business-entrepreneurship }
+          - { label: "Digital Skills & Learning", value: digital-skills }
+          - { label: "Professional Templates & Workbooks", value: templates-workbooks }
+      - label: Status
+        name: status
+        widget: select
+        default: draft
+        options:
+          - { label: "Live (shown in the shop)", value: live }
+          - { label: "Coming soon", value: coming-soon }
+          - { label: "Draft (hidden)", value: draft }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Order in the shop, name: order, widget: number, value_type: int, default: 100, hint: "Lower numbers show first." }
+      - label: Price
+        name: price
+        widget: object
+        fields:
+          - { label: Price in US dollars, name: usd, widget: number, value_type: int, required: false }
+          - { label: Price in naira (buyers in Nigeria), name: ngn, widget: number, value_type: int, required: false }
+      - label: Checkout
+        name: checkout
+        widget: object
+        hint: "Paste the Selar product link. While it is empty, the buy button says Checkout opens soon."
+        fields:
+          - { label: Provider, name: provider, widget: string, default: Selar }
+          - { label: Checkout link, name: url, widget: string, required: false, pattern: ['^$|^https://', 'Must start with https://'] }
+      - { label: Tagline, name: tagline, widget: string }
+      - { label: Short description (cards), name: short, widget: text }
+      - { label: Overview paragraphs, name: overview, widget: list, field: { label: Paragraph, name: p, widget: text } }
+      - { label: What it helps you do, name: benefits, widget: list, field: { label: Benefit, name: b, widget: string } }
+      - { label: Who it is for, name: forWho, widget: list, field: { label: Reader, name: w, widget: string } }
+      - { label: Who it is not for, name: notFor, widget: list, required: false, field: { label: Line, name: n, widget: string } }
+      - label: What is included
+        name: included
+        widget: list
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Detail, name: detail, widget: text }
+      - label: Format
+        name: format
+        widget: object
+        fields:
+          - { label: Summary, name: summary, widget: text }
+          - { label: Pages, name: pages, widget: number, value_type: int, required: false }
+          - { label: Editable files, name: files, widget: number, value_type: int, required: false }
+          - { label: Delivery, name: delivery, widget: string, default: "Instant download link by email after payment." }
+      - label: Cover
+        name: cover
+        widget: object
+        hint: "Upload a WebP or JPG cover, 900 x 1273 px for the large one and 480 x 679 px for the small one."
+        fields:
+          - { label: Large cover, name: src, widget: image }
+          - { label: Small cover, name: small, widget: image }
+          - { label: Cover description (for screen readers), name: alt, widget: string }
+          - { label: Width, name: width, widget: number, value_type: int, default: 900 }
+          - { label: Height, name: height, widget: number, value_type: int, default: 1273 }
+      - label: Preview pages
+        name: previews
+        widget: list
+        required: false
+        fields:
+          - { label: Page image, name: src, widget: image, media_folder: /public/images/previews, public_folder: /images/previews }
+          - { label: Description, name: alt, widget: string }
+          - { label: Caption, name: caption, widget: string }
+      - label: Questions and answers
+        name: faqs
+        widget: list
+        required: false
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - label: Search engines
+        name: seo
+        widget: object
+        fields:
+          - { label: Page title, name: title, widget: string, pattern: ['^.{1,65}$', 'Keep it under 65 characters'] }
+          - { label: Description, name: description, widget: text, pattern: ['^.{1,160}$', 'Keep it under 160 characters'] }
+
+  - name: articles
+    label: Articles
+    label_singular: Article
+    description: Articles in Resources. Tick Draft to keep one off the site.
+    folder: /src/content/articles
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{category}})"
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, pattern: ['^.{1,160}$', 'Keep it under 160 characters'] }
+      - label: Category
+        name: category
+        widget: select
+        options: ['Career advice', 'Remote work', 'AI tools', 'Productivity', 'Digital entrepreneurship', 'Freelancing', 'Professional development', 'Digital business insights']
+      - { label: Date, name: date, widget: datetime, time_format: false, date_format: YYYY-MM-DD, format: YYYY-MM-DD }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - { label: Related product ids, name: relatedProducts, widget: list, required: false, hint: "File names of products, e.g. remote-work-playbook-2027-complete" }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Article, name: body, widget: markdown }
