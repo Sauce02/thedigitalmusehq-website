@@ -10,10 +10,10 @@ const principles = [
 ];
 ---
 <Base title="About The Digital Muse" description="The Digital Muse is a digital resource brand that makes useful knowledge, tools and templates accessible to people building careers and income in the digital economy.">
-  <PageHeader title="About The Digital Muse" lede="The product shop of a digital consultant: guides, templates and tools for building a career and an income online." />
+  <PageHeader tone="hero" title="About The Digital Muse" lede="The product shop of a digital consultant: guides, templates and tools for building a career and an income online." />
 
   <section class="band">
-    <div class="wrap two">
+    <div class="wrap two" data-reveal>
       <div>
         <h2>Why we exist</h2>
       </div>
@@ -27,11 +27,11 @@ const principles = [
 
   <section class="band dark mv" aria-label="Mission and vision">
     <div class="wrap mv-grid">
-      <div>
+      <div data-reveal data-tilt class="mv-card">
         <h2 class="lbl">Our mission</h2>
         <p class="big">To make useful knowledge, digital resources and modern tools accessible to people seeking to grow, work smarter and create opportunities in an increasingly digital world.</p>
       </div>
-      <div>
+      <div data-reveal data-tilt class="mv-card" style="--d:150ms">
         <h2 class="lbl">Our vision</h2>
         <p class="big">To become a trusted global destination for practical digital resources, career development, productivity and innovation.</p>
       </div>
@@ -39,19 +39,19 @@ const principles = [
   </section>
 
   <section class="band" aria-labelledby="ph-h">
-    <div class="wrap two">
+    <div class="wrap two" data-reveal>
       <div>
         <h2 id="ph-h">How we work</h2>
         <p class="muted">Our philosophy, and our approach to digital learning and resources.</p>
       </div>
       <dl class="pr">
-        {principles.map((p) => <div><dt>{p.t}</dt><dd class="muted">{p.d}</dd></div>)}
+        {principles.map((p, i) => <div data-reveal style={`--d:${i * 100}ms`}><dt>{p.t}</dt><dd class="muted">{p.d}</dd></div>)}
       </dl>
     </div>
   </section>
 
   <section class="band surface" aria-labelledby="q-h">
-    <div class="wrap two">
+    <div class="wrap two" data-reveal>
       <div><h2 id="q-h">Our commitment to quality</h2></div>
       <div class="body">
         <p>Before a product is released, its facts are checked against dated sources and its spreadsheet formulas are tested with sample data. When platform rules or prices change, we update the product and date the change.</p>
@@ -67,7 +67,9 @@ const principles = [
   @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
   h2 { margin-bottom: var(--s3); }
   .body p { font-size: var(--step-1); line-height: 1.55; max-width: 60ch; }
-  .mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s8); }
+  .mv { overflow-x: clip; }
+  .mv-card { padding: var(--s7) var(--s6); background: var(--navy-2); border-radius: var(--r3); transition: transform 300ms var(--ease); }
+  .mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }
   @media (max-width: 860px) { .mv-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s7); } }
   .lbl { font-size: var(--step-3); color: var(--on-dark); margin-bottom: var(--s4); }
   .big { font-family: var(--serif); font-size: var(--step-2); line-height: 1.3; }

@@ -1,6 +1,7 @@
 ---
 import Price from './Price.astro';
 import Icon from './Icon.astro';
+import BookMockup from './BookMockup.astro';
 import { productUrl, productTitle, collectionOf, isBuyable, type Product } from '../lib/products';
 interface Props { p: Product; headingLevel?: 'h2' | 'h3' }
 const { p, headingLevel = 'h3' } = Astro.props;
@@ -9,9 +10,9 @@ const d = p.data;
 const col = collectionOf(p);
 const search = [d.name, d.edition, d.short, col?.name, ...d.benefits].join(' ').toLowerCase();
 ---
-<article class="pcard" data-product data-collection={d.collection} data-price={d.price.usd ?? ''} data-order={d.order} data-search={search}>
+<article class="pcard" data-reveal data-tilt data-product data-collection={d.collection} data-price={d.price.usd ?? ''} data-order={d.order} data-search={search}>
   <a class="cover" href={productUrl(p)} tabindex="-1" aria-hidden="true">
-    <img src={d.cover.small} alt="" width="480" height="679" loading="lazy" decoding="async" />
+    <BookMockup src={d.cover.small} alt="" width={200} tilt={-22} depth={d.format.pages && d.format.pages < 100 ? 0.045 : 0.07} />
   </a>
   <div class="body">
     <p class="cat small">{col?.name}</p>
@@ -30,9 +31,10 @@ const search = [d.name, d.edition, d.short, col?.name, ...d.benefits].join(' ').
 <style>
   .pcard { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s5); padding: var(--s5); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r2); transition: border-color 200ms var(--ease); }
   .pcard:hover { border-color: var(--line-strong); }
-  .cover { display: block; align-self: start; background: var(--surface); padding: var(--s4); border-radius: var(--r1); }
-  .cover img { box-shadow: 0 12px 24px -10px rgba(10,18,30,.45); border-radius: 2px; transition: transform 250ms var(--ease); }
-  .pcard:hover .cover img { transform: translateY(-3px); }
+  .cover { display: grid; place-items: center; align-self: stretch; background: var(--navy); padding: var(--s6) var(--s4) var(--s7); border-radius: var(--r2); min-height: 280px; }
+  .cover :global(.book) { width: min(200px, 80%); }
+  .pcard { transition: border-color 200ms var(--ease), transform 300ms var(--ease), box-shadow 300ms var(--ease); }
+  .pcard:hover { box-shadow: 0 24px 48px -24px rgba(10, 18, 30, 0.35); }
   .body { display: grid; gap: var(--s3); align-content: start; }
   .cat { color: var(--text-muted); }
   .title { font-family: var(--serif); font-size: var(--step-2); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em; }
@@ -43,5 +45,5 @@ const search = [d.name, d.edition, d.short, col?.name, ...d.benefits].join(' ').
   .foot { display: grid; gap: var(--s4); margin-top: var(--s3); }
   .acts { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .soon { font-weight: 700; color: var(--text-muted); padding-inline: var(--s2); }
-  @media (max-width: 520px) { .pcard { grid-template-columns: minmax(0, 1fr); } .cover { max-width: 220px; } }
+  @media (max-width: 520px) { .pcard { grid-template-columns: minmax(0, 1fr); } .cover { min-height: 240px; } }
 </style>

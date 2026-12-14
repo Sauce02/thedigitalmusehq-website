@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import BookMockup from '../components/BookMockup.astro';
+import MetroMap from '../components/MetroMap.astro';
 import CollectionCard from '../components/CollectionCard.astro';
 import Price from '../components/Price.astro';
 import BuyButton from '../components/BuyButton.astro';
@@ -45,29 +46,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 >
   <!-- Hero: one message, one main action, the product in view -->
   <section class="hero dark" aria-labelledby="hero-h" data-depth-scene>
-    <svg class="metro" data-anim data-depth="14" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <g class="lines" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
-        <path id="rA" class="ln l1" pathLength="1" d="M-20 700H500L620 580H780L900 460H1220" />
-        <path id="rB" class="ln l2" pathLength="1" d="M700-20V180L800 280V560L920 680V740" />
-        <path id="rC" class="ln l3" pathLength="1" d="M1220 140H1000L900 240H760L700 300V740" />
-        <path id="rD" class="ln l4" pathLength="1" d="M1100-20V160L1160 220V740" />
-      </g>
-      <g class="trains">
-        <circle r="7" class="tr t1"><animateMotion dur="11s" begin="2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#rA" /></animateMotion></circle>
-        <circle r="7" class="tr t2"><animateMotion dur="9s" begin="2.6s" repeatCount="indefinite"><mpath href="#rB" /></animateMotion></circle>
-        <circle r="7" class="tr t3"><animateMotion dur="13s" begin="3s" repeatCount="indefinite"><mpath href="#rC" /></animateMotion></circle>
-        <circle r="7" class="tr t4"><animateMotion dur="8s" begin="3.2s" repeatCount="indefinite"><mpath href="#rD" /></animateMotion></circle>
-      </g>
-      <g class="stations">
-        <g class="st" style="--sd:1.2s"><circle cx="620" cy="580" r="11" /><text x="560" y="625">Lagos</text></g>
-        <g class="st" style="--sd:1.4s"><circle cx="800" cy="280" r="14" /><text x="822" y="290">London</text></g>
-        <g class="st" style="--sd:1.6s"><circle cx="900" cy="460" r="11" /><text x="918" y="496">Toronto</text></g>
-        <g class="st" style="--sd:1.5s"><circle cx="700" cy="100" r="11" /><text x="720" y="106">New York</text></g>
-        <g class="st" style="--sd:1.3s"><circle cx="900" cy="240" r="11" /><text x="918" y="226">Mumbai</text></g>
-        <g class="st" style="--sd:1.8s"><circle cx="1100" cy="100" r="11" /><text x="1060" y="70">Manila</text></g>
-        <g class="st" style="--sd:1.9s"><circle cx="920" cy="680" r="11" /><text x="940" y="686">Johannesburg</text></g>
-      </g>
-    </svg>
+    <MetroMap />
     <div class="wrap hero-grid">
       <div class="hero-copy" data-depth="-6">
         <h1 id="hero-h">Your next opportunity starts with the right <span class="route">resources.</span></h1>
@@ -89,7 +68,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     </div>
     <div class="figures">
       <div class="wrap fig-row">
-        {figures.map((f) => <p data-reveal><span class="fig num" data-count={f.n}>{f.n}</span><span class="fl">{f.l}</span></p>)}
+        {figures.map((f) => <p data-reveal><span class="fig num" data-countup={f.n}>{f.n}</span><span class="fl">{f.l}</span></p>)}
       </div>
     </div>
   </section>
@@ -304,23 +283,8 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   }
 
 
-  /* Metro map behind the hero */
   .hero { position: relative; isolation: isolate; }
   .hero-grid, .figures { position: relative; z-index: 1; }
-  .metro { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.55; pointer-events: none; }
-  .ln { stroke-dasharray: 1; stroke-dashoffset: 0; }
-  .l1 { stroke: var(--accent); } .l2 { stroke: #6f9be0; } .l3 { stroke: #8d97a6; } .l4 { stroke: #4f6788; }
-  .tr { fill: var(--on-dark); opacity: 0; }
-  .st circle { fill: var(--navy); stroke: var(--on-dark); stroke-width: 5; }
-  .st text { fill: var(--on-dark-muted); font: 600 20px var(--sans); }
-  :global(html.motion) .ln { stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; }
-  :global(html.motion) .l2 { animation-delay: 0.25s; } :global(html.motion) .l3 { animation-delay: 0.45s; } :global(html.motion) .l4 { animation-delay: 0.6s; }
-  :global(html.motion) .tr { animation: on 0.4s 2.2s forwards; }
-  :global(html.motion) .st { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.5s var(--sd) var(--ease) forwards; }
-  @keyframes draw { to { stroke-dashoffset: 0; } }
-  @keyframes on { to { opacity: 0.95; } }
-  @keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
-  @media (max-width: 960px) { .metro { opacity: 0.35; } }
 
   /* Hero entrance */
   :global(html.motion) .hero-copy > * { opacity: 0; transform: translateY(24px); animation: rise 800ms var(--ease) forwards; }
