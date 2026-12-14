@@ -1,0 +1,33 @@
+# Builds the site and publishes it to Cloudflare Pages on every push to main,
+# including saves from the admin editor at /admin. If the build fails (for example
+# a product is missing a required field), nothing is published and the live site stays as it was.
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 503c4105a2d3073fe60a13ba96e0b7ce
+          command: pages deploy dist --project-name thedigitalmusehq-website --branch main --commit-dirty=true
