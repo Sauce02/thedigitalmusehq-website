@@ -64,7 +64,7 @@ img, svg { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
-.dark :focus-visible { outline-color: var(--accent); }
+.dark :focus-visible, .charcoal :focus-visible { outline-color: var(--accent); }
 
 h1, h2, h3, h4 {
   font-family: var(--serif);
@@ -92,6 +92,7 @@ p + p { margin-top: var(--s4); }
 .dark { background: var(--navy); color: var(--on-dark); }
 .dark .muted, .dark .lede { color: var(--on-dark-muted); }
 .charcoal { background: var(--charcoal); color: var(--on-dark); }
+.charcoal .muted, .charcoal .lede { color: var(--on-dark-muted); }
 .measure { max-width: 65ch; }
 .stack > * + * { margin-top: var(--s4); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -157,6 +158,10 @@ p + p { margin-top: var(--s4); }
 
 .status-note { padding: var(--s4) var(--s5); border-radius: var(--r2); background: var(--surface); color: var(--text); }
 .dark .status-note { background: var(--navy-2); color: var(--on-dark); }
+
+/* Scroll reveal (motion.ts adds .pre to anything below the fold, then .in when it arrives) */
+html.motion [data-reveal].pre { opacity: 0; transform: perspective(1200px) translateY(48px) rotateX(9deg); transform-origin: 50% 100%; }
+html.motion [data-reveal].pre.in { opacity: 1; transform: none; transition: opacity 700ms var(--ease) var(--d, 0ms), transform 1000ms var(--ease) var(--d, 0ms); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
