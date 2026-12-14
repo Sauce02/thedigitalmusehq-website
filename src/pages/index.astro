@@ -19,35 +19,10 @@ const c = complete.data;
 const s = starter.data;
 const [lead, ...rest] = collections;
 
-const offers = [
-  'Digital guides and playbooks',
-  'Career development resources',
-  'AI tools and productivity resources',
-  'Professional templates',
-  'Business and income-building resources',
-  'Practical workbooks and learning materials',
-];
-
-const reasons = [
-  { t: 'Practical, actionable resources', d: 'Every guide ends in something you do: a CV you rewrite, a list you build, a message you send. Exercises and trackers come with it.' },
-  { t: 'Carefully organised information', d: 'Facts are dated and labelled as verified, estimate, recommendation or illustrative, so you know what you can rely on and what to check.' },
-  { t: 'Tools you can edit', d: 'AI prompts, spreadsheet trackers and templates you can open in Word, Excel, Google Docs or Sheets, built for how people work now.' },
-  { t: 'Made for real-world implementation', d: 'Written for people in different countries, with country notes on getting paid, staying legal and avoiding scams.' },
-  { t: 'A growing library', d: 'The Remote Work Playbook is the first title. AI productivity, business and template collections are being prepared, each labelled until it is ready.' },
-];
-
 const steps = [
   { t: 'Discover', d: 'Find the resources that match your goals. Compare editions and see exactly what is inside before you pay.' },
   { t: 'Access', d: 'Pay through a secure checkout and receive your download link by email straight away.' },
   { t: 'Implement', d: 'Work through the guides, fill in the templates and track your progress with the tools.' },
-];
-
-const expect = [
-  { t: 'Facts with dates and sources', d: 'Platform rules, prices and laws change. Our guides date each fact and point you to the official source.' },
-  { t: 'Files you can edit', d: 'Templates, workbooks and trackers come as Word and Excel files you can fill in, not locked PDFs.' },
-  { t: 'Honest about results', d: 'Our resources are educational. They give you a method and tools; they do not promise jobs, clients or income.' },
-  { t: 'Help when you need it', d: `Questions about a download, access or a refund go to ${site.email.support}.` },
-  { t: 'A 14-day refund policy', d: 'If a resource is not right for you, ask for a refund within 14 days of purchase.' },
 ];
 
 const figures = [
@@ -57,6 +32,9 @@ const figures = [
   { n: '20', l: 'editable Word and Excel files' },
 ];
 
+const inc = Object.fromEntries(c.included.map((i) => [i.title, i.detail]));
+const homeFaqs = c.faqs.slice(0, 5);
+
 const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url };
 ---
 <Base
@@ -65,96 +43,102 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   description="Practical digital guides, templates and tools to build skills, advance your career, work smarter with AI and create income. Home of The Remote Work Playbook 2027."
   jsonLd={[websiteLd]}
 >
-  <!-- Hero -->
-  <section class="hero">
-    <div class="hero-copy">
-      <h1>Your next opportunity starts with the right <span class="route">resources.</span></h1>
-      <p class="lede">Guides, templates and trackers from a digital consultant, made to help you get hired remotely, use AI in your work and earn online. Each one ends in work you can finish this week.</p>
-      <div class="ctas">
-        <a class="btn" href="/shop/">Explore our products</a>
-        <a class="btn ghost" href="/about/">Discover The Digital Muse</a>
+  <!-- Hero: one message, one main action, the product in view -->
+  <section class="hero dark" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 id="hero-h">Your next opportunity starts with the right <span class="route">resources.</span></h1>
+        <p class="lede">Guides, templates and trackers from a digital consultant, made to help you get hired remotely, use AI in your work and earn online. Each one ends in work you can finish this week.</p>
+        <div class="ctas">
+          <a class="btn gold" href="#editions">Get the Playbook</a>
+          <a class="btn ghost" href="/products/remote-work-playbook-2027-complete/#pv-h">Look inside the book</a>
+        </div>
+        <p class="hero-note">From <strong class="num">${s.price.usd}</strong> USD, or <span class="num">₦{s.price.ngn?.toLocaleString('en-NG')}</span> for buyers in Nigeria. Download link by email, files you can edit, and a 14-day refund policy.</p>
       </div>
-    </div>
-    <div class="hero-stage dark" aria-label="The Remote Work Playbook 2027">
-      <div class="stage-inner">
-        <BookMockup src={s.cover.small} alt={s.cover.alt} width={210} tilt={-24} class="b-starter" />
+      <div class="hero-stage" aria-label="The Remote Work Playbook 2027">
+        <BookMockup src={s.cover.small} alt={s.cover.alt} width={200} tilt={-24} class="b-starter" />
         <BookMockup src={c.cover.src} alt={c.cover.alt} width={330} tilt={-16} eager class="b-complete" />
         <figure class="page-card">
           <img src="/images/previews/rwp27-complete-p49.webp" alt="" width="820" height="1161" loading="eager" />
         </figure>
       </div>
-      <p class="stage-cap">
-        <span>New: <a href="/products/remote-work-playbook-2027-complete/">The Remote Work Playbook 2027</a></span>
-        <span class="muted">Starter and Complete editions</span>
-      </p>
+    </div>
+    <div class="figures">
+      <div class="wrap fig-row">
+        {figures.map((f) => <p><span class="fig num">{f.n}</span><span class="fl">{f.l}</span></p>)}
+      </div>
     </div>
   </section>
 
-  <section class="figures" aria-label="The Remote Work Playbook in numbers">
-    <div class="wrap fig-row">
-      {figures.map((f) => <p><span class="fig num">{f.n}</span><span class="fl">{f.l}</span></p>)}
-    </div>
-  </section>
-
-  <!-- Brand introduction -->
-  <section class="band intro">
+  <!-- The problem and the approach -->
+  <section class="band intro" aria-labelledby="intro-h">
     <div class="wrap intro-grid">
+      <h2 id="intro-h">Consulting know-how, written down so you can use it yourself.</h2>
       <div>
-        <h2>Consulting know-how, written down so you can use it yourself.</h2>
-        <p class="lede">The Digital Muse is run by a digital consultant. Instead of advice paid for by the hour, you get the method on paper: the steps, the templates and the tools, ready to open today.</p>
+        <p class="lede">Most advice on remote work and online income is free, scattered and written for one country. The Digital Muse is run by a digital consultant. Instead of advice paid for by the hour, you get the method on paper: the steps, the templates and the tools.</p>
         <p class="muted measure">Each product is organised around one goal, such as getting hired remotely or pricing your services, and takes you from the first step to finished work.</p>
       </div>
-      <div class="offers">
-        <h3 class="visually-hidden">What you will find here</h3>
-        <ul>{offers.map((o) => <li>{o}</li>)}</ul>
-      </div>
     </div>
   </section>
 
-  <!-- Collections -->
-  <section class="band surface" aria-labelledby="col-h">
+  <!-- What is inside: varied tiles, sized by how much each part holds -->
+  <section class="band surface" aria-labelledby="inside-h">
     <div class="wrap">
       <div class="sec-head">
-        <h2 id="col-h">Explore our collections</h2>
-        <p class="lede">Start with Career &amp; Remote Work. The other collections are in preparation and marked as coming soon.</p>
+        <h2 id="inside-h">Inside The Remote Work Playbook 2027</h2>
+        <p class="lede">{c.short}</p>
       </div>
-      <div class="col-grid">
-        <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
-        {rest.map((x) => <div><CollectionCard c={x} /></div>)}
+      <div class="bento">
+        <article class="tile t-book">
+          <div class="t-text">
+            <h3>The 208-page book</h3>
+            <p class="muted">{inc['The book (208 pages, PDF)']}</p>
+          </div>
+          <img class="t-page" src="/images/previews/rwp27-complete-p49.webp" alt="Module 7 page on international remote employment with a table of verified job sources" width="820" height="1161" loading="lazy" />
+        </article>
+        <article class="tile t-guides dark">
+          <p class="t-num num">12</p>
+          <h3>Career guides</h3>
+          <p class="muted">{inc['12 career guides']}</p>
+        </article>
+        <article class="tile t-prompts">
+          <p class="t-num num">150</p>
+          <h3>AI prompts</h3>
+          <p class="muted">For job search, client work and productivity.</p>
+        </article>
+        <article class="tile t-sheets">
+          <h3>Spreadsheet tools</h3>
+          <p class="muted">{inc['Spreadsheet tools']}</p>
+        </article>
+        <article class="tile t-work">
+          <img class="t-page" src="/images/previews/rwp27-complete-p155.webp" alt="First page of the 30-Day Implementation Workbook" width="820" height="1161" loading="lazy" />
+          <div class="t-text">
+            <h3>Workbooks and templates</h3>
+            <p class="muted">{inc['Workbooks']} {inc['Templates']}</p>
+          </div>
+        </article>
+        <article class="tile t-ref charcoal">
+          <h3>Reference guides</h3>
+          <p class="muted">{inc['Reference guides']}</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- Featured product -->
-  <section class="band featured" aria-labelledby="fp-h">
+  <!-- Editions -->
+  <section class="band" id="editions" aria-labelledby="ed-h">
     <div class="wrap">
-      <div class="fp-top">
-        <div class="fp-visual">
-          <BookMockup src={c.cover.src} alt={c.cover.alt} width={360} tilt={-14} />
-          <div class="thumbs" aria-label="Pages from the book">
-            {c.previews.slice(0, 3).map((p) => (
-              <figure><img src={p.src} alt={p.alt} width="820" height="1161" loading="lazy" /><figcaption class="small muted">{p.caption}</figcaption></figure>
-            ))}
-          </div>
-        </div>
-        <div class="fp-copy">
-          <p class="pub muted">Published by The Digital Muse</p>
-          <h2 id="fp-h">The Remote Work Playbook 2027</h2>
-          <p class="fp-tag">{c.tagline}</p>
-          <p class="lede">A complete guide to building a global career and remote income: international remote jobs, freelancing, consulting, digital products and supplementary work, with the tools to act on each.</p>
-          <h3 class="h-sm">What it helps you do</h3>
-          <ul class="checks">{c.benefits.map((b) => <li><Icon name="check" size={20} />{b}</li>)}</ul>
-        </div>
+      <div class="sec-head">
+        <h2 id="ed-h">Choose your edition</h2>
+        <p class="lede">Start small or get the whole system. If you start with the Starter Edition, you can upgrade within 30 days by paying the difference.</p>
       </div>
-
-      <h3 class="ed-h" id="editions">Choose your edition</h3>
       <div class="editions">
         <article class="ed ed-complete dark">
           <div class="ed-head">
-            <h4>{c.edition}</h4>
+            <h3>{c.edition}</h3>
             <p class="muted">{c.short}</p>
           </div>
-          <ul class="ed-list">{c.included.slice(0, 6).map((i) => <li><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></li>)}</ul>
+          <ul class="ed-list">{c.included.slice(0, 6).map((i) => <li><Icon name="check" size={20} /><span><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></span></li>)}</ul>
           <div class="ed-foot">
             <Price usd={c.price.usd} ngn={c.price.ngn} size="lg" />
             <BuyButton url={c.checkout.url} provider={c.checkout.provider} label={`Buy the ${c.edition}`} tone="gold" />
@@ -163,10 +147,10 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
         </article>
         <article class="ed ed-starter">
           <div class="ed-head">
-            <h4>{s.edition}</h4>
+            <h3>{s.edition}</h3>
             <p class="muted">{s.short}</p>
           </div>
-          <ul class="ed-list">{s.included.map((i) => <li><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></li>)}</ul>
+          <ul class="ed-list">{s.included.map((i) => <li><Icon name="check" size={20} /><span><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></span></li>)}</ul>
           <div class="ed-foot">
             <Price usd={s.price.usd} ngn={s.price.ngn} size="lg" />
             <BuyButton url={s.checkout.url} provider={s.checkout.provider} label={`Buy the ${s.edition}`} />
@@ -174,47 +158,55 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
           </div>
         </article>
       </div>
+      <p class="cmp-link"><a class="link-arrow" href="/products/remote-work-playbook-2027/"><span>Compare the two editions side by side</span><Icon name="arrow" /></a></p>
+    </div>
+  </section>
 
-      <div class="fp-bottom">
-        <div>
-          <h3 class="h-sm">Who it is for</h3>
-          <ul class="plain">{c.forWho.map((w) => <li>{w}</li>)}</ul>
-        </div>
-        <div>
-          <h3 class="h-sm">Format and delivery</h3>
-          <p>{c.format.summary}</p>
-          <p class="muted">{c.format.delivery} Works with a PDF reader and Word, Excel, Google Docs and Sheets or LibreOffice.</p>
-        </div>
-        <div>
-          <h3 class="h-sm">What it is not</h3>
-          <p class="muted">{c.notFor[0]}</p>
-        </div>
+  <!-- Who it is for / How it works -->
+  <section class="band surface" aria-labelledby="how-h">
+    <div class="wrap how-grid">
+      <div class="for">
+        <h2>Who it is for</h2>
+        <ul class="plain">{c.forWho.map((w) => <li>{w}</li>)}</ul>
+        <p class="muted not">{c.notFor[0]}</p>
+      </div>
+      <div>
+        <h2 id="how-h">How it works</h2>
+        <ol class="steps">
+          {steps.map((st, i) => (
+            <li><span class="stn" aria-hidden="true">{i + 1}</span><div><h3>{st.t}</h3><p class="muted">{st.d}</p></div></li>
+          ))}
+        </ol>
       </div>
     </div>
   </section>
 
-  <!-- Why -->
-  <section class="band surface" aria-labelledby="why-h">
-    <div class="wrap why">
-      <div class="why-head">
-        <h2 id="why-h">Why The Digital Muse?</h2>
-        <p class="lede">Plenty of information is free. What saves time is information that has been checked, put in order and turned into steps.</p>
+  <!-- Questions before buying -->
+  <section class="band" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <div>
+        <h2 id="faq-h">Questions before you buy</h2>
+        <p class="muted">Something else? Email <a href={`mailto:${site.email.support}`}>{site.email.support}</a>.</p>
       </div>
-      <dl class="why-list">
-        {reasons.map((r) => <div><dt>{r.t}</dt><dd class="muted">{r.d}</dd></div>)}
-      </dl>
-    </div>
-  </section>
-
-  <!-- How it works -->
-  <section class="band how" aria-labelledby="how-h">
-    <div class="wrap">
-      <h2 id="how-h">How it works</h2>
-      <ol class="steps">
-        {steps.map((st, i) => (
-          <li><span class="stn" aria-hidden="true">{i + 1}</span><h3>{st.t}</h3><p class="muted">{st.d}</p></li>
+      <div class="faqs">
+        {homeFaqs.map((f) => (
+          <details><summary>{f.q}<Icon name="plus" /></summary><p class="muted">{f.a}</p></details>
         ))}
-      </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collections -->
+  <section class="band surface" aria-labelledby="col-h">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="col-h">More collections on the way</h2>
+        <p class="lede">Career &amp; Remote Work is open now. The other collections are in preparation and marked as coming soon.</p>
+      </div>
+      <div class="col-grid">
+        <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
+        {rest.map((x) => <div><CollectionCard c={x} /></div>)}
+      </div>
     </div>
   </section>
 
@@ -223,153 +215,174 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <div class="wrap join-grid">
       <div>
         <h2 id="join-h">Get more from your next move.</h2>
-        <p class="lede">Join The Digital Muse community and receive useful resources, practical insights and updates on new digital products.</p>
+        <p class="lede">Join The Digital Muse list for new resources, practical notes and launch updates.</p>
       </div>
       <NewsletterForm />
     </div>
   </section>
 
-  <!-- Testimonials or expectations -->
-  <section class="band surface" aria-labelledby="exp-h">
-    <div class="wrap">
-      {testimonials.length > 0 ? (
-        <>
-          <h2 id="exp-h">What customers say</h2>
-          <div class="tm-grid">{testimonials.map((t) => <Testimonial {...t} />)}</div>
-        </>
-      ) : (
-        <div class="exp">
-          <div>
-            <h2 id="exp-h">What you can expect</h2>
-            <p class="lede">Our first customer reviews will appear here once buyers share them. Until then, this is what every resource is built to deliver.</p>
-          </div>
-          <dl class="exp-list">
-            {expect.map((e) => <div><dt>{e.t}</dt><dd class="muted">{e.d}</dd></div>)}
-          </dl>
-        </div>
-      )}
-    </div>
-  </section>
+  {testimonials.length > 0 && (
+    <section class="band surface" aria-labelledby="tm-h">
+      <div class="wrap">
+        <h2 id="tm-h">What customers say</h2>
+        <div class="tm-grid">{testimonials.map((t) => <Testimonial {...t} />)}</div>
+      </div>
+    </section>
+  )}
 
   <!-- Final CTA -->
   <section class="band final charcoal" aria-labelledby="final-h">
     <div class="wrap final-in">
       <h2 id="final-h">Stop waiting for the right opportunity. Start building <span class="route">towards it.</span></h2>
-      <a class="btn gold" href="/shop/">Explore The Digital Muse</a>
+      <a class="btn gold" href="#editions">Get the Playbook</a>
     </div>
   </section>
-</Base>
 
+  <!-- Phone: a buy bar appears once the hero has scrolled away -->
+  <div class="buybar" data-buybar hidden>
+    <p><strong>The Remote Work Playbook</strong> <span class="num">from ${s.price.usd}</span></p>
+    <a class="btn gold" href="#editions">See editions</a>
+  </div>
+</Base>
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-buybar]');
+  const hero = document.querySelector('.hero');
+  const eds = document.getElementById('editions');
+  if (bar && hero && eds && 'IntersectionObserver' in window) {
+    let heroOut = false, edsIn = false;
+    const set = () => { bar.hidden = !(heroOut && !edsIn); };
+    new IntersectionObserver(([e]) => { heroOut = !e.isIntersecting; set(); }).observe(hero);
+    new IntersectionObserver(([e]) => { edsIn = e.isIntersecting; set(); }).observe(eds);
+  }
+</script>
 <style>
-  /* Hero: copy on the left, the product on a navy stage that runs to the edge */
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: min(820px, calc(100svh - 76px)); }
-  .hero-copy { display: grid; align-content: center; gap: var(--s5); padding: var(--s8) var(--s7) var(--s8) max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); }
-  .hero h1 { max-width: 13ch; }
-  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); margin-top: var(--s2); }
-  .hero-stage { position: relative; display: grid; grid-template-rows: 1fr auto; overflow: hidden; }
-  .stage-inner { position: relative; display: grid; place-items: center; padding: var(--s8) var(--s6) var(--s4); }
-  .stage-inner :global(.b-complete) { position: relative; z-index: 2; transform: translateX(-4%); }
-  .stage-inner :global(.b-starter) { position: absolute; z-index: 1; left: 12%; top: 50%; transform: translateY(-30%); }
-  .page-card { position: absolute; z-index: 3; right: 7%; bottom: 10%; width: min(190px, 30%); margin: 0; transform: rotate(4deg); box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); border-radius: 3px; overflow: hidden; background: #fff; }
-  .stage-cap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2) var(--s4); padding: var(--s4) var(--s6) var(--s5); font-size: 0.9375rem; }
-  .stage-cap a { color: var(--on-dark); font-weight: 700; }
+  .hero { padding-top: clamp(48px, 7vw, 96px); overflow: hidden; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s7); align-items: center; padding-bottom: clamp(48px, 6vw, 80px); }
+  .hero-copy { display: grid; gap: var(--s5); }
+  .hero h1 { max-width: 13ch; color: var(--on-dark); }
+  .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
+  .hero-note { font-size: 0.9375rem; color: var(--on-dark-muted); max-width: 50ch; }
+  .hero-note strong { color: var(--on-dark); }
+  .hero-stage { position: relative; display: grid; place-items: center; min-height: 460px; }
+  .hero-stage :global(.b-complete) { position: relative; z-index: 2; transform: translateX(8%); }
+  .hero-stage :global(.b-starter) { position: absolute; z-index: 1; left: 2%; top: 50%; transform: translateY(-36%); }
+  .page-card { position: absolute; z-index: 3; right: 0; bottom: 4%; width: min(180px, 30%); margin: 0; transform: rotate(4deg); box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); border-radius: 3px; overflow: hidden; background: var(--white); }
   @media (max-width: 960px) {
-    .hero { grid-template-columns: minmax(0, 1fr); min-height: 0; }
-    .hero-copy { padding: var(--s7) var(--gutter) var(--s7); }
-    .stage-inner { min-height: 440px; }
+    .hero-grid { grid-template-columns: minmax(0, 1fr); }
+    .hero-stage { min-height: 400px; }
   }
   @media (max-width: 520px) {
-    .stage-inner { min-height: 380px; padding-top: var(--s6); }
-    .stage-inner :global(.b-complete) { width: 220px; }
-    .stage-inner :global(.b-starter) { width: 150px; }
-    .page-card { width: 120px; right: 4%; }
+    .hero-stage { min-height: 340px; }
+    .hero-stage :global(.b-complete) { width: 210px; }
+    .hero-stage :global(.b-starter) { width: 140px; }
+    .page-card { width: 110px; }
+    .ctas .btn { flex: 1 1 100%; }
   }
 
-  .figures { background: var(--navy-2); color: var(--on-dark); }
+  .figures { background: var(--navy-2); }
   .fig-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding-block: var(--s6); }
   .fig-row p { display: grid; gap: var(--s2); align-content: start; margin: 0; }
   .fig { font-family: var(--serif); font-size: var(--step-3); line-height: 1; color: var(--on-dark); }
   .fl { color: var(--on-dark-muted); font-size: 0.9375rem; max-width: 22ch; }
   @media (max-width: 720px) { .fig-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  .intro-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: var(--s8); align-items: center; }
-  .intro-grid h2 { margin-bottom: var(--s5); max-width: 16ch; }
-  .intro-grid .lede { margin-bottom: var(--s4); }
-  .offers ul { list-style: none; margin: 0; padding: 0; counter-reset: none; }
-  .offers li { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; padding-block: var(--s3); }
-  @media (max-width: 900px) { .intro-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
+  .intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s8); align-items: start; }
+  .intro-grid h2 { max-width: 16ch; }
+  .intro-grid .lede { margin-bottom: var(--s4); color: var(--text); }
+  @media (max-width: 900px) { .intro-grid { grid-template-columns: minmax(0, 1fr); } }
 
-  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s8); align-items: end; margin-bottom: var(--s7); }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4) var(--s8); align-items: end; margin-bottom: var(--s7); }
   @media (max-width: 800px) { .sec-head { grid-template-columns: minmax(0, 1fr); } }
+
+  /* Bento */
+  .bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(200px, auto); gap: var(--s4); }
+  .tile { display: grid; align-content: start; gap: var(--s3); padding: var(--s6); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r3); overflow: hidden; }
+  .tile.dark { background: var(--navy); border-color: transparent; }
+  .tile.charcoal { background: var(--charcoal); border-color: transparent; }
+  .tile h3 { font-size: var(--step-2); }
+  .tile p { max-width: 52ch; }
+  .t-num { font-family: var(--serif); font-size: clamp(3rem, 2rem + 3vw, 4.5rem); line-height: 0.9; letter-spacing: -0.03em; }
+  .t-book { grid-column: span 2; grid-row: span 2; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5); align-content: stretch; }
+  .t-book .t-page { align-self: end; margin-bottom: calc(var(--s6) * -1); transform: rotate(-2deg); }
+  .t-page { border-radius: 3px; box-shadow: 0 14px 30px -14px rgba(10, 18, 30, 0.45); }
+  .t-guides { grid-column: span 2; }
+  .t-prompts { grid-column: span 1; }
+  .t-sheets { grid-column: span 1; }
+  .t-work { grid-column: span 2; grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+  .t-work .t-page { margin-bottom: calc(var(--s6) * -1); }
+  .t-ref { grid-column: span 2; align-content: end; }
+  .t-guides .t-num { color: var(--accent); }
+  @media (max-width: 1000px) {
+    .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .t-book { grid-row: span 1; }
+  }
+  @media (max-width: 620px) {
+    .bento { grid-template-columns: minmax(0, 1fr); }
+    .tile, .t-book, .t-guides, .t-work, .t-ref { grid-column: auto; }
+    .t-book, .t-work { grid-template-columns: minmax(0, 1fr); }
+    .t-book .t-page, .t-work .t-page { width: 62%; justify-self: center; }
+    .t-work .t-page { order: 2; }
+  }
+
+  .editions { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
+  .ed { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s5); padding: var(--s7) var(--s6); border-radius: var(--r3); }
+  .ed-starter { background: var(--raised); border: 1px solid var(--line); }
+  .ed h3 { margin-bottom: var(--s2); }
+  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 0.9375rem; }
+  .ed-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s3); }
+  .ed-list :global(svg) { margin-top: 2px; }
+  .ed-complete .ed-list :global(svg) { color: var(--accent); }
+  .ed-foot { display: grid; gap: var(--s4); justify-items: start; padding-top: var(--s4); }
+  .ed-complete .link-arrow { color: var(--on-dark); }
+  .cmp-link { margin-top: var(--s5); }
+  @media (max-width: 860px) { .editions { grid-template-columns: minmax(0, 1fr); } }
+
+  .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s8); }
+  .how-grid h2 { margin-bottom: var(--s5); }
+  .plain { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s3); font-size: var(--step-1); }
+  .not { margin-top: var(--s5); max-width: 52ch; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s5); }
+  .steps li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: var(--s4); align-items: start; }
+  .stn { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--navy); color: var(--on-dark); font-weight: 700; font-size: 1.125rem; }
+  .steps h3 { margin-bottom: var(--s2); font-size: var(--step-1); font-family: var(--sans); font-weight: 700; letter-spacing: 0; }
+  @media (max-width: 900px) { .how-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s7); } }
+
+  .faq-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--s8); }
+  .faq-grid h2 { margin-bottom: var(--s3); }
+  .faqs { display: grid; }
+  details { border-bottom: 1px solid var(--line-strong); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 64px; padding-block: var(--s3); cursor: pointer; font-weight: 700; font-size: var(--step-1); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(svg) { flex: none; transition: transform 200ms var(--ease); }
+  details[open] summary :global(svg) { transform: rotate(45deg); }
+  details p { padding-bottom: var(--s5); max-width: 62ch; }
+  @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
+
   .col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
   .col-lead { grid-column: 1 / -1; }
   @media (max-width: 1000px) { .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .col-grid { grid-template-columns: minmax(0, 1fr); } }
 
-  .fp-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--s8); align-items: start; }
-  .fp-visual { display: grid; justify-items: center; gap: var(--s6); position: sticky; top: 110px; }
-  .thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); width: 100%; max-width: 420px; }
-  .thumbs figure { margin: 0; display: grid; gap: var(--s2); }
-  .thumbs img { border: 1px solid var(--line); border-radius: 3px; }
-  .pub { font-size: 0.9375rem; margin-bottom: var(--s2); }
-  .fp-tag { font-family: var(--serif); font-style: italic; font-size: var(--step-2); margin: var(--s2) 0 var(--s5); }
-  .h-sm { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin: var(--s6) 0 var(--s3); }
-  .checks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s5); }
-  .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s3); align-items: start; }
-  .checks :global(svg) { margin-top: 3px; color: var(--navy); }
-  @media (max-width: 900px) { .fp-top { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .fp-visual { position: static; } .fp-visual :global(.book) { width: min(260px, 70%); } }
-  @media (max-width: 560px) { .checks { grid-template-columns: minmax(0, 1fr); } }
-
-  .ed-h { margin: var(--s9) 0 var(--s5); font-size: var(--step-3); }
-  .editions { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
-  .ed { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s5); padding: var(--s6); border-radius: var(--r3); }
-  .ed-starter { background: var(--raised); border: 1px solid var(--line); }
-  .ed h4 { font-family: var(--serif); font-size: var(--step-2); font-weight: 500; margin-bottom: var(--s2); }
-  .ed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 0.9375rem; }
-  .ed-foot { display: grid; gap: var(--s4); justify-items: start; padding-top: var(--s4); }
-  .ed-complete .link-arrow { color: var(--on-dark); }
-  @media (max-width: 860px) { .editions { grid-template-columns: minmax(0, 1fr); } }
-
-  .fp-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); margin-top: var(--s8); }
-  .fp-bottom .h-sm { margin-top: 0; }
-  .plain { margin: 0; padding-left: 1.1em; display: grid; gap: var(--s2); }
-  @media (max-width: 860px) { .fp-bottom { grid-template-columns: minmax(0, 1fr); } }
-
-  .why { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: var(--s8); }
-  .why-head { position: sticky; top: 120px; align-self: start; }
-  .why-head h2 { margin-bottom: var(--s4); }
-  .why-list, .exp-list { margin: 0; display: grid; gap: var(--s6); }
-  dt { font-family: var(--serif); font-size: var(--step-2); line-height: 1.15; margin-bottom: var(--s2); }
-  dd { margin: 0; max-width: 60ch; }
-  @media (max-width: 900px) { .why { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } .why-head { position: static; } }
-
-  .how h2 { margin-bottom: var(--s7); }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6); position: relative; }
-  .steps::before { content: ''; position: absolute; left: 24px; right: 10%; top: 23px; height: 4px; background: var(--line-strong); border-radius: 2px; }
-  .steps li { position: relative; display: grid; gap: var(--s3); align-content: start; }
-  .stn { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: var(--bg); border: 4px solid var(--navy); font-weight: 700; font-size: 1.125rem; }
-  .steps li:last-child .stn { background: var(--accent); border-color: var(--navy); }
-  .steps h3 { margin-top: var(--s3); }
-  @media (max-width: 760px) {
-    .steps { grid-template-columns: minmax(0, 1fr); gap: var(--s6); }
-    .steps::before { left: 23px; right: auto; top: 24px; bottom: 24px; width: 4px; height: auto; }
-    .steps li { grid-template-columns: 50px minmax(0, 1fr); column-gap: var(--s4); }
-    .steps li > :not(.stn) { grid-column: 2; }
-    .steps h3 { margin-top: 0; align-self: center; }
-    .stn { grid-row: 1 / span 2; }
-  }
-
   .join-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
   .join-grid h2 { margin-bottom: var(--s4); }
   @media (max-width: 860px) { .join-grid { grid-template-columns: minmax(0, 1fr); } }
-
-  .exp { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr); gap: var(--s8); }
-  .exp h2 { margin-bottom: var(--s4); }
-  .exp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s6); }
   .tm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--s7); margin-top: var(--s6); }
-  @media (max-width: 900px) { .exp { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
-  @media (max-width: 560px) { .exp-list { grid-template-columns: minmax(0, 1fr); } }
 
   .final-in { display: grid; justify-items: start; gap: var(--s6); }
   .final h2 { font-size: var(--step-4); max-width: 18ch; }
+
+  .buybar { display: none; }
+  @media (max-width: 760px) {
+    .buybar:not([hidden]) {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
+      padding: var(--s3) var(--gutter) calc(var(--s3) + env(safe-area-inset-bottom));
+      background: var(--navy); color: var(--on-dark);
+      animation: barIn 220ms var(--ease);
+    }
+    .buybar p { font-size: 0.9375rem; line-height: 1.3; }
+    .buybar .num { display: block; color: var(--on-dark-muted); }
+    .buybar .btn { min-height: 44px; flex: none; }
+  }
+  @keyframes barIn { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>
