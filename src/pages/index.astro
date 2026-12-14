@@ -31,7 +31,7 @@ const offers = [
 const reasons = [
   { t: 'Practical, actionable resources', d: 'Every guide ends in something you do: a CV you rewrite, a list you build, a message you send. Exercises and trackers come with it.' },
   { t: 'Carefully organised information', d: 'Facts are dated and labelled as verified, estimate, recommendation or illustrative, so you know what you can rely on and what to check.' },
-  { t: 'Modern tools and technology', d: 'AI prompts, spreadsheet trackers and templates you can open in Word, Excel, Google Docs or Sheets, built for how people work now.' },
+  { t: 'Tools you can edit', d: 'AI prompts, spreadsheet trackers and templates you can open in Word, Excel, Google Docs or Sheets, built for how people work now.' },
   { t: 'Made for real-world implementation', d: 'Written for people in different countries, with country notes on getting paid, staying legal and avoiding scams.' },
   { t: 'A growing library', d: 'The Remote Work Playbook is the first title. AI productivity, business and template collections are being prepared, each labelled until it is ready.' },
 ];
@@ -69,7 +69,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <section class="hero">
     <div class="hero-copy">
       <h1>Your next opportunity starts with the right <span class="route">resources.</span></h1>
-      <p class="lede">Discover practical digital products, intelligent tools and expertly organised resources designed to help you build skills, advance your career, work smarter and create new opportunities.</p>
+      <p class="lede">Guides, templates and trackers from a digital consultant, made to help you get hired remotely, use AI in your work and earn online. Each one ends in work you can finish this week.</p>
       <div class="ctas">
         <a class="btn" href="/shop/">Explore our products</a>
         <a class="btn ghost" href="/about/">Discover The Digital Muse</a>
@@ -100,9 +100,9 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <section class="band intro">
     <div class="wrap intro-grid">
       <div>
-        <h2>A smarter way to learn, work and build.</h2>
-        <p class="lede">The Digital Muse makes useful knowledge accessible and actionable. We turn research, experience and tested methods into resources you can open today and use this week.</p>
-        <p class="muted measure">Each product is organised around a goal, such as getting hired remotely or pricing your services, and gives you the steps, the templates and the tools to reach it.</p>
+        <h2>Consulting know-how, written down so you can use it yourself.</h2>
+        <p class="lede">The Digital Muse is run by a digital consultant. Instead of advice paid for by the hour, you get the method on paper: the steps, the templates and the tools, ready to open today.</p>
+        <p class="muted measure">Each product is organised around one goal, such as getting hired remotely or pricing your services, and takes you from the first step to finished work.</p>
       </div>
       <div class="offers">
         <h3 class="visually-hidden">What you will find here</h3>
@@ -297,7 +297,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   .intro-grid .lede { margin-bottom: var(--s4); }
   .offers ul { list-style: none; margin: 0; padding: 0; counter-reset: none; }
   .offers li { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; padding-block: var(--s3); }
-  .offers li + li { border-top: 1px solid var(--line); }
   @media (max-width: 900px) { .intro-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s6); } }
 
   .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s5) var(--s8); align-items: end; margin-bottom: var(--s7); }
