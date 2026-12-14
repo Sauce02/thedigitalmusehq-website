@@ -44,9 +44,32 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   jsonLd={[websiteLd]}
 >
   <!-- Hero: one message, one main action, the product in view -->
-  <section class="hero dark" aria-labelledby="hero-h">
+  <section class="hero dark" aria-labelledby="hero-h" data-depth-scene>
+    <svg class="metro" data-anim data-depth="14" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <g class="lines" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+        <path id="rA" class="ln l1" pathLength="1" d="M-20 700H500L620 580H780L900 460H1220" />
+        <path id="rB" class="ln l2" pathLength="1" d="M700-20V180L800 280V560L920 680V740" />
+        <path id="rC" class="ln l3" pathLength="1" d="M1220 140H1000L900 240H760L700 300V740" />
+        <path id="rD" class="ln l4" pathLength="1" d="M1100-20V160L1160 220V740" />
+      </g>
+      <g class="trains">
+        <circle r="7" class="tr t1"><animateMotion dur="11s" begin="2.2s" repeatCount="indefinite" rotate="auto"><mpath href="#rA" /></animateMotion></circle>
+        <circle r="7" class="tr t2"><animateMotion dur="9s" begin="2.6s" repeatCount="indefinite"><mpath href="#rB" /></animateMotion></circle>
+        <circle r="7" class="tr t3"><animateMotion dur="13s" begin="3s" repeatCount="indefinite"><mpath href="#rC" /></animateMotion></circle>
+        <circle r="7" class="tr t4"><animateMotion dur="8s" begin="3.2s" repeatCount="indefinite"><mpath href="#rD" /></animateMotion></circle>
+      </g>
+      <g class="stations">
+        <g class="st" style="--sd:1.2s"><circle cx="620" cy="580" r="11" /><text x="560" y="625">Lagos</text></g>
+        <g class="st" style="--sd:1.4s"><circle cx="800" cy="280" r="14" /><text x="822" y="290">London</text></g>
+        <g class="st" style="--sd:1.6s"><circle cx="900" cy="460" r="11" /><text x="918" y="496">Toronto</text></g>
+        <g class="st" style="--sd:1.5s"><circle cx="700" cy="100" r="11" /><text x="720" y="106">New York</text></g>
+        <g class="st" style="--sd:1.3s"><circle cx="900" cy="240" r="11" /><text x="918" y="226">Mumbai</text></g>
+        <g class="st" style="--sd:1.8s"><circle cx="1100" cy="100" r="11" /><text x="1060" y="70">Manila</text></g>
+        <g class="st" style="--sd:1.9s"><circle cx="920" cy="680" r="11" /><text x="940" y="686">Johannesburg</text></g>
+      </g>
+    </svg>
     <div class="wrap hero-grid">
-      <div class="hero-copy">
+      <div class="hero-copy" data-depth="-6">
         <h1 id="hero-h">Your next opportunity starts with the right <span class="route">resources.</span></h1>
         <p class="lede">Guides, templates and trackers from a digital consultant, made to help you get hired remotely, use AI in your work and earn online. Each one ends in work you can finish this week.</p>
         <div class="ctas">
@@ -55,9 +78,10 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
         </div>
         <p class="hero-note">From <strong class="num">${s.price.usd}</strong> USD, or <span class="num">₦{s.price.ngn?.toLocaleString('en-NG')}</span> for buyers in Nigeria. Download link by email, files you can edit, and a 14-day refund policy.</p>
       </div>
-      <div class="hero-stage" aria-label="The Remote Work Playbook 2027">
-        <BookMockup src={s.cover.small} alt={s.cover.alt} width={200} tilt={-24} class="b-starter" />
-        <BookMockup src={c.cover.src} alt={c.cover.alt} width={330} tilt={-16} eager class="b-complete" />
+      <div class="hero-stage" data-depth="-22">
+        <BookMockup src={s.cover.small} alt={s.cover.alt} width={200} tilt={-28} depth={0.045} class="b-starter" />
+        <BookMockup src={c.cover.src} alt={c.cover.alt} width={330} tilt={-20} eager spin class="b-complete" />
+        <p class="drag-hint" aria-hidden="true">Drag the book to turn it</p>
         <figure class="page-card">
           <img src="/images/previews/rwp27-complete-p49.webp" alt="" width="820" height="1161" loading="eager" />
         </figure>
@@ -65,14 +89,14 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     </div>
     <div class="figures">
       <div class="wrap fig-row">
-        {figures.map((f) => <p><span class="fig num">{f.n}</span><span class="fl">{f.l}</span></p>)}
+        {figures.map((f) => <p data-reveal><span class="fig num" data-count={f.n}>{f.n}</span><span class="fl">{f.l}</span></p>)}
       </div>
     </div>
   </section>
 
   <!-- The problem and the approach -->
   <section class="band intro" aria-labelledby="intro-h">
-    <div class="wrap intro-grid">
+    <div class="wrap intro-grid" data-reveal>
       <h2 id="intro-h">Consulting know-how, written down so you can use it yourself.</h2>
       <div>
         <p class="lede">Most advice on remote work and online income is free, scattered and written for one country. The Digital Muse is run by a digital consultant. Instead of advice paid for by the hour, you get the method on paper: the steps, the templates and the tools.</p>
@@ -84,40 +108,40 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <!-- What is inside: varied tiles, sized by how much each part holds -->
   <section class="band surface" aria-labelledby="inside-h">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <h2 id="inside-h">Inside The Remote Work Playbook 2027</h2>
         <p class="lede">{c.short}</p>
       </div>
       <div class="bento">
-        <article class="tile t-book">
+        <article data-reveal data-tilt style="--d:0ms" class="tile t-book">
           <div class="t-text">
             <h3>The 208-page book</h3>
             <p class="muted">{inc['The book (208 pages, PDF)']}</p>
           </div>
           <img class="t-page" src="/images/previews/rwp27-complete-p49.webp" alt="Module 7 page on international remote employment with a table of verified job sources" width="820" height="1161" loading="lazy" />
         </article>
-        <article class="tile t-guides dark">
+        <article data-reveal data-tilt style="--d:90ms" class="tile t-guides dark">
           <p class="t-num num">12</p>
           <h3>Career guides</h3>
           <p class="muted">{inc['12 career guides']}</p>
         </article>
-        <article class="tile t-prompts">
+        <article data-reveal data-tilt style="--d:180ms" class="tile t-prompts">
           <p class="t-num num">150</p>
           <h3>AI prompts</h3>
           <p class="muted">For job search, client work and productivity.</p>
         </article>
-        <article class="tile t-sheets">
+        <article data-reveal data-tilt style="--d:270ms" class="tile t-sheets">
           <h3>Spreadsheet tools</h3>
           <p class="muted">{inc['Spreadsheet tools']}</p>
         </article>
-        <article class="tile t-work">
+        <article data-reveal data-tilt style="--d:360ms" class="tile t-work">
           <img class="t-page" src="/images/previews/rwp27-complete-p155.webp" alt="First page of the 30-Day Implementation Workbook" width="820" height="1161" loading="lazy" />
           <div class="t-text">
             <h3>Workbooks and templates</h3>
             <p class="muted">{inc['Workbooks']} {inc['Templates']}</p>
           </div>
         </article>
-        <article class="tile t-ref charcoal">
+        <article data-reveal data-tilt style="--d:450ms" class="tile t-ref charcoal">
           <h3>Reference guides</h3>
           <p class="muted">{inc['Reference guides']}</p>
         </article>
@@ -128,12 +152,12 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <!-- Editions -->
   <section class="band" id="editions" aria-labelledby="ed-h">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <h2 id="ed-h">Choose your edition</h2>
         <p class="lede">Start small or get the whole system. If you start with the Starter Edition, you can upgrade within 30 days by paying the difference.</p>
       </div>
       <div class="editions">
-        <article class="ed ed-complete dark">
+        <article class="ed ed-complete dark" data-reveal>
           <div class="ed-head">
             <h3>{c.edition}</h3>
             <p class="muted">{c.short}</p>
@@ -145,7 +169,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
             <a class="link-arrow" href="/products/remote-work-playbook-2027-complete/"><span>Full details and preview pages</span><Icon name="arrow" /></a>
           </div>
         </article>
-        <article class="ed ed-starter">
+        <article class="ed ed-starter" data-reveal style="--d:120ms">
           <div class="ed-head">
             <h3>{s.edition}</h3>
             <p class="muted">{s.short}</p>
@@ -164,7 +188,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   <!-- Who it is for / How it works -->
   <section class="band surface" aria-labelledby="how-h">
-    <div class="wrap how-grid">
+    <div class="wrap how-grid" data-reveal>
       <div class="for">
         <h2>Who it is for</h2>
         <ul class="plain">{c.forWho.map((w) => <li>{w}</li>)}</ul>
@@ -183,7 +207,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   <!-- Questions before buying -->
   <section class="band" aria-labelledby="faq-h">
-    <div class="wrap faq-grid">
+    <div class="wrap faq-grid" data-reveal>
       <div>
         <h2 id="faq-h">Questions before you buy</h2>
         <p class="muted">Something else? Email <a href={`mailto:${site.email.support}`}>{site.email.support}</a>.</p>
@@ -199,7 +223,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <!-- Collections -->
   <section class="band surface" aria-labelledby="col-h">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <h2 id="col-h">More collections on the way</h2>
         <p class="lede">Career &amp; Remote Work is open now. The other collections are in preparation and marked as coming soon.</p>
       </div>
@@ -212,7 +236,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   <!-- Newsletter -->
   <section class="band dark join" id="join" aria-labelledby="join-h">
-    <div class="wrap join-grid">
+    <div class="wrap join-grid" data-reveal>
       <div>
         <h2 id="join-h">Get more from your next move.</h2>
         <p class="lede">Join The Digital Muse list for new resources, practical notes and launch updates.</p>
@@ -232,7 +256,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   <!-- Final CTA -->
   <section class="band final charcoal" aria-labelledby="final-h">
-    <div class="wrap final-in">
+    <div class="wrap final-in" data-reveal>
       <h2 id="final-h">Stop waiting for the right opportunity. Start building <span class="route">towards it.</span></h2>
       <a class="btn gold" href="#editions">Get the Playbook</a>
     </div>
@@ -257,7 +281,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 </script>
 <style>
   .hero { padding-top: clamp(48px, 7vw, 96px); overflow: hidden; }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s7); align-items: center; padding-bottom: clamp(48px, 6vw, 80px); }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: var(--s7); align-items: center; padding-bottom: clamp(64px, 7vw, 96px); }
   .hero-copy { display: grid; gap: var(--s5); }
   .hero h1 { max-width: 13ch; color: var(--on-dark); }
   .ctas { display: flex; flex-wrap: wrap; gap: var(--s3); }
@@ -278,6 +302,46 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     .page-card { width: 110px; }
     .ctas .btn { flex: 1 1 100%; }
   }
+
+
+  /* Metro map behind the hero */
+  .hero { position: relative; isolation: isolate; }
+  .hero-grid, .figures { position: relative; z-index: 1; }
+  .metro { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0.55; pointer-events: none; }
+  .ln { stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .l1 { stroke: var(--accent); } .l2 { stroke: #6f9be0; } .l3 { stroke: #8d97a6; } .l4 { stroke: #4f6788; }
+  .tr { fill: var(--on-dark); opacity: 0; }
+  .st circle { fill: var(--navy); stroke: var(--on-dark); stroke-width: 5; }
+  .st text { fill: var(--on-dark-muted); font: 600 20px var(--sans); }
+  :global(html.motion) .ln { stroke-dashoffset: 1; animation: draw 2.2s var(--ease) forwards; }
+  :global(html.motion) .l2 { animation-delay: 0.25s; } :global(html.motion) .l3 { animation-delay: 0.45s; } :global(html.motion) .l4 { animation-delay: 0.6s; }
+  :global(html.motion) .tr { animation: on 0.4s 2.2s forwards; }
+  :global(html.motion) .st { opacity: 0; transform-box: fill-box; transform-origin: center; animation: pop 0.5s var(--sd) var(--ease) forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes on { to { opacity: 0.95; } }
+  @keyframes pop { from { opacity: 0; transform: scale(0.4); } to { opacity: 1; transform: none; } }
+  @media (max-width: 960px) { .metro { opacity: 0.35; } }
+
+  /* Hero entrance */
+  :global(html.motion) .hero-copy > * { opacity: 0; transform: translateY(24px); animation: rise 800ms var(--ease) forwards; }
+  :global(html.motion) .hero-copy > :nth-child(2) { animation-delay: 120ms; }
+  :global(html.motion) .hero-copy > :nth-child(3) { animation-delay: 240ms; }
+  :global(html.motion) .hero-copy > :nth-child(4) { animation-delay: 360ms; }
+  :global(html.motion) .hero-stage :global(.b-complete) { animation: flyIn 1.3s 200ms var(--ease) both; }
+  :global(html.motion) .hero-stage :global(.b-starter) { animation: flyIn 1.3s 450ms var(--ease) both; }
+  :global(html.motion) .page-card { animation: cardIn 1s 900ms var(--ease) both, float 6s 2s ease-in-out infinite; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @keyframes flyIn { from { opacity: 0; translate: 0 60px; scale: 0.82; } to { opacity: 1; translate: 0 0; scale: 1; } }
+  @keyframes cardIn { from { opacity: 0; translate: 40px 30px; } to { opacity: 1; translate: 0 0; } }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+  .hero-copy, .hero-stage { transition: translate 300ms var(--ease); }
+  .drag-hint { position: absolute; z-index: 4; bottom: -36px; left: 50%; transform: translateX(-50%); font-size: 0.875rem; color: var(--on-dark-muted); white-space: nowrap; }
+  :global(html:not(.motion)) .drag-hint { display: none; }
+
+  /* Tiles: lift on hover (the tilt itself comes from motion.ts) */
+  .tile { transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); transform-style: preserve-3d; will-change: transform; }
+  .tile:hover { box-shadow: 0 24px 48px -24px rgba(10, 18, 30, 0.35); }
+  .tile .t-num { transform: translateZ(30px); }
 
   .figures { background: var(--navy-2); }
   .fig-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5); padding-block: var(--s6); }

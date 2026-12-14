@@ -159,6 +159,10 @@ p + p { margin-top: var(--s4); }
 .status-note { padding: var(--s4) var(--s5); border-radius: var(--r2); background: var(--surface); color: var(--text); }
 .dark .status-note { background: var(--navy-2); color: var(--on-dark); }
 
+/* Scroll reveal (motion.ts adds .pre to anything below the fold, then .in when it arrives) */
+html.motion [data-reveal].pre { opacity: 0; transform: perspective(1200px) translateY(48px) rotateX(9deg); transform-origin: 50% 100%; }
+html.motion [data-reveal].pre.in { opacity: 1; transform: none; transition: opacity 700ms var(--ease) var(--d, 0ms), transform 1000ms var(--ease) var(--d, 0ms); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; scroll-behavior: auto !important; }
 }

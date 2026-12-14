@@ -1,18 +1,79 @@
 ---
-// A 3D book built in CSS from the real cover image, so it updates if the cover changes.
-interface Props { src: string; alt: string; width?: number; tilt?: number; eager?: boolean; class?: string }
-const { src, alt, width = 300, tilt = -18, eager = false, class: cls } = Astro.props;
+// A real 3D book (front, back, spine, page edges) built in CSS from the cover image,
+// so it updates if the cover changes. With spin, visitors can drag it (or use the
+// arrow keys) to turn it; motion.ts drives that and the idle sway.
+interface Props {
+  src: string; alt: string; width?: number; tilt?: number; eager?: boolean; class?: string;
+  depth?: number; spin?: boolean; back?: string; title?: string;
+}
+const {
+  src, alt, width = 300, tilt = -18, eager = false, class: cls,
+  depth = 0.07, spin = false, back = '#2b1145', title = 'The Remote Work Playbook 2027',
+} = Astro.props;
 ---
-<figure class:list={['book', cls]} style={`--w:${width}px;--tilt:${tilt}deg`}>
+<figure
+  class:list={['book', cls, spin && 'spin']}
+  style={`--w:${width}px;--tilt:${tilt}deg;--dr:${depth};--back:${back}`}
+  data-book
+  data-spin={spin ? '' : undefined}
+  tabindex={spin ? 0 : undefined}
+  aria-label={spin ? `${alt}. Drag, or use the left and right arrow keys, to turn the book.` : undefined}
+  role={spin ? 'img' : undefined}
+>
   <div class="obj">
-    <img src={src} alt={alt} width="900" height="1273" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
-    <span class="spine" aria-hidden="true"></span>
+    <img class="f front" src={src} alt={spin ? '' : alt} width="900" height="1273" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" draggable="false" />
+    <div class="f backf" aria-hidden="true"><span class="bk-logo"></span><span class="bk-t">{title}</span><span class="bk-s">The Digital Muse</span></div>
+    <div class="f spine" aria-hidden="true"><span>{title}</span></div>
+    <div class="f edge right" aria-hidden="true"></div>
+    <div class="f edge top" aria-hidden="true"></div>
+    <div class="f edge bottom" aria-hidden="true"></div>
   </div>
+  <span class="shadow" aria-hidden="true"></span>
 </figure>
 <style>
-  .book { margin: 0; width: min(var(--w), 100%); perspective: 1600px; }
-  .obj { position: relative; aspect-ratio: 900 / 1273; transform: rotateY(var(--tilt)) rotateX(2deg); transform-style: preserve-3d; transition: transform 400ms var(--ease); }
-  .book:hover .obj { transform: rotateY(calc(var(--tilt) * 0.6)) rotateX(1deg); }
-  img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 2px 4px 4px 2px; box-shadow: 4px 3px 0 -1px #eef1f5, 5px 4px 0 -1px #c9cfd8, 8px 6px 0 -2px #eef1f5, 9px 7px 0 -2px #c9cfd8, 0 28px 48px -16px rgba(10,18,30,.5); transform: translateZ(8px); }
-  .spine { position: absolute; top: 0; bottom: 0; left: 0; width: 6%; background: rgba(0,0,0,.18); transform: translateZ(9px); border-radius: 2px 0 0 2px; }
+  .book {
+    --W: min(var(--w), 100%);
+    --ww: 100cqw;
+    --D: calc(100cqw * var(--dr));
+    container-type: inline-size;
+    --rx: 4deg; --ry: var(--tilt);
+    position: relative; margin: 0; width: var(--W); perspective: 1800px; perspective-origin: 50% 40%;
+  }
+  .obj {
+    position: relative; aspect-ratio: 900 / 1273; transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 500ms var(--ease);
+  }
+  .spin .obj, .book.live .obj { transition: none; }
+  .book:not(.spin):hover .obj { --ry: calc(var(--tilt) * 0.55); }
+  .f { position: absolute; backface-visibility: hidden; }
+  .front, .backf { inset: 0; width: 100%; height: 100%; border-radius: 2px 4px 4px 2px; }
+  .front { transform: translateZ(calc(var(--D) / 2)); }
+  .backf {
+    transform: rotateY(180deg) translateZ(calc(var(--D) / 2)); background: var(--back); color: #efe9f7;
+    display: grid; align-content: center; justify-items: center; gap: 10%; padding: 14%; text-align: center;
+    border-radius: 4px 2px 2px 4px;
+  }
+  .bk-logo { width: 18%; aspect-ratio: 1; border-radius: 50%; border: 0.25em solid var(--accent); }
+  .bk-t { font-family: var(--serif); font-size: calc(var(--ww) * 0.075); line-height: 1.1; }
+  .bk-s { font-size: calc(var(--ww) * 0.04); letter-spacing: 0.02em; opacity: 0.8; }
+  .spine {
+    top: 0; height: 100%; width: var(--D); left: calc(50% - var(--D) / 2);
+    transform: rotateY(-90deg) translateZ(calc(var(--ww) / 2));
+    background: var(--back); display: grid; place-items: center; overflow: hidden;
+  }
+  .spine span { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--serif); font-size: min(calc(var(--D) * 0.5), 14px); color: #efe9f7; white-space: nowrap; }
+  .edge { background: #f4f1f7; box-shadow: inset 0 0 0 1px #ddd6e6; }
+  .right { top: 1%; height: 98%; width: var(--D); left: calc(50% - var(--D) / 2); transform: rotateY(90deg) translateZ(calc(var(--ww) / 2 - 2px)); }
+  .top, .bottom { left: 0.5%; width: 98%; height: var(--D); top: calc(50% - var(--D) / 2); }
+  .top { transform: rotateX(90deg) translateZ(calc(var(--ww) * 1273 / 900 / 2 - 2px)); }
+  .bottom { transform: rotateX(-90deg) translateZ(calc(var(--ww) * 1273 / 900 / 2 - 2px)); }
+  .shadow {
+    position: absolute; left: 8%; right: 8%; bottom: -6%; height: 8%; border-radius: 50%;
+    background: rgba(5, 10, 20, 0.45); filter: blur(14px); z-index: -1; transform: translateZ(-1px);
+  }
+  .spin { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .spin:active { cursor: grabbing; }
+  .spin:focus-visible { outline-offset: 12px; }
+  @media (prefers-reduced-motion: reduce) { .obj { transition: none; } }
 </style>

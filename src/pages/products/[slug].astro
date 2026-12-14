@@ -33,7 +33,7 @@ if (isBuyable(p) && d.price.usd !== null) {
 
   <section class="top">
     <div class="wrap top-grid">
-      <div class="vis"><BookMockup src={d.cover.src} alt={d.cover.alt} width={380} tilt={-14} eager /></div>
+      <div class="vis"><BookMockup src={d.cover.src} alt={d.cover.alt} width={380} tilt={-18} depth={d.format.pages && d.format.pages < 100 ? 0.045 : 0.07} eager spin /></div>
       <div class="buybox">
         <h1>{d.name}{d.edition && <span class="ed">{d.edition}</span>}</h1>
         <p class="tag">{d.tagline}</p>

@@ -58,7 +58,7 @@ const orgLd = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={JSON.stringify([orgLd, ...jsonLd])} />
-    <script is:inline>document.documentElement.classList.replace('no-js','js')</script>
+    <script is:inline>(function(d){d.classList.replace('no-js','js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('motion')})(document.documentElement)</script>
     <slot name="head" />
   </head>
   <body>
@@ -85,5 +85,6 @@ const orgLd = {
         d.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', () => d.close()));
       });
     </script>
-  </body>
+      <script>import '../scripts/motion.ts';</script>
+</body>
 </html>
