@@ -11,7 +11,7 @@ const live = collections.filter((c) => products.some((p) => p.data.collection ==
 const soon = collections.filter((c) => c.status === 'coming-soon');
 ---
 <Base title="Shop digital guides, templates and tools" description="Browse The Digital Muse catalogue: career and remote-work guides, editable templates, trackers and AI prompt libraries, with clear prices and instant digital delivery.">
-  <PageHeader title="Shop" lede="Guides, templates and tools you can download and use straight away. Filter by collection or search by what you need." />
+  <PageHeader tone="hero" title="Shop" lede="Guides, templates and tools you can download and use straight away. Filter by collection or search by what you need." />
 
   <section class="band tight">
     <div class="wrap">
@@ -52,9 +52,9 @@ const soon = collections.filter((c) => c.status === 'coming-soon');
 
   <section class="band surface" aria-labelledby="soon-h">
     <div class="wrap">
-      <h2 id="soon-h">Coming to the shop</h2>
+      <h2 id="soon-h" data-reveal>Coming to the shop</h2>
       <p class="lede">These collections are being prepared. Each will open here when its first product is ready.</p>
-      <div class="soon-grid">{soon.map((c) => <CollectionCard c={c} />)}</div>
+      <div class="soon-grid">{soon.map((c, i) => <div data-reveal data-tilt style={`--d:${i * 90}ms`}><CollectionCard c={c} /></div>)}</div>
     </div>
   </section>
 </Base>

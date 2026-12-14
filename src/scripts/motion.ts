@@ -148,7 +148,7 @@ function counters() {
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       const el = e.target as HTMLElement; io.unobserve(el);
-      const end = parseInt(el.dataset.count || el.textContent || '0', 10);
+      const end = parseInt(el.dataset.countup || el.textContent || '0', 10);
       const t0 = performance.now(), dur = 1200;
       const step = (now: number) => {
         const p = Math.min(1, (now - t0) / dur);
@@ -158,7 +158,7 @@ function counters() {
       requestAnimationFrame(step);
     });
   }, { threshold: 0.6 });
-  document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => io.observe(el));
+  document.querySelectorAll<HTMLElement>('[data-countup]').forEach((el) => io.observe(el));
 }
 
 function stopSvgAnimations() {

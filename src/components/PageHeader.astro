@@ -1,12 +1,14 @@
 ---
 // Interior page header: breadcrumbs (with structured data), title and intro.
 import { site } from '../data/site';
-interface Props { title: string; lede?: string; crumbs?: { label: string; href: string }[]; tone?: 'plain' | 'surface'; crumbsOnly?: boolean }
+import MetroMap from './MetroMap.astro';
+interface Props { title: string; lede?: string; crumbs?: { label: string; href: string }[]; tone?: 'plain' | 'surface' | 'hero'; crumbsOnly?: boolean }
 const { title, lede, crumbs = [], tone = 'surface', crumbsOnly = false } = Astro.props;
 const trail = [{ label: 'Home', href: '/' }, ...crumbs];
 ---
-<header class:list={['ph', tone === 'surface' && 'surface', crumbsOnly && 'only']}>
-  <div class="wrap">
+<header class:list={['ph', tone === 'surface' && 'surface', tone === 'hero' && 'hero dark', crumbsOnly && 'only']} data-depth-scene={tone === 'hero' ? '' : undefined}>
+  {tone === 'hero' && <MetroMap stations={false} />}
+  <div class="wrap" data-depth={tone === 'hero' ? '-6' : undefined}>
     <nav aria-label="Breadcrumb" class="crumbs small">
       <ol>
         {trail.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
@@ -33,4 +35,15 @@ const trail = [{ label: 'Home', href: '/' }, ...crumbs];
   .only .crumbs ol { margin: 0; }
   h1 { font-size: var(--step-4); max-width: 18ch; }
   .lede { margin-top: var(--s4); }
+  .hero { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(48px, 7vw, 104px) clamp(56px, 7vw, 112px); }
+  .hero .wrap { position: relative; z-index: 1; transition: translate 300ms var(--ease); }
+  .hero .crumbs ol, .hero .crumbs a { color: var(--on-dark-muted); }
+  .hero .crumbs a:hover, .hero .crumbs [aria-current] { color: var(--on-dark); }
+  .hero .crumbs li + li::before { color: #4a5d78; }
+  .hero h1 { color: var(--on-dark); }
+  :global(html.motion) .hero .wrap > * { opacity: 0; transform: translateY(24px); animation: phRise 800ms var(--ease) forwards; }
+  :global(html.motion) .hero .wrap > :nth-child(2) { animation-delay: 100ms; }
+  :global(html.motion) .hero .wrap > :nth-child(3) { animation-delay: 220ms; }
+  :global(html.motion) .hero .wrap > :nth-child(n+4) { animation-delay: 340ms; }
+  @keyframes phRise { to { opacity: 1; transform: none; } }
 </style>
