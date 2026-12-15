@@ -2,12 +2,13 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Prose from '../components/Prose.astro';
+import { site } from '../data/site';
 ---
 <Base title="Cookie preferences" description="How thedigitalmusehq.com uses cookies and how to change your choices.">
   <PageHeader title="Cookies" />
-  <Prose updated="14 December 2026">
+  <Prose updated="15 December 2026">
     <p>This website does not set advertising or analytics cookies. We measure visits with Cloudflare Web Analytics, which does not use cookies or track you across websites.</p>
-    <p>If we add advertising measurement, such as the Meta Pixel, it will only run after you agree in a cookie banner, and you will be able to change your choice on this page at any time.</p>
-    <p>The checkout and spam-protection services we link to (Selar and Cloudflare Turnstile) may set cookies they need to work. See the <a href="/privacy/">privacy policy</a> for details.</p>
+    <p>We do not use advertising cookies or tracking pixels. If that changes, we will ask for your consent first and update this page.</p>
+    <p>{site.contactFormLive ? 'The checkout and spam-protection services we use (Selar and Cloudflare Turnstile)' : 'The checkout service we link to (Selar)'} may set cookies it needs to work. See the <a href="/privacy/">privacy policy</a> for details.</p>
   </Prose>
 </Base>

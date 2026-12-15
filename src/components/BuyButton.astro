@@ -2,6 +2,7 @@
 // Sends buyers to the hosted checkout (Selar at launch). With no checkout link set,
 // it says checkout is not open yet instead of showing a button that goes nowhere.
 import Icon from './Icon.astro';
+import { site } from '../data/site';
 interface Props { url: string; provider: string; label?: string; tone?: 'navy' | 'gold'; status?: string }
 const { url, provider, label = 'Buy now', tone = 'navy', status = 'live' } = Astro.props;
 ---
@@ -13,7 +14,7 @@ const { url, provider, label = 'Buy now', tone = 'navy', status = 'live' } = Ast
 ) : (
   <div class="buy">
     <p class="pending" role="status">Checkout opens soon</p>
-    <p class="small note">The checkout link is being set up. <a href="/#join">Join the list</a> and we will email you when it opens.</p>
+    <p class="small note">The checkout link is being set up. <a href={`mailto:${site.email.support}?subject=${encodeURIComponent("Tell me when checkout opens")}`}>Email us</a> and we will tell you when it opens.</p>
   </div>
 )}
 <style>

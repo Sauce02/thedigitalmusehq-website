@@ -5,6 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import CollectionArt from '../../components/CollectionArt.astro';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
 import { getProducts } from '../../lib/products';
 import { collections, type Collection } from '../../data/collections';
 
@@ -50,8 +51,8 @@ const live = products.length > 0;
   {!live && (
     <section class="band dark" id="join" aria-labelledby="j-h">
       <div class="wrap jgrid">
-        <div><h2 id="j-h">Hear when it opens</h2><p class="lede">Join the list and we will email you when the first {c.name} product is ready.</p></div>
-        <NewsletterForm />
+        <div><h2 id="j-h">Hear when it opens</h2><p class="lede">{site.newsletterAction ? `Join the list and we will email you when the first ${c.name} product is ready.` : `Email us and we will tell you when the first ${c.name} product is ready.`}</p></div>
+        {site.newsletterAction ? <NewsletterForm /> : <p><a class="btn gold" href={`mailto:${site.email.support}?subject=${encodeURIComponent(`Tell me when ${c.name} opens`)}`}>Email {site.email.support}</a></p>}
       </div>
     </section>
   )}

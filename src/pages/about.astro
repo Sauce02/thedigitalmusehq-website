@@ -2,6 +2,9 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Icon from '../components/Icon.astro';
+import { founder } from '../data/site';
+// Founder section: edited in the admin (Settings), shown only when switched on and filled in.
+const showFounder = founder.show && founder.name.trim() !== '' && founder.intro.trim() !== '';
 const principles = [
   { t: 'Useful before impressive', d: 'A resource earns its place when someone can act on it the same week. We cut what does not help you do something.' },
   { t: 'Honest about what is known', d: 'We date every fact, say where it came from, and label estimates, recommendations and examples as what they are. We do not promise jobs, clients or income.' },
@@ -24,6 +27,21 @@ const principles = [
       </div>
     </div>
   </section>
+
+  {showFounder && (
+    <section class="band surface" aria-labelledby="fd-h">
+      <div class="wrap two founder" data-reveal>
+        <div>
+          {founder.photo && <img class="fd-photo" src={founder.photo} alt={founder.photoAlt || founder.name} width="320" height="320" loading="lazy" decoding="async" />}
+        </div>
+        <div class="body">
+          <h2 id="fd-h">{founder.name}</h2>
+          {founder.role && <p class="fd-role muted">{founder.role}</p>}
+          {founder.intro.split(/\n\s*\n/).map((para) => <p>{para}</p>)}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="band dark mv" aria-label="Mission and vision">
     <div class="wrap mv-grid">
@@ -67,6 +85,8 @@ const principles = [
   @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
   h2 { margin-bottom: var(--s3); }
   .body p { font-size: var(--step-1); line-height: 1.55; max-width: 60ch; }
+  .fd-photo { width: min(320px, 100%); aspect-ratio: 1; object-fit: cover; border-radius: var(--r3); }
+  .fd-role { margin: var(--s2) 0 var(--s5); font-weight: 700; }
   .mv { overflow-x: clip; }
   .mv-card { padding: var(--s7) var(--s6); background: var(--navy-2); border-radius: var(--r3); transition: transform 300ms var(--ease); }
   .mv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5); }

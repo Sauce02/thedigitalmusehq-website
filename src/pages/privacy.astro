@@ -4,23 +4,32 @@ import PageHeader from '../components/PageHeader.astro';
 import Prose from '../components/Prose.astro';
 import { site } from '../data/site';
 const m = site.email.support;
+const list = !!site.newsletterAction;
+const form = site.contactFormLive;
+const providers = [
+  'Selar (checkout, payment and file delivery)',
+  list && 'MailerLite (email list)',
+  'Cloudflare (website hosting and visitor statistics' + (form ? ', and spam protection on the contact form)' : ')'),
+  'Namecheap Private Email (our support mailbox)',
+  form && 'our email-sending provider (delivering contact form messages to us)',
+].filter(Boolean) as string[];
 ---
 <Base title="Privacy policy" description="How The Digital Muse collects, uses and protects your personal data, and your rights.">
   <PageHeader title="Privacy policy" />
-  <Prose updated="14 December 2026">
+  <Prose updated="15 December 2026">
     <h2>Who we are</h2>
     <p>The Digital Muse is run by Damilola Ibrahim, 1 Adeola Adeoye, Ikeja, Lagos, Nigeria (“we”). For any privacy question, email <a href={`mailto:${m}`}>{m}</a>.</p>
     <h2>What we collect and why</h2>
     <ul>
-      <li><strong>Email list:</strong> your email address when you sign up for updates. We use it to send what you asked for and occasional emails about our products. Basis: your consent. You can unsubscribe at any time with the link in every email.</li>
+      {list && <li><strong>Email list:</strong> your email address when you sign up for updates. We use it to send what you asked for and occasional emails about our products. Basis: your consent. You can unsubscribe at any time with the link in every email.</li>}
       <li><strong>Purchases:</strong> your name, email, country and order details, to deliver the product, provide support and keep tax and accounting records. Payment card details are handled by our checkout provider, not by us. Basis: to perform our contract with you, and our legal obligations.</li>
-      <li><strong>Messages:</strong> what you send us by email or the contact form, so that we can reply. Basis: our legitimate interest in helping customers.</li>
-      <li><strong>Website data:</strong> basic technical data such as pages visited and device type, measured without cookies. We use advertising or analytics cookies (for example the Meta Pixel) only if you agree in the cookie banner. Basis: your consent.</li>
+      <li><strong>Messages:</strong> {form ? 'what you send us by email or the contact form' : 'what you send us by email'}, so that we can reply. Basis: our legitimate interest in helping customers.</li>
+      <li><strong>Website data:</strong> basic technical data such as pages visited and device type, measured by Cloudflare Web Analytics without cookies. We do not use advertising cookies or tracking pixels. Basis: our legitimate interest in keeping the website working well.</li>
     </ul>
     <h2>Who we share it with</h2>
-    <p>Service providers who act on our instructions: Selar (checkout and delivery), MailerLite (email list), Cloudflare (website hosting, analytics and spam protection), our email-sending provider (contact form messages) and, with your consent only, Meta (advertising measurement). Some of them may process data outside your country. Where the law requires, we rely on their contractual safeguards. We never sell your personal data.</p>
+    <p>Service providers who act on our instructions: {providers.join('; ')}. Some of them may process data outside your country. Where the law requires, we rely on their contractual safeguards. We never sell your personal data.</p>
     <h2>How long we keep it</h2>
-    <p>Email list data stays until you unsubscribe, plus 30 days. Purchase records are kept for as long as tax law requires, which is usually 6 years. Messages are kept for 2 years.</p>
+    <p>{list && 'Email list data stays until you unsubscribe, plus 30 days. '}Purchase records are kept for as long as tax law requires, which is usually 6 years. Messages are kept for 2 years.</p>
     <h2>Your rights</h2>
     <p>Depending on where you live, you can ask to see, correct or delete your data, object to some uses, or withdraw consent. Email <a href={`mailto:${m}`}>{m}</a> and we will reply within 30 days. You can also complain to your data protection authority, for example the Nigeria Data Protection Commission (NDPC), the UK Information Commissioner’s Office (ICO), South Africa’s Information Regulator, the Office of the Privacy Commissioner of Canada, or the Philippines’ National Privacy Commission.</p>
     <h2>Children</h2>

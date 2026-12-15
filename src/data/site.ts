@@ -1,3 +1,5 @@
+import settings from './settings.json';
+
 // Site-wide settings. Edit these values; every page reads from here.
 // Leave a value empty ('') and the site hides whatever depends on it.
 export const site = {
@@ -13,17 +15,10 @@ export const site = {
   },
   legalName: 'Damilola Ibrahim, trading as The Digital Muse',
   copyrightYear: 2027,
-  // PLACEHOLDER: add your profile links. Empty ones are not shown.
-  social: [
-    { label: 'Instagram', url: '' },
-    { label: 'X', url: '' },
-    { label: 'LinkedIn', url: '' },
-    { label: 'Facebook', url: '' },
-    { label: 'TikTok', url: '' },
-  ],
-  // MailerLite embedded-form action URL (from MailerLite > Forms > Embedded > HTML).
-  // Empty = the form validates but tells visitors sign-up is not open yet.
-  newsletterAction: '',
+  // Profile links and the newsletter link are edited in the admin (Settings), stored in settings.json.
+  social: settings.social,
+  // MailerLite embedded-form action URL. Empty = sign-up boxes are hidden.
+  newsletterAction: settings.newsletterAction,
   // Contact form: true once the Cloudflare Pages Function in functions/api/contact.ts has its
   // secrets set (RESEND_API_KEY, CONTACT_TO, TURNSTILE_SECRET). False = the form tells people to email instead.
   contactFormLive: false,
@@ -33,6 +28,8 @@ export const site = {
   cfAnalyticsToken: '',
   ogImage: '/images/og-default.jpg',
 };
+
+export const founder = settings.founder;
 
 export const nav = [
   { label: 'Home', href: '/' },

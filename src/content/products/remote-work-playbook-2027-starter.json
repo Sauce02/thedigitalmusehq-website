@@ -42,7 +42,7 @@
     "files": 10,
     "delivery": "Instant download link by email after payment."
   },
-  "price": { "usd": 19, "ngn": 9999 },
+  "price": { "usd": 19, "ngn": 26500 },
   "checkout": { "provider": "Selar", "url": "" },
   "cover": { "src": "/images/products/rwp27-starter-cover-900.webp", "small": "/images/products/rwp27-starter-cover-480.webp", "alt": "Cover of The Remote Work Playbook 2027, Starter Edition, with the same metro-map design", "width": 900, "height": 1273 },
   "previews": [

@@ -2,7 +2,6 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import CollectionCard from '../../components/CollectionCard.astro';
 import Icon from '../../components/Icon.astro';
 import { getProducts } from '../../lib/products';
 import { collections } from '../../data/collections';
@@ -50,11 +49,11 @@ const soon = collections.filter((c) => c.status === 'coming-soon');
     </div>
   </section>
 
-  <section class="band surface" aria-labelledby="soon-h">
+  <section class="band tight surface" aria-labelledby="soon-h">
     <div class="wrap">
-      <h2 id="soon-h" data-reveal>Coming to the shop</h2>
-      <p class="lede">These collections are being prepared. Each will open here when its first product is ready.</p>
-      <div class="soon-grid">{soon.map((c, i) => <div data-reveal data-tilt style={`--d:${i * 90}ms`}><CollectionCard c={c} /></div>)}</div>
+      <h2 id="soon-h" class="h-soon">Coming later</h2>
+      <p class="muted">These collections will open here when their first product is ready.</p>
+      <ul class="soon-list">{soon.map((x) => <li><a href={`/shop/${x.slug}/`}><strong>{x.name}</strong><span class="muted small">{x.short}</span></a><span class="soon-tag small">Coming soon</span></li>)}</ul>
     </div>
   </section>
 </Base>
@@ -68,9 +67,13 @@ const soon = collections.filter((c) => c.status === 'coming-soon');
   .empty { padding: var(--s7) 0; }
   .empty h2 { font-size: var(--step-2); margin-bottom: var(--s3); }
   .linkish { background: none; border: 0; padding: 0; font: inherit; color: var(--text); text-decoration: underline; cursor: pointer; min-height: 44px; }
-  .soon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s6); }
-  @media (max-width: 1000px) { .soon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .soon-grid { grid-template-columns: minmax(0, 1fr); } }
+  .h-soon { font-size: var(--step-2); }
+  .soon-list { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); }
+  .soon-list li { display: flex; justify-content: space-between; align-items: start; gap: var(--s3); padding-block: var(--s4); border-top: 1px solid var(--line); }
+  .soon-list a { display: grid; gap: 2px; text-decoration: none; color: var(--text); }
+  .soon-list a:hover strong { text-decoration: underline; }
+  .soon-tag { flex: none; color: var(--text-muted); white-space: nowrap; }
+  @media (max-width: 700px) { .soon-list { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 760px) { .filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grow { grid-column: 1 / -1; } }
 </style>
 <script>
