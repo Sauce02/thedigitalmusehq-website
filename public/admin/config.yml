@@ -143,3 +143,32 @@ collections:
       - { label: Related product ids, name: relatedProducts, widget: list, required: false, hint: "File names of products, e.g. remote-work-playbook-2027-complete" }
       - { label: Draft, name: draft, widget: boolean, default: false }
       - { label: Article, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    description: Email list form, social links and the optional founder section on the About page.
+    files:
+      - name: site
+        label: Site settings
+        file: /src/data/settings.json
+        format: json
+        fields:
+          - { label: MailerLite form action URL, name: newsletterAction, widget: string, required: false, hint: "Paste the form's action URL from MailerLite. Leave empty to hide the sign-up forms." }
+          - label: Social links
+            name: social
+            widget: list
+            hint: Leave a URL empty to hide that link.
+            fields:
+              - { label: Network, name: label, widget: string }
+              - { label: URL, name: url, widget: string, required: false }
+          - label: Founder section (About page)
+            name: founder
+            widget: object
+            hint: Shown only when switched on and the name and introduction are filled in. Write only facts you are happy to publish.
+            fields:
+              - { label: Show on the About page, name: show, widget: boolean, default: false }
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false, hint: "For example: Digital consultant" }
+              - { label: Introduction, name: intro, widget: text, required: false, hint: "Leave a blank line between paragraphs." }
+              - { label: Photo, name: photo, widget: image, required: false, media_folder: /public/images, public_folder: /images }
+              - { label: Photo description, name: photoAlt, widget: string, required: false }

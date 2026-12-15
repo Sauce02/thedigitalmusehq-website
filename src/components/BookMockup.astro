@@ -22,7 +22,7 @@ const {
 >
   <div class="obj">
     <img class="f front" src={src} alt={spin ? '' : alt} width="900" height="1273" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" draggable="false" />
-    <div class="f backf" aria-hidden="true"><span class="bk-logo"></span><span class="bk-t">{title}</span><span class="bk-s">The Digital Muse</span></div>
+    <div class="f backf" aria-hidden="true">{spin && <><span class="bk-logo"></span><span class="bk-t">{title}</span><span class="bk-s">The Digital Muse</span></>}</div>
     <div class="f spine" aria-hidden="true"><span>{title}</span></div>
     <div class="f edge right" aria-hidden="true"></div>
     <div class="f edge top" aria-hidden="true"></div>

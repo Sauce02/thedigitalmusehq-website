@@ -50,7 +50,7 @@
     "files": 20,
     "delivery": "Instant download link by email after payment."
   },
-  "price": { "usd": 39, "ngn": 19999 },
+  "price": { "usd": 39, "ngn": 54500 },
   "checkout": { "provider": "Selar", "url": "" },
   "cover": { "src": "/images/products/rwp27-complete-cover-900.webp", "small": "/images/products/rwp27-complete-cover-480.webp", "alt": "Cover of The Remote Work Playbook 2027, Complete Edition: a metro map linking Lagos, London, Toronto, New York, Mumbai, Johannesburg and Manila on a deep purple background", "width": 900, "height": 1273 },
   "previews": [

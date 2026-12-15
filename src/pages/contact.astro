@@ -2,7 +2,14 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { site } from '../data/site';
+import Icon from '../components/Icon.astro';
 const live = site.contactFormLive;
+const topics = [
+  { t: 'Customer support', d: 'Downloads, access, refunds and upgrades. Include your order number if you have one.', subject: 'Customer support' },
+  { t: 'Business enquiry', d: 'Bulk licences, training or other business questions.', subject: 'Business enquiry' },
+  { t: 'Collaboration and partnership', d: 'Ideas for working together, guest content or affiliate questions.', subject: 'Collaboration idea' },
+];
+const mail = (subject: string) => `mailto:${site.email.support}?subject=${encodeURIComponent(subject)}`;
 ---
 <Base title="Contact The Digital Muse" description="Contact The Digital Muse for customer support, business enquiries, or collaboration and partnership ideas.">
   <PageHeader title="Contact us" lede="Questions about a purchase, a business enquiry or an idea for working together. We reply by email, usually within two working days." />
@@ -15,8 +22,8 @@ const live = site.contactFormLive;
         {site.email.business && (<><h2 class="h-sm">Business enquiries</h2><p><a href={`mailto:${site.email.business}`}>{site.email.business}</a></p></>)}
       </aside>
 
+      {live ? (
       <form class="cform" data-contact data-live={live ? 'yes' : 'no'} novalidate>
-        {!live && <p class="status-note">The contact form is being connected. Until then, please email <a href={`mailto:${site.email.support}`}>{site.email.support}</a>. Messages typed here are not sent.</p>}
         <fieldset class="topics">
           <legend>What is it about?</legend>
           <label class="opt"><input type="radio" name="topic" value="support" checked /> Customer support</label>
@@ -36,6 +43,18 @@ const live = site.contactFormLive;
         <button class="btn" type="submit">Send message</button>
         <p class="status-note" data-result role="status" hidden></p>
       </form>
+      ) : (
+        <div class="mailbox">
+          <h2 class="h-md">Email us</h2>
+          <p class="lede">Write to <a href={`mailto:${site.email.support}`}>{site.email.support}</a> and we will reply by email, usually within two working days.</p>
+          <p class="copyrow"><button class="btn ghost" type="button" data-copy={site.email.support}>Copy email address</button> <span class="small muted" data-copied role="status" aria-live="polite"></span></p>
+          <ul class="topics-list">
+            {topics.map((x) => (
+              <li><a class="topic" href={mail(x.subject)}><strong>{x.t}</strong><span class="muted">{x.d}</span><span class="go">Write an email<Icon name="arrow" /></span></a></li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
   {site.turnstileSiteKey && live && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
@@ -55,9 +74,23 @@ const live = site.contactFormLive;
   @media (max-width: 560px) { .topics, .row2 { grid-template-columns: minmax(0, 1fr); } }
   .hp { position: absolute; left: -9999px; }
   .cform .btn { justify-self: start; }
+  .mailbox { display: grid; gap: var(--s4); max-width: 720px; }
+  .h-md { font-size: var(--step-3); }
+  .copyrow { display: flex; flex-wrap: wrap; gap: var(--s3); align-items: center; }
+  .topics-list { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; gap: var(--s3); }
+  .topic { display: grid; gap: var(--s1); padding: var(--s5); background: var(--raised); border: 1.5px solid var(--line); border-radius: var(--r2); text-decoration: none; transition: border-color 180ms var(--ease); }
+  .topic:hover { border-color: var(--navy); }
+  .topic .go { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 700; margin-top: var(--s2); }
+  .topic .go :global(svg) { width: 18px; height: 18px; }
 </style>
 <script>
-  const f = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const note = document.querySelector<HTMLElement>('[data-copied]');
+    try { await navigator.clipboard.writeText(b.dataset.copy || ''); if (note) note.textContent = 'Copied.'; }
+    catch { if (note) note.textContent = 'Could not copy. Select the address above instead.'; }
+  }));
+  const f = document.querySelector<HTMLFormElement>('[data-contact]');
+  if (f) {
   const out = f.querySelector<HTMLElement>('[data-result]')!;
   const btn = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
   const rules: Record<string, (v: string) => string> = {
@@ -99,4 +132,5 @@ const live = site.contactFormLive;
     } catch { out.hidden = false; out.textContent = 'Your message could not be sent just now. Please try again, or email support@thedigitalmusehq.com.'; }
     btn.disabled = false; btn.textContent = 'Send message';
   });
+  }
 </script>

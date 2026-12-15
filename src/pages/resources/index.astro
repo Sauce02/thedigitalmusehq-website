@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import { site } from '../../data/site';
 import NewsletterForm from '../../components/NewsletterForm.astro';
 import Icon from '../../components/Icon.astro';
 import { getArticles } from '../../lib/articles';
@@ -47,12 +48,12 @@ const counts = Object.fromEntries(resourceCategories.map((c) => [c, articles.fil
     </div>
   </section>
 
-  <section class="band dark" id="join" aria-labelledby="nl-h">
+  {site.newsletterAction && <section class="band dark" id="join" aria-labelledby="nl-h">
     <div class="wrap jgrid">
       <div><h2 id="nl-h">New articles by email</h2><p class="lede">Get new articles, practical insights and product updates. No more than a few emails a month.</p></div>
       <NewsletterForm />
     </div>
-  </section>
+  </section>}
 </Base>
 <style>
   .filters { display: grid; gap: var(--s5); margin-bottom: var(--s7); }

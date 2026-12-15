@@ -203,18 +203,18 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <section class="band surface" aria-labelledby="col-h">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <h2 id="col-h">More collections on the way</h2>
-        <p class="lede">Career &amp; Remote Work is open now. The other collections are in preparation and marked as coming soon.</p>
+        <h2 id="col-h">Collections</h2>
+        <p class="lede">Career &amp; Remote Work is open now. More collections will follow.</p>
       </div>
-      <div class="col-grid">
-        <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
-        {rest.map((x) => <div><CollectionCard c={x} /></div>)}
-      </div>
+      <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
+      <h3 class="soon-h">Coming later</h3>
+      <ul class="soon-list">{rest.map((x) => <li><a href={`/shop/${x.slug}/`}><strong>{x.name}</strong><span class="muted small">{x.short}</span></a><span class="soon-tag small">Coming soon</span></li>)}</ul>
+
     </div>
   </section>
 
-  <!-- Newsletter -->
-  <section class="band dark join" id="join" aria-labelledby="join-h">
+  <!-- Newsletter: shown only once a MailerLite form link is set in the admin -->
+  {site.newsletterAction && <section class="band dark join" id="join" aria-labelledby="join-h">
     <div class="wrap join-grid" data-reveal>
       <div>
         <h2 id="join-h">Get more from your next move.</h2>
@@ -222,7 +222,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
       </div>
       <NewsletterForm />
     </div>
-  </section>
+  </section>}
 
   {testimonials.length > 0 && (
     <section class="band surface" aria-labelledby="tm-h">
@@ -386,10 +386,13 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   details p { padding-bottom: var(--s5); max-width: 62ch; }
   @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
 
-  .col-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s4); }
-  .col-lead { grid-column: 1 / -1; }
-  @media (max-width: 1000px) { .col-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .col-grid { grid-template-columns: minmax(0, 1fr); } }
+  .soon-h { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin-top: var(--s7); }
+  .soon-list { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); }
+  .soon-list li { display: flex; justify-content: space-between; align-items: start; gap: var(--s3); padding-block: var(--s4); border-top: 1px solid var(--line); }
+  .soon-list a { display: grid; gap: 2px; text-decoration: none; color: var(--text); }
+  .soon-list a:hover strong { text-decoration: underline; }
+  .soon-tag { flex: none; color: var(--text-muted); white-space: nowrap; }
+  @media (max-width: 700px) { .soon-list { grid-template-columns: minmax(0, 1fr); } }
 
   .join-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); align-items: center; }
   .join-grid h2 { margin-bottom: var(--s4); }
