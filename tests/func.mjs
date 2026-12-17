@@ -15,7 +15,7 @@ await p.goto(B + '/shop/', { waitUntil: 'networkidle0' });
 await p.type('#q', 'playbook'); let vis = await p.$$eval('[data-product]', (l) => l.filter((x) => !x.hidden).length); log('shop search filters', vis === 1, `${vis} shown for "playbook"`);
 await p.$eval('#q', (e) => (e.value = '')); await p.type('#q', 'zzzz'); log('shop empty state', await p.$eval('[data-empty]', (e) => !e.hidden));
 await p.click('[data-reset]'); vis = await p.$$eval('[data-product]', (l) => l.filter((x) => !x.hidden).length); log('shop reset', vis === 1);
-await p.select('#sort', 'price-asc'); const first = await p.$eval('[data-product]', (e) => e.dataset.price); log('shop sort low-high', first === '20');
+await p.select('#sort', 'price-asc'); const first = await p.$eval('[data-product]', (e) => e.dataset.price); log('shop sort low-high', first === '7');
 await p.goto(B + '/shop/?q=playbook', { waitUntil: 'networkidle0' }); vis = await p.$$eval('[data-product]', (l) => l.filter((x) => !x.hidden).length); log('shop ?q= param', vis === 1);
 await p.goto(B + '/contact/', { waitUntil: 'networkidle0' });
 log('contact: inactive form removed', (await p.$('form[data-contact]')) === null);
