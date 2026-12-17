@@ -12,6 +12,7 @@ const products = defineCollection({
     status: z.enum(['live', 'coming-soon', 'draft']),
     featured: z.boolean().default(false),
     order: z.number().default(100),
+    buyLabel: z.string().optional(),
     tagline: z.string(),
     short: z.string(),
     overview: z.array(z.string()),
@@ -22,7 +23,8 @@ const products = defineCollection({
     format: z.object({ summary: z.string(), pages: z.number().optional(), files: z.number().optional(), delivery: z.string() }),
     price: z.object({ usd: z.number().nullable(), ngn: z.number().nullable() }),
     checkout: z.object({ provider: z.string(), url: z.string() }),
-    cover: z.object({ src: z.string(), small: z.string(), alt: z.string(), width: z.number(), height: z.number() }),
+    // back = colour of the 3D book's back and spine; stage = backdrop behind the book (use a light one for dark covers).
+    cover: z.object({ src: z.string(), small: z.string(), alt: z.string(), width: z.number(), height: z.number(), back: z.string().optional(), stage: z.string().optional() }),
     previews: z.array(z.object({ src: z.string(), alt: z.string(), caption: z.string() })).default([]),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     seo: z.object({ title: z.string(), description: z.string() }),

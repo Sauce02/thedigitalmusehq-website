@@ -34,7 +34,7 @@ if (isBuyable(p) && d.price.usd !== null) {
 
   <section class="top">
     <div class="wrap top-grid">
-      <div class="vis"><BookMockup src={d.cover.src} alt={d.cover.alt} width={380} tilt={-18} depth={d.format.pages && d.format.pages < 100 ? 0.045 : 0.07} eager spin /></div>
+      <div class="vis" style={d.cover.stage ? `background:${d.cover.stage}` : undefined}><BookMockup src={d.cover.src} alt={d.cover.alt} width={380} tilt={-18} depth={d.format.pages && d.format.pages < 100 ? 0.045 : 0.07} back={d.cover.back} title={d.name} eager spin /></div>
       <div class="buybox" id="buy" data-buybox>
         <h1>{d.name}{d.edition && <span class="ed">{d.edition}</span>}</h1>
         <p class="tag">{d.tagline}</p>
@@ -46,7 +46,7 @@ if (isBuyable(p) && d.price.usd !== null) {
           <div><dt>Refunds</dt><dd>Within 14 days, see the <a href="/refund-policy/">refund policy</a></dd></div>
         </dl>
         <Price usd={d.price.usd} ngn={d.price.ngn} size="lg" />
-        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.edition ? `Buy the ${d.edition}` : 'Buy the book'} status={d.status} />
+        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.buyLabel ?? (d.edition ? `Buy the ${d.edition}` : 'Buy the book')} status={d.status} />
       </div>
     </div>
   </section>
@@ -134,7 +134,7 @@ if (isBuyable(p) && d.price.usd !== null) {
       </div>
       <div class="cta-buy">
         <Price usd={d.price.usd} ngn={d.price.ngn} size="lg" />
-        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.edition ? `Buy the ${d.edition}` : 'Buy the book'} tone="gold" status={d.status} />
+        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.buyLabel ?? (d.edition ? `Buy the ${d.edition}` : 'Buy the book')} tone="gold" status={d.status} />
       </div>
     </div>
   </section>
