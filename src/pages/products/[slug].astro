@@ -19,12 +19,6 @@ const col = collectionOf(p)!;
 const siblings = all.filter((x) => x.id !== p.id && (x.data.series && x.data.series === d.series));
 const related = siblings.length ? siblings : all.filter((x) => x.id !== p.id && x.data.collection === d.collection).slice(0, 2);
 const title = productTitle(p);
-// Editions of the same series, smallest first, for the "which one" block.
-const editions = siblings.length ? [p, ...siblings].sort((a, b) => (a.data.price.usd ?? 0) - (b.data.price.usd ?? 0)) : [];
-const pick: Record<string, string> = {
-  'remote-work-playbook-2027-starter': 'You are starting out and want the foundations: assets, direction, CV and LinkedIn, and staying safe.',
-  'remote-work-playbook-2027-complete': 'You want everything: the five income pathways, getting paid internationally and all 12 career guides.',
-};
 const buyHref = isBuyable(p) && d.checkout.url ? d.checkout.url : '#buy';
 
 const ld: Record<string, unknown> = {
@@ -52,33 +46,10 @@ if (isBuyable(p) && d.price.usd !== null) {
           <div><dt>Refunds</dt><dd>Within 14 days, see the <a href="/refund-policy/">refund policy</a></dd></div>
         </dl>
         <Price usd={d.price.usd} ngn={d.price.ngn} size="lg" />
-        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={`Buy the ${d.edition ?? 'product'}`} status={d.status} />
+        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.edition ? `Buy the ${d.edition}` : 'Buy the book'} status={d.status} />
       </div>
     </div>
   </section>
-
-  {editions.length > 1 && (
-    <section class="band tight which" aria-labelledby="which-h">
-      <div class="wrap">
-        <div class="which-head">
-          <h2 id="which-h">Starter or Complete?</h2>
-          <a class="link-arrow" href="/products/remote-work-playbook-2027/"><span>Compare every item side by side</span><Icon name="arrow" /></a>
-        </div>
-        <div class="which-grid">
-          {editions.map((e) => (
-            <div class:list={['opt', e.id === p.id && 'here']}>
-              <h3>{e.data.edition}{e.id === p.id && <span class="here-tag">This page</span>}</h3>
-              <p class="small muted">{e.data.format.pages}-page book, {e.data.format.files} editable files</p>
-              <Price usd={e.data.price.usd} ngn={e.data.price.ngn} />
-              <p>{pick[e.id] ?? e.data.short}</p>
-              {e.id !== p.id && <a class="link-arrow" href={`/products/${e.id}/`}><span>See the {e.data.edition}</span><Icon name="arrow" /></a>}
-            </div>
-          ))}
-        </div>
-        <p class="small muted up">Bought the Starter Edition? You can upgrade to Complete within 30 days by paying the difference. See the <a href="/refund-policy/">refund policy</a>.</p>
-      </div>
-    </section>
-  )}
 
   <section class="band surface" aria-labelledby="ov-h">
     <div class="wrap two">
@@ -163,7 +134,7 @@ if (isBuyable(p) && d.price.usd !== null) {
       </div>
       <div class="cta-buy">
         <Price usd={d.price.usd} ngn={d.price.ngn} size="lg" />
-        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={`Buy the ${d.edition ?? 'product'}`} tone="gold" status={d.status} />
+        <BuyButton url={d.checkout.url} provider={d.checkout.provider} label={d.edition ? `Buy the ${d.edition}` : 'Buy the book'} tone="gold" status={d.status} />
       </div>
     </div>
   </section>
@@ -173,7 +144,6 @@ if (isBuyable(p) && d.price.usd !== null) {
       <div class="wrap">
         <div class="rel-head">
           <h2 id="rel-h">{siblings.length ? 'The other edition' : 'Related products'}</h2>
-          {siblings.length > 0 && <a class="link-arrow" href="/products/remote-work-playbook-2027/"><span>Compare editions side by side</span><Icon name="arrow" /></a>}
         </div>
         <div class="rel">{related.map((r) => <ProductCard p={r} />)}</div>
       </div>
