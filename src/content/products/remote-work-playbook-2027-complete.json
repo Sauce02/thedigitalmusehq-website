@@ -75,7 +75,7 @@
   },
   "price": {
     "usd": 20,
-    "ngn": 28000
+    "ngn": 10000
   },
   "checkout": {
     "provider": "Selar",
