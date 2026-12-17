@@ -15,19 +15,17 @@ import { site } from '../data/site';
 
 const products = (await getCollection('products')).filter((p) => p.data.status !== 'draft');
 const complete = products.find((p) => p.id === 'remote-work-playbook-2027-complete')!;
-const starter = products.find((p) => p.id === 'remote-work-playbook-2027-starter')!;
 const c = complete.data;
-const s = starter.data;
 const [lead, ...rest] = collections;
 
 const steps = [
-  { t: 'Discover', d: 'Find the resources that match your goals. Compare editions and see exactly what is inside before you pay.' },
+  { t: 'Discover', d: 'Find the resources that match your goals. See exactly what is inside before you pay.' },
   { t: 'Access', d: 'Pay through a secure checkout and receive your download link by email straight away.' },
   { t: 'Implement', d: 'Work through the guides, fill in the templates and track your progress with the tools.' },
 ];
 
 const figures = [
-  { n: '208', l: 'pages in the Complete Edition' },
+  { n: '208', l: 'pages in the book' },
   { n: '12', l: 'career guides, each in 22 parts' },
   { n: '150', l: 'AI prompts for job search and client work' },
   { n: '20', l: 'editable Word and Excel files' },
@@ -55,10 +53,9 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
           <a class="btn gold" href="#editions">Get the Playbook</a>
           <a class="btn ghost" href="/products/remote-work-playbook-2027-complete/#pv-h">Look inside the book</a>
         </div>
-        <p class="hero-note">From <strong class="num">${s.price.usd}</strong> USD, or <span class="num">₦{s.price.ngn?.toLocaleString('en-NG')}</span> for buyers in Nigeria. Download link by email, files you can edit, and a 14-day refund policy.</p>
+        <p class="hero-note"><strong class="num">${c.price.usd}</strong> USD, or <span class="num">₦{c.price.ngn?.toLocaleString('en-NG')}</span> for buyers in Nigeria. Download link by email, files you can edit, and a 14-day refund policy.</p>
       </div>
       <div class="hero-stage" data-depth="-22">
-        <BookMockup src={s.cover.small} alt={s.cover.alt} width={200} tilt={-28} depth={0.045} class="b-starter" />
         <BookMockup src={c.cover.src} alt={c.cover.alt} width={330} tilt={-20} eager spin class="b-complete" />
         <p class="drag-hint" aria-hidden="true">Drag the book to turn it</p>
         <figure class="page-card">
@@ -132,36 +129,23 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   <section class="band" id="editions" aria-labelledby="ed-h">
     <div class="wrap">
       <div class="sec-head" data-reveal>
-        <h2 id="ed-h">Choose your edition</h2>
-        <p class="lede">Start small or get the whole system. If you start with the Starter Edition, you can upgrade within 30 days by paying the difference.</p>
+        <h2 id="ed-h">Get the Playbook</h2>
+        <p class="lede">One book with everything in it: the full system, all twelve career guides and every template and tracker.</p>
       </div>
       <div class="editions">
         <article class="ed ed-complete dark" data-reveal>
           <div class="ed-head">
-            <h3>{c.edition}</h3>
+            <h3>{c.name}</h3>
             <p class="muted">{c.short}</p>
           </div>
-          <ul class="ed-list">{c.included.slice(0, 6).map((i) => <li><Icon name="check" size={20} /><span><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></span></li>)}</ul>
+          <ul class="ed-list">{c.included.slice(0, 7).map((i) => <li><Icon name="check" size={20} /><span><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></span></li>)}</ul>
           <div class="ed-foot">
             <Price usd={c.price.usd} ngn={c.price.ngn} size="lg" />
-            <BuyButton url={c.checkout.url} provider={c.checkout.provider} label={`Buy the ${c.edition}`} tone="gold" />
+            <BuyButton url={c.checkout.url} provider={c.checkout.provider} label="Buy the book" tone="gold" />
             <a class="link-arrow" href="/products/remote-work-playbook-2027-complete/"><span>Full details and preview pages</span><Icon name="arrow" /></a>
           </div>
         </article>
-        <article class="ed ed-starter" data-reveal style="--d:120ms">
-          <div class="ed-head">
-            <h3>{s.edition}</h3>
-            <p class="muted">{s.short}</p>
-          </div>
-          <ul class="ed-list">{s.included.map((i) => <li><Icon name="check" size={20} /><span><strong>{i.title}.</strong> <span class="muted">{i.detail}</span></span></li>)}</ul>
-          <div class="ed-foot">
-            <Price usd={s.price.usd} ngn={s.price.ngn} size="lg" />
-            <BuyButton url={s.checkout.url} provider={s.checkout.provider} label={`Buy the ${s.edition}`} />
-            <a class="link-arrow" href="/products/remote-work-playbook-2027-starter/"><span>Full details</span><Icon name="arrow" /></a>
-          </div>
-        </article>
       </div>
-      <p class="cmp-link"><a class="link-arrow" href="/products/remote-work-playbook-2027/"><span>Compare the two editions side by side</span><Icon name="arrow" /></a></p>
     </div>
   </section>
 
@@ -243,8 +227,8 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
 
   <!-- Phone: a buy bar appears once the hero has scrolled away -->
   <div class="buybar" data-buybar hidden>
-    <p><strong>The Remote Work Playbook</strong> <span class="num">from ${s.price.usd}</span></p>
-    <a class="btn gold" href="#editions">See editions</a>
+    <p><strong>The Remote Work Playbook</strong> <span class="num">${c.price.usd} or ₦{c.price.ngn?.toLocaleString('en-NG')}</span></p>
+    <a class="btn gold" href="#editions">Buy the book</a>
   </div>
 </Base>
 <script>
@@ -268,7 +252,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   .hero-note strong { color: var(--on-dark); }
   .hero-stage { position: relative; display: grid; place-items: center; min-height: 460px; }
   .hero-stage :global(.b-complete) { position: relative; z-index: 2; transform: translateX(8%); }
-  .hero-stage :global(.b-starter) { position: absolute; z-index: 1; left: 2%; top: 50%; transform: translateY(-36%); }
   .page-card { position: absolute; z-index: 3; right: 0; bottom: 4%; width: min(180px, 30%); margin: 0; transform: rotate(4deg); box-shadow: 0 18px 40px -12px rgba(0,0,0,.55); border-radius: 3px; overflow: hidden; background: var(--white); }
   @media (max-width: 960px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); }
@@ -277,7 +260,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   @media (max-width: 520px) {
     .hero-stage { min-height: 340px; }
     .hero-stage :global(.b-complete) { width: 210px; }
-    .hero-stage :global(.b-starter) { width: 140px; }
     .page-card { width: 110px; }
     .ctas .btn { flex: 1 1 100%; }
   }
@@ -292,7 +274,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   :global(html.motion) .hero-copy > :nth-child(3) { animation-delay: 240ms; }
   :global(html.motion) .hero-copy > :nth-child(4) { animation-delay: 360ms; }
   :global(html.motion) .hero-stage :global(.b-complete) { animation: flyIn 1.3s 200ms var(--ease) both; }
-  :global(html.motion) .hero-stage :global(.b-starter) { animation: flyIn 1.3s 450ms var(--ease) both; }
   :global(html.motion) .page-card { animation: cardIn 1s 900ms var(--ease) both, float 6s 2s ease-in-out infinite; }
   @keyframes rise { to { opacity: 1; transform: none; } }
   @keyframes flyIn { from { opacity: 0; translate: 0 60px; scale: 0.82; } to { opacity: 1; translate: 0 0; scale: 1; } }
@@ -352,9 +333,8 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     .t-work .t-page { order: 2; }
   }
 
-  .editions { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
+  .editions { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 820px; gap: var(--s4); }
   .ed { display: grid; grid-template-rows: auto 1fr auto; gap: var(--s5); padding: var(--s7) var(--s6); border-radius: var(--r3); }
-  .ed-starter { background: var(--raised); border: 1px solid var(--line); }
   .ed h3 { margin-bottom: var(--s2); }
   .ed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s3); font-size: 0.9375rem; }
   .ed-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: var(--s3); }
@@ -362,8 +342,6 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   .ed-complete .ed-list :global(svg) { color: var(--accent); }
   .ed-foot { display: grid; gap: var(--s4); justify-items: start; padding-top: var(--s4); }
   .ed-complete .link-arrow { color: var(--on-dark); }
-  .cmp-link { margin-top: var(--s5); }
-  @media (max-width: 860px) { .editions { grid-template-columns: minmax(0, 1fr); } }
 
   .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s8); }
   .how-grid h2 { margin-bottom: var(--s5); }

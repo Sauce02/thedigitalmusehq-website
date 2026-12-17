@@ -2,7 +2,7 @@ import { createRequire } from 'module'; const require = createRequire('/home/use
 import fs from 'fs';
 const axeSrc = fs.readFileSync('/home/user/dm-site/node_modules/axe-core/axe.min.js', 'utf8');
 const base = 'http://localhost:4321';
-const pages = ['/', '/shop/', '/shop/career-remote-work/', '/shop/ai-productivity/', '/products/remote-work-playbook-2027-complete/', '/products/remote-work-playbook-2027-starter/', '/products/remote-work-playbook-2027/', '/cart/', '/search/?q=cv', '/resources/', '/resources/ten-red-flags-of-a-remote-job-scam/', '/resources/category/freelancing/', '/about/', '/contact/', '/account/', '/privacy/', '/terms/', '/refund-policy/', '/cookies/', '/no-such-page/'];
+const pages = ['/', '/shop/', '/shop/career-remote-work/', '/shop/ai-productivity/', '/products/remote-work-playbook-2027-complete/', '/cart/', '/search/?q=cv', '/resources/', '/resources/ten-red-flags-of-a-remote-job-scam/', '/resources/category/freelancing/', '/about/', '/contact/', '/account/', '/privacy/', '/terms/', '/refund-policy/', '/cookies/', '/no-such-page/'];
 const browser = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 const out = [];
 for (const w of [390, 1440]) {

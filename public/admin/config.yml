@@ -33,7 +33,7 @@ collections:
     sortable_fields: [order, name]
     fields:
       - { label: Product name, name: name, widget: string }
-      - { label: Edition, name: edition, widget: string, required: false, hint: "e.g. Starter Edition. Leave empty if there is only one edition." }
+      - { label: Edition, name: edition, widget: string, required: false, hint: "e.g. Second Edition. Leave empty if there is only one edition." }
       - { label: Series id, name: series, widget: string, required: false, hint: "Same value for editions of one product, e.g. remote-work-playbook-2027. Lower case with hyphens." }
       - label: Collection
         name: collection

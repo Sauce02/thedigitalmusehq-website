@@ -4,7 +4,7 @@ description: "Fully remote jobs are a small and crowded part of the job market. 
 category: "Remote work"
 date: 2026-12-14
 featured: true
-relatedProducts: ["remote-work-playbook-2027-complete", "remote-work-playbook-2027-starter"]
+relatedProducts: ["remote-work-playbook-2027-complete"]
 ---
 
 Remote work has not disappeared, but fully remote jobs are now a small and fiercely contested part of the job market. Knowing this before you start saves months of frustration.

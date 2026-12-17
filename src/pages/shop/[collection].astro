@@ -30,9 +30,6 @@ const live = products.length > 0;
       <div class="wrap">
         <p class="muted measure intro">{c.description}</p>
         <div class="grid">{products.map((p) => <ProductCard p={p} headingLevel="h2" />)}</div>
-        {products.some((p) => p.data.series === 'remote-work-playbook-2027') && products.length > 1 && (
-          <p class="compare"><a class="link-arrow" href="/products/remote-work-playbook-2027/"><span>Compare the Starter and Complete editions</span><Icon name="arrow" /></a></p>
-        )}
       </div>
     </section>
   ) : (

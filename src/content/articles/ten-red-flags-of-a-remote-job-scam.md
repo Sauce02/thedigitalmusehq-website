@@ -4,7 +4,7 @@ description: "Task scams, fake recruiters and pay-to-start offers follow a few p
 category: "Career advice"
 date: 2026-12-14
 featured: false
-relatedProducts: ["remote-work-playbook-2027-starter"]
+relatedProducts: ["remote-work-playbook-2027-complete"]
 ---
 
 Job scams are growing. Using Federal Trade Commission (FTC) figures, Fortune reported that US online job-scam reports rose 19% year on year in the first half of 2025, with losses of almost $300 million. Similar warnings come from Canada, the UK, Nigeria, South Africa and the Philippines.
