@@ -23,9 +23,9 @@ export const collections: Collection[] = [
   {
     slug: 'ai-productivity',
     name: 'AI & Digital Productivity',
-    short: 'Prompt libraries and workflows that take the repetitive work off your week.',
-    description: 'AI prompt libraries, productivity guides, workflow resources, automation templates and learning materials.',
-    status: 'coming-soon',
+    short: 'Use AI tools for everyday work, and check the results before anyone else sees them.',
+    description: 'Practical kits for working with AI tools: prompts to copy, example results, checklists and trackers.',
+    status: 'live',
     planned: ['AI prompt libraries', 'AI productivity guides', 'AI workflow resources', 'automation templates', 'AI learning materials'],
     art: 'prompt',
   },

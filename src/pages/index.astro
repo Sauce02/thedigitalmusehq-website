@@ -16,7 +16,8 @@ import { site } from '../data/site';
 const products = (await getCollection('products')).filter((p) => p.data.status !== 'draft');
 const complete = products.find((p) => p.id === 'remote-work-playbook-2027-complete')!;
 const c = complete.data;
-const [lead, ...rest] = collections;
+const open = collections.filter((c) => c.status === 'live');
+const rest = collections.filter((c) => c.status !== 'live');
 
 const steps = [
   { t: 'Discover', d: 'Find the resources that match your goals. See exactly what is inside before you pay.' },
@@ -188,9 +189,9 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <h2 id="col-h">Collections</h2>
-        <p class="lede">Career &amp; Remote Work is open now. More collections will follow.</p>
+        <p class="lede">{open.map((c) => c.name).join(' and ')} {open.length > 1 ? 'are' : 'is'} open now. More collections will follow.</p>
       </div>
-      <div class="col-lead"><CollectionCard c={lead} size="lead" /></div>
+      <div class="col-lead">{open.map((c) => <CollectionCard c={c} size="lead" />)}</div>
       <h3 class="soon-h">Coming later</h3>
       <ul class="soon-list">{rest.map((x) => <li><a href={`/shop/${x.slug}/`}><strong>{x.name}</strong><span class="muted small">{x.short}</span></a><span class="soon-tag small">Coming soon</span></li>)}</ul>
 
@@ -364,6 +365,7 @@ const websiteLd = { '@context': 'https://schema.org', '@type': 'WebSite', name: 
   details p { padding-bottom: var(--s5); max-width: 62ch; }
   @media (max-width: 900px) { .faq-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); } }
 
+  .col-lead { display: grid; gap: var(--s4); }
   .soon-h { font-family: var(--sans); font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; margin-top: var(--s7); }
   .soon-list { list-style: none; margin: var(--s4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s6); }
   .soon-list li { display: flex; justify-content: space-between; align-items: start; gap: var(--s3); padding-block: var(--s4); border-top: 1px solid var(--line); }
