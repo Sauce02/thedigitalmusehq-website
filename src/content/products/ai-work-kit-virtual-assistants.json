@@ -6,7 +6,7 @@
   "order": 3,
   "buyLabel": "Buy the kit",
   "tagline": "Stop searching. Start building.",
-  "short": "Twelve everyday client jobs, with the prompts to do them faster and the checks to get them right: a 25-page workbook, a prompt and reply bank and a client work tracker.",
+  "short": "Twelve everyday client jobs, with the prompts to do them faster and the checks to get them right: a 30-page workbook, a prompt and reply bank and a client work tracker.",
   "overview": [
     "Clients want their inbox sorted, their meetings written up and their list cleaned, without mistakes. This kit shows virtual assistants how to do that work with AI tools and check it before the client sees it.",
     "Each job gives you the client's request, what to collect first, a prompt to copy, an example result, the checks to make and what to tell the client. An invented practice client lets you practise before you have clients of your own."
@@ -18,6 +18,7 @@
     "Turn rough notes into decisions and actions",
     "Clean a messy list without losing rows",
     "Plan posts and newsletters from the client's real material",
+    "Take first steps in Notion, Loom, Google Calendar, Trello and Canva",
     "Protect client information, and ask permission before you use AI",
     "Send a weekly update with hours that match your tracker"
   ],
@@ -32,16 +33,20 @@
   ],
   "included": [
     {
-      "title": "The workbook (25 pages, PDF)",
+      "title": "The workbook (30 pages, PDF)",
       "detail": "Twelve client jobs, safety rules, a practice client and a one-page checklist."
     },
     {
       "title": "Prompt and Reply Bank (Word)",
-      "detail": "All twelve prompts ready to copy, a linked-inbox prompt, a blank client fact sheet and thirteen messages for awkward moments."
+      "detail": "All twelve prompts ready to copy, prompts for a linked inbox and a Loom script, a blank client fact sheet and thirteen messages for awkward moments."
     },
     {
       "title": "Client Work Tracker (Excel)",
       "detail": "Log tasks and minutes, see the hours left for each client and get the numbers for a weekly update."
+    },
+    {
+      "title": "Tools your clients use",
+      "detail": "A beginner task each for Notion, Loom, Google Calendar, Trello and Canva, plus one optional Make.com automation."
     },
     {
       "title": "Gmail linking guide",
@@ -50,7 +55,7 @@
   ],
   "format": {
     "summary": "One ZIP download: the workbook (PDF), the prompt and reply bank (Word) and the tracker (Excel).",
-    "pages": 25,
+    "pages": 30,
     "files": 2,
     "delivery": "Instant download link by email after payment."
   },
@@ -91,6 +96,11 @@
       "src": "/images/previews/ai-work-kit-va-p16.webp",
       "alt": "Job 6 page turning rough meeting notes into decisions and an action table",
       "caption": "Job 6: Turn rough notes into clear actions"
+    },
+    {
+      "src": "/images/previews/ai-work-kit-va-p24.webp",
+      "alt": "Notion page with seven steps for building a client workspace and a sharing checklist",
+      "caption": "Notion: build a client workspace"
     }
   ],
   "faqs": [
@@ -101,6 +111,10 @@
     {
       "q": "Which AI tool do I need?",
       "a": "An AI assistant such as ChatGPT, Gemini or Claude. You can paste the prompts into a free version, but free versions have usage limits."
+    },
+    {
+      "q": "Does it teach Notion, Loom and Make.com?",
+      "a": "It teaches first steps, with one beginner task for each tool. It is not a full course. Some of these tools limit what you can do on a free plan."
     },
     {
       "q": "What do I need to open the files?",
@@ -121,6 +135,6 @@
   ],
   "seo": {
     "title": "AI Work Kit for Virtual Assistants",
-    "description": "Twelve everyday client jobs with AI prompts, example results and checks. 25-page workbook, prompt and reply bank and client work tracker for virtual assistants."
+    "description": "Twelve everyday client jobs with AI prompts, example results and checks. 30-page workbook, beginner tool tasks, reply bank and work tracker."
   }
 }
