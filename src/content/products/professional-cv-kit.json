@@ -1,0 +1,142 @@
+{
+  "name": "Professional CV Kit",
+  "collection": "career-remote-work",
+  "status": "live",
+  "featured": false,
+  "order": 4,
+  "buyLabel": "Buy the kit",
+  "tagline": "Stop searching. Start building.",
+  "short": "One-page Word CV templates for 12 professions and five career stages, each with clear prompts for what to write, plus filled examples, a bullet bank and a 15-page guide.",
+  "overview": [
+    "A blank CV template still leaves you with the hard part: knowing what to write. This kit gives you a clean layout for your profession and shows you a finished CV beside it.",
+    "The layout is the classic single column: clear headings, dates on the right and short bullets that start with a verb. There are no tables, photos or text boxes in the CVs, so people can scan them and software can read the text in order."
+  ],
+  "benefits": [
+    "Start from a template written for your kind of work",
+    "See a finished one-page CV for each of the 12 professions",
+    "Turn duties into bullets that show results",
+    "Find true numbers in work you have already done",
+    "Match your CV to a job advert without copying it",
+    "Handle a first job, a career change or a gap in work",
+    "Test whether application software can read your file",
+    "Use AI as an editor without letting it invent experience"
+  ],
+  "forWho": [
+    "Job seekers in software, customer service, admin, projects, marketing, sales, finance, data, HR, teaching, nursing or creative work",
+    "Students and graduates writing a first CV",
+    "People changing career or returning to work",
+    "Freelancers who need a CV for contracts"
+  ],
+  "notFor": [
+    "Anyone who wants a CV written for them. You fill in the templates with your own true experience.",
+    "Anyone who wants a designed CV with photos, colours or columns. These are plain on purpose.",
+    "Anyone wanting a guaranteed interview or job. No template can promise that."
+  ],
+  "included": [
+    {
+      "title": "12 CV templates by profession (Word)",
+      "detail": "Software developer, customer service, virtual and administrative assistant, project and operations, digital marketing, sales, finance and accounting, data analyst, human resources, teacher, nurse and healthcare, and designer, writer or content creator."
+    },
+    {
+      "title": "Five general templates (Word)",
+      "detail": "Student or graduate, career changer, experienced professional, manager or senior leader, and freelancer, for any other job."
+    },
+    {
+      "title": "Cover letter template (Word)",
+      "detail": "One page, with prompts for each paragraph. Every template comes in A4 and US Letter."
+    },
+    {
+      "title": "13 filled examples (Word)",
+      "detail": "A finished CV for each profession and one cover letter. The people and employers are invented."
+    },
+    {
+      "title": "CV Bullet Bank (Word)",
+      "detail": "96 fill-in bullets, eight for each profession, plus a list of action verbs."
+    },
+    {
+      "title": "The CV guide (15 pages, PDF)",
+      "detail": "Choosing a template, writing bullets, matching an advert, application software, career gaps and a final checklist."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the guide (PDF) and all templates, examples and the bullet bank as Word files.",
+    "pages": 15,
+    "files": 50,
+    "fileTypes": "Word",
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 5,
+    "ngn": 5000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/cv-kit-cover-900.webp",
+    "small": "/images/products/cv-kit-cover-480.webp",
+    "alt": "Cover of the Professional CV Kit: white serif title on a navy background with a gold outline of a one-page CV",
+    "width": 900,
+    "height": 1273,
+    "back": "#14243a",
+    "stage": "#e9e1cf"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/cv-kit-developer.webp",
+      "alt": "One-page CV for an invented software developer with summary, skills, experience, projects and education",
+      "caption": "Filled example: software developer"
+    },
+    {
+      "src": "/images/previews/cv-kit-nurse.webp",
+      "alt": "One-page CV for an invented nurse with registration, clinical experience and clinical skills",
+      "caption": "Filled example: nurse"
+    },
+    {
+      "src": "/images/previews/cv-kit-template.webp",
+      "alt": "Customer service CV template with bracketed prompts in every section",
+      "caption": "Template: customer service"
+    },
+    {
+      "src": "/images/previews/cv-kit-guide-choose.webp",
+      "alt": "Guide page listing the 12 profession templates and five general templates",
+      "caption": "Guide: choose your template"
+    },
+    {
+      "src": "/images/previews/cv-kit-guide-bullets.webp",
+      "alt": "Guide page comparing weak and stronger CV bullets",
+      "caption": "Guide: write bullets that prove something"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the kit?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "What do I need to open the files?",
+      "a": "A PDF reader for the guide, and Microsoft Word for the templates. You can also open them in Google Docs with a free Google account. Check that the dates still line up on the right."
+    },
+    {
+      "q": "My profession is not listed. Can I still use it?",
+      "a": "Yes. The five general templates work for any job, and the guide explains how to choose one."
+    },
+    {
+      "q": "Will my CV pass applicant tracking systems?",
+      "a": "No template can promise that, because employers set these systems up differently. The templates avoid common reading problems such as tables, columns and text boxes, and the guide shows you how to test your own file."
+    },
+    {
+      "q": "How is this different from the CV templates in your other products?",
+      "a": "The Remote Work Playbook includes four general CV templates, and the Customer Service Advocate Job Kit covers customer service only. This kit has a template and a filled example for each of 12 professions. Some advice overlaps."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Professional CV Kit: Word Templates for 12 Professions",
+    "description": "One-page Word CV templates for 12 professions, with filled examples, 96 fill-in bullets, a cover letter and a 15-page guide. A4 and US Letter."
+  }
+}
