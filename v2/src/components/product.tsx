@@ -7,7 +7,7 @@ import { Book } from './book';
 export function Price({ p, currency, className = '' }: { p: Pick<Product, 'prices' | 'status'>; currency: Currency; className?: string }) {
   const x = pick(p.prices, currency);
   if (p.status === 'coming_soon') return <span className={className}>Coming soon</span>;
-  if (!x) return <span className={className}>Price to be announced</span>;
+  if (!x) return <span className={className}>Not on sale yet</span>;
   return <span className={`tnum ${className}`}>{x.amount === 0 ? 'Free' : money(x.amount, x.currency)}{x.compareAt ? <s className="ml-2 text-muted font-normal"><span className="sr-only">Was </span>{money(x.compareAt, x.currency)}</s> : null}</span>;
 }
 const STAGE: Record<string, string> = { 'career-remote-work': 'stage-0', 'ai-productivity': 'stage-1', 'business-entrepreneurship': 'stage-2', 'templates-digital-tools': 'stage-2', 'learning-professional-development': 'stage-3' };

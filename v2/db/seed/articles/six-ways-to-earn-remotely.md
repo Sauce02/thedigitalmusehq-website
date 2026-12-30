@@ -5,6 +5,7 @@ category: "Freelancing"
 date: 2026-12-14
 featured: false
 relatedProducts: ["remote-work-playbook-2027-complete"]
+keyPoints: ["Employment: a salary, set hours and the most legal protection.", "Contracting: you invoice, and cover your own tax, equipment and time off.", "Freelancing: you run a small business with several clients.", "Marketplaces: the platform brings buyers and takes a fee.", "Gig work: quick to start, usually low and irregular pay.", "Digital products: work first, then earn on each sale."]
 ---
 
 "Remote work" covers very different arrangements. Each comes with different pay, protections and responsibilities, and knowing which one you are being offered protects you.

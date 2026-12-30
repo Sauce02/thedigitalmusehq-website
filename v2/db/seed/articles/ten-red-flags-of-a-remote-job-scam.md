@@ -5,6 +5,7 @@ category: "Career advice"
 date: 2026-12-14
 featured: false
 relatedProducts: ["remote-work-playbook-2027-complete"]
+keyPoints: ["Never pay to get a job or to get paid.", "Never share passwords or one-time codes. No real employer needs them.", "Check the company through contact details you found yourself.", "Be wary of offers by text or WhatsApp for jobs you never applied for.", "Do not reply YES or INTERESTED to a job text you were not expecting."]
 ---
 
 Job scams are growing. Using Federal Trade Commission (FTC) figures, Fortune reported that US online job-scam reports rose 19% year on year in the first half of 2025, with losses of almost $300 million. Similar warnings come from Canada, the UK, Nigeria, South Africa and the Philippines.
@@ -40,8 +41,8 @@ When something feels wrong, stop and check. This article is general education, n
 
 ## Sources
 
-- Fortune, reporting FTC data, 2025.
-- FTC consumer alerts on job and task scams, August 2023, August 2025 and April 2026.
+- [Fortune, reporting FTC data](https://fortune.com/2025/11/17/ftc-data-confirms-job-offer-text-scams-more-common-now/), 17 November 2025.
+- [FTC consumer alert on job-offer texts](https://www.consumer.ftc.gov/consumer-alerts/2026/04/job-offer-text-probably-scam), 30 April 2026, and earlier alerts of August 2023 and August 2025.
 - Canadian Anti-Fraud Centre guidance on employment scams.
 
 Adapted from Module 13, Stay Safe, of The Remote Work Playbook 2027, which includes a printable safety checklist.

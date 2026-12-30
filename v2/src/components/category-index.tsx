@@ -10,7 +10,7 @@ export function CategoryIndex({ rows }: { rows: Row[] }) {
     <ul ref={box} className="relative" onPointerMove={move} onPointerLeave={() => set(null)}>
       {rows.map((r, i) => (
         <li key={r.slug} onPointerEnter={(e) => e.pointerType === 'mouse' && set(i)}>
-          <Link href={`/shop/${r.slug}/`} className="index-row"><span className="display">{r.name}</span><span className="text-muted">{r.note}</span><span className="col-span-2 max-w-[60ch] text-muted">{r.short}</span></Link>
+          <Link href={`/shop/${r.slug}/`} className="index-row"><span className="display">{r.name}</span><span className="text-muted">{r.note}</span><span className="max-w-[60ch] text-muted">{r.short}</span></Link>
         </li>))}
       <div ref={fly} aria-hidden="true" className="pointer-events-none absolute left-0 top-0 z-10 hidden w-44 transition-[opacity,transform] duration-300 ease-out motion-reduce:hidden md:block" style={{ opacity: on !== null && rows[on].cover?.small ? 1 : 0 }}>
         {rows.map((r, i) => r.cover?.small && <img key={r.slug} src={r.cover.small} alt="" width={480} height={679} loading="lazy" className="absolute inset-0 -translate-y-1/2 shadow-2xl transition-opacity duration-200" style={{ opacity: on === i ? 1 : 0 }} />)}

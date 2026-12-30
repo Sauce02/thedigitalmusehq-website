@@ -4,7 +4,8 @@ export const SITE = {
   name: 'The Digital Muse', tagline: 'Think better. Work smarter. Build more.',
   description: 'Digital products, AI tools, courses and writing for people building a career, a business or a better working week.',
 };
-export const NAV = [
+export type NavItem = { href: string; label: string };
+export const NAV: NavItem[] = [
   { href: '/shop/', label: 'Shop' }, { href: '/ai-tools/', label: AI.nav }, { href: '/learn/', label: 'Learn' },
   { href: '/journal/', label: 'Journal' }, { href: '/free/', label: 'Free resources' },
 ];

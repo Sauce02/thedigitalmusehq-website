@@ -14,6 +14,7 @@ import { env } from '@/lib/env';
 import { articles, date } from '@/lib/journal';
 import { courses, modules } from '@/lib/learning';
 import { visitorCurrency } from '@/lib/request';
+import { money, pick } from '@/lib/money';
 import { settings } from '@/lib/settings';
 import { AI, SITE } from '@/lib/site';
 
@@ -21,45 +22,47 @@ export const metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
   const [cur, all, cats, best, posts, studio, ai, quotes, s] = await Promise.all([visitorCurrency(), products(), categories(), bestsellers(), articles({ limit: 3 }), courses(), aiOpen(), topReviews(), settings()]);
   const paid = all.filter((p) => p.kind === 'download'), flagship = paid.find((p) => p.featured && p.status === 'live') ?? paid[0], next = paid.find((p) => p.featured && p.status === 'coming_soon');
-  const fresh = paid.filter((p) => p.status === 'live' && p.id !== flagship?.id).sort((a, b) => +(b.publishedAt ?? 0) - +(a.publishedAt ?? 0)).slice(0, 3);
+  const fresh = paid.filter((p) => p.status === 'live' && p.id !== flagship?.id && pick(p.prices, cur)).sort((a, b) => +(b.publishedAt ?? 0) - +(a.publishedAt ?? 0)).slice(0, 3);
   const free = all.filter((p) => p.kind === 'free'), bundles = all.filter((p) => p.kind === 'bundle' && p.status === 'live'), lead = studio.find((c) => c.status === 'live');
+  const sold = paid.filter((p) => p.status === 'live' && p.cover.src && pick(p.prices, cur)), side = sold.filter((p) => p.id !== flagship?.id && p.previews.length), shelf = [side[0], flagship, side[1]].filter((p): p is NonNullable<typeof p> => !!p?.cover.src);
+  const from = sold.map((p) => pick(p.prices, cur)).filter((x) => x && x.amount > 0).sort((a, b) => a!.amount - b!.amount)[0], mixed = new Set(sold.map((p) => pick(p.prices, cur)?.currency)).size > 1;
   const parts = lead ? await modules(lead.id) : [];
   return (
     <>
       <JsonLd data={[{ '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, url: env.siteUrl, logo: `${env.siteUrl}/icon-512.png`, slogan: SITE.tagline, email: s.supportEmail, sameAs: s.social.filter((x) => x.url).map((x) => x.url) },
         { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: env.siteUrl, potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}/search/?q={q}`, 'query-input': 'required name=q' } }]} />
 
-      <section className="relative overflow-clip">
-        <div className="wrap relative grid min-h-[calc(100svh-4.5rem)] content-start pb-10 lg:content-end lg:pb-16">
-          <Bloom className="!absolute aspect-square w-[128vw] max-w-none -right-[36vw] -top-[14vw] sm:w-[96vw] sm:-right-[22vw] sm:-top-[14vw] lg:w-[min(70vw,120svh)] lg:-right-[15vw] lg:-top-[13svh] lg:[mask-image:linear-gradient(200deg,#000_52%,transparent_80%)]" />
-          <div className="relative pt-[82vw] sm:pt-[52vw] lg:pt-0">
-            <h1 style={{ '--opsz': 28 } as React.CSSProperties} className="!text-[clamp(3.1rem,9.2vw,9rem)] !leading-[.94] !tracking-[-.035em]">
-              {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em className="max-sm:block">forward.</em></>}</span></span>)}
-            </h1>
-            <div className="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_auto] lg:items-end lg:justify-between">
-              <p className="lede rise !text-text" style={{ '--d': '220ms' } as React.CSSProperties}>Resources, tools and intelligent experiences designed to help you think better, work smarter and build what comes next.</p>
-              <div className="rise flex flex-wrap gap-3" style={{ '--d': '300ms' } as React.CSSProperties}><Link href="/shop/" className="btn">Browse the shop</Link><Link href="/free/" className="btn btn-ghost bg-bg">Start with something free</Link></div>
-            </div>
-          </div>
+      <section className="wrap grid items-center gap-x-10 gap-y-8 pt-2 pb-14 sm:grid-cols-[1.12fr_1fr] sm:py-5 lg:min-h-[min(calc(100svh-4.5rem),58rem)] lg:gap-x-16">
+        <div className="relative mx-auto grid w-full max-w-[21rem] place-items-center sm:order-2 sm:max-w-[min(44rem,88svh)]">
+          <Bloom className="aspect-square w-full" />
+          {shelf.length > 0 && <ul className="absolute inset-x-0 bottom-[3%] flex items-end justify-center">{shelf.map((p, i) => <li key={p.id} className={i === 1 || shelf.length === 1 ? 'relative z-10 w-[43%]' : 'w-[29%] first:-mr-[3%] last:-ml-[3%]'}><Link href={`/products/${p.slug}/`} className="card block"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 300px, 40vw" priority /></Link></li>)}</ul>}
+        </div>
+        <div>
+          <h1 style={{ '--opsz': 28 } as React.CSSProperties} className="!text-[clamp(2.5rem,min(6.6vw+.4rem,13svh),7rem)] !leading-[.96] !tracking-[-.035em]">
+            {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em>forward.</em></>}</span></span>)}
+          </h1>
+          <p className="lede rise mt-5 !text-text lg:mt-8" style={{ '--d': '220ms' } as React.CSSProperties}>Guides, templates and work kits for people looking for remote work, a better job or a calmer way to use AI.</p>
+          <div className="rise mt-6 flex flex-wrap gap-3 lg:mt-9" style={{ '--d': '300ms' } as React.CSSProperties}><Link href="/shop/" className="btn">Browse the shop</Link><Link href="/free/" className="btn btn-ghost">Start with something free</Link></div>
+          {from && !mixed && <p className="rise mt-5 text-muted" style={{ '--d': '360ms' } as React.CSSProperties}>From {money(from.amount, from.currency)}. Look inside before you buy.</p>}
         </div>
       </section>
-
-      <section className="wrap sect"><Statement text="The Digital Muse makes practical things for people changing how they work: books you act on, templates you fill in, courses you finish, and AI you stay in charge of." />
-        <ul className="mt-16 grid gap-x-12 gap-y-10 lg:grid-cols-3">{([['Think better', 'Read the Journal, take a course and learn how a thing works before you spend money on it.', '/journal/', 'Read the Journal'], ['Work smarter', 'Kits and AI tools that take on the repetitive work, each with the checks that keep it right.', '/shop/ai-productivity/', 'See AI and productivity'], ['Build more', 'Templates, trackers and guides for a career, a client list or a business of your own.', '/collections/', 'See every collection']] as const).map(([t, d, h, l], i) => (
-          <Reveal as="li" key={t} delay={i * 90}><h2 className="!text-4xl italic">{t}</h2><p className="mt-3 mb-4 max-w-[36ch] text-muted">{d}</p><Link href={h} className="link">{l}</Link></Reveal>))}</ul></section>
 
       {flagship && <section className={`${stageFor(flagship.categorySlug)} overflow-clip`}><div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24 lg:py-28">
         <div className="mx-auto w-[min(72%,26rem)] lg:order-2"><Book cover={flagship.cover} name={flagship.name} sizes="(min-width:64rem) 416px, 70vw" live /></div>
         <div><h2>{flagship.name}</h2><p className="mt-6 max-w-[46ch] text-lg">{flagship.short}</p>
           <div className="mt-8 flex flex-wrap items-center gap-6"><Link href={`/products/${flagship.slug}/`} className="btn">See inside the book</Link><Price p={flagship} currency={cur} className="text-4xl font-medium" /></div>
-          {flagship.previews.length > 0 && <ul className="mt-12 flex gap-3">{flagship.previews.slice(0, 4).map((v) => <li key={v.src} className="w-1/4 max-w-28"><img src={v.src} alt={v.alt} loading="lazy" width={700} height={990} className="w-full bg-ivory shadow-md transition-transform duration-500 ease-out hover:-translate-y-2" /></li>)}</ul>}
-        </div></div></section>}
+        </div></div>
+        {flagship.previews.length > 0 && <div className="wrap pb-16 lg:pb-28"><h3 className="display !text-3xl !font-normal">Real pages from the book</h3><ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{flagship.previews.slice(0, 4).map((v) => <li key={v.src}><Link href={`/products/${flagship.slug}/`} className="block overflow-hidden shadow-md transition-transform duration-500 ease-out hover:-translate-y-1.5"><img src={v.src} alt={v.alt} loading="lazy" width={700} height={990} className="aspect-[4/5] w-full bg-ivory object-cover object-top" /></Link></li>)}</ul></div>}</section>}
 
-      <section className="wrap sect"><h2 className="max-w-[14ch]">Find the shelf you need</h2><div className="mt-12"><CategoryIndex rows={cats.map((c) => ({ slug: c.slug, name: c.name, short: c.short, stage: stageFor(c.slug), note: c.live ? `${c.live} ${c.live === 1 ? 'product' : 'products'}` : 'Opening later', cover: all.find((p) => p.categorySlug === c.slug && p.cover.small)?.cover ?? null }))} /></div></section>
+      <section className="wrap sect"><Statement text="The Digital Muse makes practical things for people changing how they work: books you act on, templates you fill in, courses you finish, and AI you stay in charge of." />
+        <ul className="mt-16 grid gap-x-12 gap-y-10 lg:grid-cols-3">{([['Think better', 'Read the Journal, take a course and learn how a thing works before you spend money on it.', '/journal/', 'Read the Journal'], ['Work smarter', 'Kits and AI tools that take on the repetitive work, each with the checks that keep it right.', '/shop/ai-productivity/', 'See AI and productivity'], ['Build more', 'Templates, trackers and guides for a career, a client list or a business of your own.', '/collections/', 'See every collection']] as const).map(([t, d, h, l], i) => (
+          <Reveal as="li" key={t} delay={i * 90}><h2 className="!text-4xl italic">{t}</h2><p className="mt-3 mb-4 max-w-[36ch] text-muted">{d}</p><Link href={h} className="link">{l}</Link></Reveal>))}</ul></section>
+
+      <section className="wrap sect"><h2 className="max-w-[14ch]">Find the shelf you need</h2><div className="mt-12"><CategoryIndex rows={cats.filter((c) => c.live).map((c) => ({ slug: c.slug, name: c.name, short: c.short, stage: stageFor(c.slug), note: `${c.live} ${c.live === 1 ? 'product' : 'products'}`, cover: all.find((p) => p.categorySlug === c.slug && p.cover.small)?.cover ?? null }))} /></div></section>
 
       {best.length > 0 && <section className="wrap pb-24"><h2>Bestsellers</h2><p className="lede mt-4">Ranked by orders on this website.</p><div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-8 lg:grid-cols-4">{best.map((p) => <ProductCard key={p.id} p={p} currency={cur} />)}</div></section>}
       <section className="wrap pb-24 lg:pb-36"><div className="flex flex-wrap items-end justify-between gap-6"><h2>New in the shop</h2><Link href="/shop/?sort=newest" className="link">See everything, newest first</Link></div>
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-12">{fresh.map((p, i) => <Reveal key={p.id} delay={i * 80} className={['max-lg:col-span-2 lg:col-span-5', 'lg:col-span-4 lg:mt-24', 'lg:col-span-3 lg:mt-8'][i]}><ProductCard p={p} currency={cur} /></Reveal>)}</div>
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-12">{fresh.map((p, i) => <Reveal key={p.id} delay={i * 80} className={[fresh.length % 2 ? 'max-lg:col-span-2 lg:col-span-5' : 'lg:col-span-5', 'lg:col-span-4 lg:mt-24', 'lg:col-span-3 lg:mt-8'][i]}><ProductCard p={p} currency={cur} /></Reveal>)}</div>
         {next && <div className="mt-20"><ComingSoon p={next} /></div>}
       </section>
       {bundles.length > 0 && <section className="wrap pb-28"><h2>Bundles</h2><div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{bundles.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} currency={cur} />)}</div></section>}

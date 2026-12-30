@@ -2,7 +2,8 @@ import 'server-only';
 import { cache } from 'react';
 import { sql } from './db';
 import type { Prices } from './money';
-import type { Links } from './stores';
+import { ownCheckout } from './selling';
+import { storeLinks, type Links } from './stores';
 
 export type Product = {
   id: string; slug: string; name: string; kind: 'download' | 'bundle' | 'course' | 'free'; status: 'draft' | 'coming_soon' | 'live' | 'archived';
@@ -25,6 +26,9 @@ const from = () => sql`from products p join categories c on c.id = p.category_id
     from product_variants v where v.product_id = p.id and v.active order by v.position limit 1) v on true
   left join lateral (select avg(rating) as rating, count(*) as n from reviews where product_id = p.id and status = 'approved') r on true`;
 
+/** A price nobody can pay is a promise we cannot keep, so it stays hidden until there is a store link or our own checkout is on. */
+const honest = async (ps: Product[]) => { const own = await ownCheckout(); return ps.map((p) => own || storeLinks(p.external).length || Object.values(p.prices).every((x) => !x?.amount) ? p : { ...p, prices: {} as Prices }); };
+
 export const SORTS = { featured: 'Featured', newest: 'Newest', 'price-low': 'Price: low to high', 'price-high': 'Price: high to low', name: 'Name' } as const;
 export type Sort = keyof typeof SORTS;
 export type Filter = { q?: string; category?: string; kind?: string; status?: 'live' | 'coming_soon'; sort?: Sort; featured?: boolean; ids?: string[]; limit?: number };
@@ -35,18 +39,18 @@ export async function products(f: Filter = {}): Promise<Product[]> {
   const order = f.sort === 'newest' ? sql`p.published_at desc nulls last` : f.sort === 'price-low' ? sql`${usd} asc nulls last`
     : f.sort === 'price-high' ? sql`${usd} desc nulls last` : f.sort === 'name' ? sql`p.name`
     : q ? sql`ts_rank(p.search, websearch_to_tsquery('english', ${q})) desc` : sql`p.position`;
-  return (await sql`select ${cols()} ${from()}
+  return honest((await sql`select ${cols()} ${from()}
     where p.status = any(${f.status ? [f.status] : ['live', 'coming_soon']}::publish_status[])
     ${f.category ? sql`and c.slug = ${f.category}` : sql``}
     ${f.kind ? sql`and p.kind = ${f.kind}` : sql``}
     ${f.featured ? sql`and p.featured` : sql``}
     ${f.ids ? sql`and p.id = any(${f.ids}::uuid[])` : sql``}
     ${q ? sql`and (p.search @@ websearch_to_tsquery('english', ${q}) or p.name ilike ${'%' + q.replace(/[%_\\]/g, '\\$&') + '%'} or word_similarity(${q}, p.name) > 0.5)` : sql``}
-    order by (p.status = 'live') desc, ${order}, p.position, p.name limit ${f.limit ?? 100}`) as unknown as Product[];
+    order by (p.status = 'live') desc, ${order}, p.position, p.name limit ${f.limit ?? 100}`) as unknown as Product[]);
 }
 export const product = cache(async (slug: string, drafts = false): Promise<Product | null> => {
   const [r] = await sql`select ${cols()} ${from()} where p.slug = ${slug} ${drafts ? sql`` : sql`and p.status in ('live','coming_soon')`}`;
-  return (r as Product) ?? null;
+  return r ? (await honest([r as Product]))[0] : null;
 });
 export const categories = cache(async (): Promise<Category[]> => (await sql`select c.id, c.slug, c.name, c.short, c.description,
   count(p.id) filter (where p.status = 'live')::int as live, count(p.id) filter (where p.status = 'coming_soon')::int as soon

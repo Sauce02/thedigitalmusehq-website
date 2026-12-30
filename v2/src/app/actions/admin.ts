@@ -107,7 +107,8 @@ export async function moderateReview(_: State, f: FormData): Promise<State> { re
 export async function saveArticle(_: State, f: FormData): Promise<State> {
   return act(f, ['editor'], 'article.save', 'article', async (_u, tx) => {
     const title = S(f, 'title'), status = pubStatus.parse(S(f, 'status')); if (title.length < 4) throw new Problem('title', 'Enter a title.'); if (status === 'live' && (S(f, 'body').length < 200 || !S(f, 'description'))) throw new Problem('', 'Add a summary and the article text before it goes live.');
-    const when = S(f, 'published_at'), a = { title, slug: slugOf(f, title), description: S(f, 'description'), body: String(f.get('body') ?? ''), category_id: id(f, 'topic'), author_id: id(f, 'author'), status, featured: on(f, 'featured'), published_at: when ? new Date(when + '+01:00') : status === 'live' ? new Date() : null };
+    const points = S(f, 'key_points').split(/\r?\n/).map((x) => x.trim()).filter(Boolean); if (points.length > 6) throw new Problem('key_points', 'Keep it to six points.');
+    const when = S(f, 'published_at'), a = { title, key_points: points, slug: slugOf(f, title), description: S(f, 'description'), body: String(f.get('body') ?? ''), category_id: id(f, 'topic'), author_id: id(f, 'author'), status, featured: on(f, 'featured'), published_at: when ? new Date(when + '+01:00') : status === 'live' ? new Date() : null };
     const [r] = S(f, 'id') ? await tx`update articles set ${tx(a)} where id = ${id(f)} returning id` : await tx`insert into articles ${tx(a)} returning id`;
     await tx`delete from article_products where article_id = ${r.id}`; for (const p of f.getAll('products').map(String)) if (uuid.safeParse(p).success) await tx`insert into article_products values (${r.id}, ${p})`;
     return { id: r.id, detail: { title, status }, go: S(f, 'id') ? undefined : `/admin/journal/${r.id}/` };

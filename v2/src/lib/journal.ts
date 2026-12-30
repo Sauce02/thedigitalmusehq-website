@@ -1,8 +1,8 @@
 import 'server-only';
 import { cache } from 'react';
 import { sql } from './db';
-export type Article = { id: string; slug: string; title: string; description: string; body: string; topic: string; topicSlug: string; author: string; authorSlug: string; authorBio: string; featured: boolean; publishedAt: Date; updatedAt: Date; minutes: number };
-const base = () => sql`select a.id, a.slug, a.title, a.description, a.body, a.featured, a.published_at as "publishedAt", a.updated_at as "updatedAt", c.name as topic, c.slug as "topicSlug",
+export type Article = { id: string; slug: string; title: string; description: string; body: string; topic: string; topicSlug: string; author: string; authorSlug: string; authorBio: string; featured: boolean; publishedAt: Date; updatedAt: Date; minutes: number; keyPoints: string[] };
+const base = () => sql`select a.id, a.slug, a.title, a.description, a.body, a.featured, a.key_points as "keyPoints", a.published_at as "publishedAt", a.updated_at as "updatedAt", c.name as topic, c.slug as "topicSlug",
   au.name as author, au.slug as "authorSlug", au.bio as "authorBio", greatest(1, round(array_length(regexp_split_to_array(a.body, '\\s+'), 1) / 220.0))::int as minutes
   from articles a join article_categories c on c.id = a.category_id join authors au on au.id = a.author_id`;
 export async function articles(f: { topic?: string; author?: string; q?: string; limit?: number; not?: string; ids?: string[] } = {}): Promise<Article[]> {

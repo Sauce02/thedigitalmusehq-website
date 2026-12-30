@@ -76,8 +76,8 @@ await sql.begin(async (tx) => {
   for (const f of readdirSync('db/seed/articles')) {
     const m = readFileSync(`db/seed/articles/${f}`, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
     const get = (k: string) => m[1].match(new RegExp(`^${k}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
-    const [a] = await tx`insert into articles (slug, title, description, body, category_id, author_id, status, featured, published_at)
-      select ${f.replace('.md', '')}, ${get('title')}, ${get('description')}, ${m[2].trim()}, c.id, au.id, 'live', ${get('featured') === 'true'}, ${get('date')}
+    const [a] = await tx`insert into articles (slug, title, description, body, key_points, category_id, author_id, status, featured, published_at)
+      select ${f.replace('.md', '')}, ${get('title')}, ${get('description')}, ${m[2].trim()}, ${JSON.parse(m[1].match(/^keyPoints: (\[.*\])$/m)?.[1] ?? '[]')}, c.id, au.id, 'live', ${get('featured') === 'true'}, ${get('date')}
       from article_categories c, authors au where c.slug = ${topicOf[get('category')]} and au.slug = 'the-digital-muse' on conflict (slug) do nothing returning id`;
     if (a) await tx`insert into article_products select ${a.id}, id from products where slug = 'remote-work-playbook-2027-complete'`;
   }
