@@ -4,7 +4,7 @@ import { Book } from '@/components/book';
 import { CategoryIndex } from '@/components/category-index';
 import { JsonLd } from '@/components/seo';
 import { Newsletter } from '@/components/newsletter';
-import { Price, ProductCard, stageFor } from '@/components/product';
+import { ComingSoon, Price, ProductCard, stageFor } from '@/components/product';
 import { Reveal } from '@/components/reveal';
 import { Statement } from '@/components/statement';
 import { ToolPicker } from '@/components/tool-picker';
@@ -30,11 +30,11 @@ export default async function Home() {
         { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: env.siteUrl, potentialAction: { '@type': 'SearchAction', target: `${env.siteUrl}/search/?q={q}`, 'query-input': 'required name=q' } }]} />
 
       <section className="relative overflow-clip">
-        <div className="wrap relative grid min-h-[calc(100svh-4.5rem)] content-end pb-10 lg:pb-16">
+        <div className="wrap relative grid min-h-[calc(100svh-4.5rem)] content-start pb-10 lg:content-end lg:pb-16">
           <Bloom className="!absolute aspect-square w-[128vw] max-w-none -right-[36vw] -top-[14vw] sm:w-[96vw] sm:-right-[22vw] sm:-top-[14vw] lg:w-[min(70vw,120svh)] lg:-right-[15vw] lg:-top-[13svh] lg:[mask-image:linear-gradient(200deg,#000_52%,transparent_80%)]" />
           <div className="relative pt-[82vw] sm:pt-[52vw] lg:pt-0">
             <h1 style={{ '--opsz': 28 } as React.CSSProperties} className="!text-[clamp(3.1rem,9.2vw,9rem)] !leading-[.94] !tracking-[-.035em]">
-              {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em>forward.</em></>}</span></span>)}
+              {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em className="max-sm:block">forward.</em></>}</span></span>)}
             </h1>
             <div className="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_auto] lg:items-end lg:justify-between">
               <p className="lede rise !text-text" style={{ '--d': '220ms' } as React.CSSProperties}>Resources, tools and intelligent experiences designed to help you think better, work smarter and build what comes next.</p>
@@ -57,10 +57,10 @@ export default async function Home() {
 
       <section className="wrap sect"><h2 className="max-w-[14ch]">Find the shelf you need</h2><div className="mt-12"><CategoryIndex rows={cats.map((c) => ({ slug: c.slug, name: c.name, short: c.short, stage: stageFor(c.slug), note: c.live ? `${c.live} ${c.live === 1 ? 'product' : 'products'}` : 'Opening later', cover: all.find((p) => p.categorySlug === c.slug && p.cover.small)?.cover ?? null }))} /></div></section>
 
-      {best.length > 0 && <section className="wrap pb-24"><h2>Bestsellers</h2><p className="lede mt-4">Ranked by orders on this website.</p><div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{best.map((p) => <ProductCard key={p.id} p={p} currency={cur} />)}</div></section>}
+      {best.length > 0 && <section className="wrap pb-24"><h2>Bestsellers</h2><p className="lede mt-4">Ranked by orders on this website.</p><div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-8 lg:grid-cols-4">{best.map((p) => <ProductCard key={p.id} p={p} currency={cur} />)}</div></section>}
       <section className="wrap pb-24 lg:pb-36"><div className="flex flex-wrap items-end justify-between gap-6"><h2>New in the shop</h2><Link href="/shop/?sort=newest" className="link">See everything, newest first</Link></div>
-        <div className="mt-10 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-12">{fresh.map((p, i) => <Reveal key={p.id} delay={i * 80} className={['lg:col-span-5', 'lg:col-span-4 lg:mt-24', 'lg:col-span-3 lg:mt-8'][i]}><ProductCard p={p} currency={cur} /></Reveal>)}</div>
-        {next && <Link href={`/products/${next.slug}/`} className="group mt-20 grid items-center gap-6 bg-champagne px-6 py-8 no-underline sm:grid-cols-[1fr_auto] sm:px-10"><span><span className="display block text-[clamp(1.8rem,3.6vw,3.2rem)] group-hover:italic">{next.name}</span><span className="mt-2 block max-w-[52ch]">{next.short}</span></span><span className="link justify-self-start">Follow its progress</span></Link>}
+        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-12">{fresh.map((p, i) => <Reveal key={p.id} delay={i * 80} className={['max-lg:col-span-2 lg:col-span-5', 'lg:col-span-4 lg:mt-24', 'lg:col-span-3 lg:mt-8'][i]}><ProductCard p={p} currency={cur} /></Reveal>)}</div>
+        {next && <div className="mt-20"><ComingSoon p={next} /></div>}
       </section>
       {bundles.length > 0 && <section className="wrap pb-28"><h2>Bundles</h2><div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{bundles.slice(0, 3).map((p) => <ProductCard key={p.id} p={p} currency={cur} />)}</div></section>}
 

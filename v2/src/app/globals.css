@@ -41,6 +41,9 @@
   .btn:disabled { opacity: .55; cursor: default }
   .btn-ghost { background: transparent; color: var(--text) } .btn-sm { min-height: 2.75rem; padding: .4rem 1.1rem; font-size: 1rem }
   .btn-danger { background: transparent; color: var(--danger); border-color: var(--danger) }
+  progress { appearance: none; display: block; width: 100%; height: .625rem; background: var(--surface); border: 1px solid var(--edge); border-radius: 2px; overflow: hidden }
+  progress::-webkit-progress-bar { background: transparent } progress::-webkit-progress-value { background: var(--text) } progress::-moz-progress-bar { background: var(--text) }
+  a,button,input,select,summary,label { touch-action: manipulation }
   .link { font-weight: 560; text-decoration: none; background: linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat; padding-bottom: 2px; transition: background-size .35s var(--ease) }
   .link:hover { background-size: 0 1px; background-position: 100% 100% }
   .icon-btn { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; position: relative; transition: background .2s } .icon-btn:hover { background: var(--sunk) }
@@ -71,6 +74,7 @@
   .card:hover .book:not([data-live]) { --ry: -4deg; --rx: 3deg }
   .cover-type { display: flex; flex-direction: column; justify-content: space-between; padding: 11%; background: var(--ink); color: var(--ivory); text-align: left }
   .cover-type b { font: 400 clamp(.9rem,11.5cqi,3.2rem)/1.02 var(--font-display); letter-spacing: -.02em; text-wrap: balance } .cover-type span { font-size: max(.75rem,4.5cqi) } .book { container-type: inline-size }
+  @container (max-width: 8rem) { .cover-type b { font-size: 12.5cqi } .cover-type span { display: none } }
 
   .index-row { display: grid; grid-template-columns: 1fr auto; gap: .25rem 2rem; align-items: baseline; padding-block: clamp(1rem,2vw,1.6rem); text-decoration: none; border-top: 1px solid var(--line); position: relative }
   .index-row .display { font-size: clamp(1.75rem, 4.4vw, 4rem); transition: translate .45s var(--ease) } .index-row:hover .display { translate: .35em 0; font-style: italic }
