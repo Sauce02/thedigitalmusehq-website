@@ -1,0 +1,46 @@
+# The Digital Muse 2.0
+
+Store, library, Muse AI, Learning Studio, Journal, Community foundations and admin, in one Next.js application.
+It lives in `v2/` beside the current Astro site and does not change it. The live site is still built from the repository root.
+
+| Document | What it covers |
+| --- | --- |
+| [docs/PRD.md](docs/PRD.md) | What is being built, for whom, and how we know it works |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the parts fit, payments, security, performance |
+| [docs/DATABASE.md](docs/DATABASE.md) | Tables, access rules, money |
+| [docs/MIGRATION.md](docs/MIGRATION.md) | Moving from the live site, going live, going back |
+| [docs/LEGAL-CHANGES.md](docs/LEGAL-CHANGES.md) | Policy wording that needs the owner's approval |
+| [docs/TASKS.md](docs/TASKS.md) | Done, tested, remaining, limits |
+| [CHANGELOG.md](CHANGELOG.md) | What changed |
+
+## Run it
+
+Needs Node 22+ and PostgreSQL 16.
+
+```sh
+npm ci
+cp .env.example .env.local        # set APP_SECRET (32+ random characters) and JOBS_SECRET
+# As a Postgres superuser, once: a role that owns the tables, and the restricted role the site uses.
+#   create role muse_owner login password 'owner'; create role muse_app login password 'app';
+#   create database muse owner muse_owner; create database muse_test owner muse_owner;
+set -a; . ./.env.local; set +a
+npm run migrate && npm run seed
+npm run dev                       # http://localhost:3000
+```
+
+Create an account on the site, then `npm run make-admin -- you@example.com` opens `/admin/` for it.
+Without provider keys the site says so: checkout is closed, emails wait in the outbox marked "held", and Muse AI stays shut.
+
+## Check it
+
+```sh
+npm run typecheck
+npm run build && npm test
+```
+
+`npm test` empties the `muse_test` database, starts stand-ins for Paystack, Flutterwave, Resend and the AI service, and drives the built site in a real browser.
+It needs Playwright with Chromium (`npm i -D playwright` once, if it is not installed globally). No real provider is contacted.
+
+## Deploy
+
+See [docs/MIGRATION.md](docs/MIGRATION.md). Production replacement, paid hosting, live payments, policy changes and customer data each need the owner's approval first.

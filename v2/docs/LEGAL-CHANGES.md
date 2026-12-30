@@ -1,0 +1,34 @@
+# Policy changes that need approval
+
+2.0 shows today's policies word for word. They describe a site with no accounts that sells through Selar, so they must change **before** 2.0 replaces it. This is a draft for the owner, not legal advice; a Nigerian data protection adviser should read it (NDPA 2023), and UK and EU customers bring their own rules.
+
+## Privacy policy: add
+
+- **Accounts.** "If you create an account we keep your name, email address, an encrypted form of your password, your orders, downloads, saved items, notes and course progress. You can download this data or delete your account in Settings. After deletion we keep your order records, and the email address on them, so that you can still get what you paid for and we can meet tax rules."
+- **Payments.** "Paystack or Flutterwave takes your payment on its own page. We receive the result, amount and reference. We never see your full card number."
+- **Email.** "Resend sends our emails."
+- **Muse AI.** "What you type into Muse AI goes to Anthropic, which runs the model. Anthropic may keep it for up to 30 days for safety checks. We save the conversation to your account unless you choose private mode. Do not enter passwords, card details or ID numbers."
+- **Hosting.** Name the database host and region once chosen.
+- **Newsletter.** "We email you only after you confirm. Every email has an unsubscribe link."
+- **Page counts.** "We count page views without cookies and without identifying you."
+
+## Cookies: replace
+
+| Cookie | Purpose | Lasts |
+| --- | --- | --- |
+| `muse_session` | Keeps you signed in | 30 days |
+| `muse_cart` | Remembers your cart | 60 days |
+| `muse_currency`, `muse_theme` | Your currency and light or dark choice | Up to a year |
+
+All are needed for something you asked for. None is for advertising.
+
+## Terms: add
+
+- Buying directly from The Digital Muse as well as through Selar, and when a contract is formed.
+- Account responsibility, and closing an account that breaks the terms.
+- Muse AI can be wrong and is not legal, financial or medical advice.
+- Community rules, before Community opens.
+
+## Refunds: decide
+
+The policy gives 14 days. For direct sales, please confirm: who pays the provider's fee on a refund, and that access ends once a refund is made (2.0 does this automatically).
