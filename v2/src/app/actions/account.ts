@@ -3,6 +3,8 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { claimPurchases, endSession, issueToken, requireUser, safeNext, startSession, useToken } from '@/lib/auth';
+import { COMMON } from '@/lib/common-passwords';
+import { deviceKey, rememberDevice } from '@/lib/device';
 import { checkPassword, hashPassword, sha256 } from '@/lib/crypto';
 import { asSystem, asUser, sql } from '@/lib/db';
 import { send } from '@/lib/email';
@@ -11,7 +13,11 @@ import { isCurrency } from '@/lib/money';
 import { allow, audit, clientIp } from '@/lib/request';
 import type { State } from './shop';
 const email = z.string().trim().toLowerCase().max(200).pipe(z.email('Enter a valid email address.'));
-const password = z.string().min(10, 'Use at least 10 characters.').max(200, 'Use 200 characters or fewer.');
+const EASY = 'Too easy to guess. Try three or four unrelated words.';
+/** Long is good, common is not: the most used passwords, one character over and over, plain runs, and our own name are refused. */
+const guessable = (p: string) => { const x = p.toLowerCase(); return COMMON.has(x) || new Set(x).size < 4 || /^(?:0?123456789\d*|9876543210?\d*|abcdefghij\w*|qwertyuiop\w{0,3})$/.test(x) || COMMON.has(x.replace(/[\d!.@#]+$/, '')) || /^(the)?digital ?muse(hq)?[\d!.@#]*$/.test(x); };
+const password = z.string().min(10, 'Use at least 10 characters.').max(200, 'Use 200 characters or fewer.').refine((p) => !guessable(p), EASY);
+const hasEmail = (pw: string, mail: string) => { const n = mail.split('@')[0]; return n.length >= 4 && pw.toLowerCase().replace(/[\d!.@#]+$/, '') === n.replace(/\d+$/, ''); };
 const name = z.string().trim().min(1, 'Enter your name.').max(120);
 const issues = (e: z.ZodError) => Object.fromEntries(e.issues.map((i) => [String(i.path[0]), i.message]));
 const str = (f: FormData, k: string) => String(f.get(k) ?? '');
@@ -22,6 +28,7 @@ export async function signUp(_: State, f: FormData): Promise<State> {
   if (f.get('website')) return { ok: SENT };
   const p = z.object({ name, email, password }).safeParse({ ...values, password: str(f, 'password') });
   if (!p.success) return { values, fields: issues(p.error) };
+  if (hasEmail(p.data.password, p.data.email)) return { values, fields: { password: EASY } };
   if (!(await allow('signup', await clientIp(), 40, 3600))) return { values, error: 'Too many attempts. Try again in an hour.' };
   if (!(await allow('signup-to', p.data.email, 4, 3600))) return { ok: SENT }; // nobody can flood someone else's inbox
   const hash = await hashPassword(p.data.password);
@@ -52,13 +59,22 @@ export async function verifyEmail(_: State, f: FormData): Promise<State> {
   });
   if (!id) return { error: 'This link has expired or has been used. Sign in to get a new one.' };
   const [u] = await asSystem((tx) => tx`select email, name from profiles where id = ${id}`);
-  await startSession(id); await send('welcome', u.email, { name: u.name }); revalidatePath('/', 'layout');
+  await startSession(id); await rememberDevice(u.email); await send('welcome', u.email, { name: u.name }); revalidatePath('/', 'layout');
   redirect(safeNext(f.get('next')));
+}
+/**
+ * Guesses are counted per address and place, so a stranger's wrong guesses do not lock the owner out. A device that has
+ * signed in to this account before has a count of its own. A ceiling across all unknown places slows down many attackers at once.
+ */
+async function maySignIn(mail: string) {
+  const known = await deviceKey(mail);
+  if (known) return allow('signin-device', known, 8, 900);
+  return (await allow('signin', `${mail} ${await clientIp()}`, 8, 900)) && (await allow('signin-all', mail, 60, 900));
 }
 export async function signIn(_: State, f: FormData): Promise<State> {
   const values = { email: str(f, 'email') }, p = z.object({ email, password: z.string().min(1, 'Enter your password.').max(200) }).safeParse({ ...values, password: str(f, 'password') });
   if (!p.success) return { values, fields: issues(p.error) };
-  if (!(await allow('signin-ip', await clientIp(), 100, 900)) || !(await allow('signin', p.data.email, 8, 900))) return { values, error: 'Too many attempts. Wait 15 minutes, or reset your password.' };
+  if (!(await allow('signin-ip', await clientIp(), 100, 900)) || !(await maySignIn(p.data.email))) return { values, error: 'Too many attempts. Wait 15 minutes, or reset your password.' };
   const [u] = await asSystem((tx) => tx`select id, name, password_hash, email_verified_at, disabled_at from profiles where email = ${p.data.email}`);
   const ok = await checkPassword(p.data.password, u?.password_hash ?? null);
   if (!u || !ok || u.disabled_at) return { values, error: 'That email and password do not match.' };
@@ -67,7 +83,7 @@ export async function signIn(_: State, f: FormData): Promise<State> {
     await send('verify', p.data.email, { name: u.name, url: `${env.siteUrl}/verify/?t=${t}&next=${encodeURIComponent(safeNext(f.get('next')))}` });
     return { values, error: 'Confirm your email address first. We have just sent you a new link.' };
   }
-  await startSession(u.id); revalidatePath('/', 'layout'); redirect(safeNext(f.get('next')));
+  await startSession(u.id); await rememberDevice(p.data.email); revalidatePath('/', 'layout'); redirect(safeNext(f.get('next')));
 }
 export async function signOut() { await endSession(); revalidatePath('/', 'layout'); redirect('/'); }
 export async function forgotPassword(_: State, f: FormData): Promise<State> {
@@ -118,6 +134,11 @@ export async function changePassword(_: State, f: FormData): Promise<State> {
   const hash = await hashPassword(p.data);
   await asSystem(async (tx) => { await tx`update profiles set password_hash = ${hash} where id = ${u.id}`; await tx`delete from sessions where user_id = ${u.id}`; });
   await startSession(u.id); return { ok: 'Password changed. Other devices have been signed out.' };
+}
+export async function endOther(_: State, f: FormData): Promise<State> {
+  const u = await requireUser('/account/settings/'), one = z.uuid().safeParse(f.get('id'));
+  await asSystem((tx) => tx`delete from sessions where user_id = ${u.id} and id <> ${u.sessionId} ${one.success ? tx`and id = ${one.data}` : tx``}`);
+  revalidatePath('/account/settings'); return { ok: one.success ? 'Signed out there.' : 'Signed out everywhere else.' };
 }
 export async function deleteAccount(_: State, f: FormData): Promise<State> {
   const u = await requireUser('/account/settings/');

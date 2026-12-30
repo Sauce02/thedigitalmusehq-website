@@ -32,7 +32,7 @@ await sql.begin(async (tx) => {
   const addProduct = async (slug: string, p: any, kind = 'download') => {
     const [row] = await tx`insert into products (slug, name, kind, category_id, status, featured, position, tagline, short, overview, benefits, for_who, not_for, included, faqs, previews, format, cover, external_checkout, seo_title, seo_description, published_at)
       values (${slug}, ${p.name}, ${kind}, ${cat[p.collection]}, ${p.status}, ${!!p.featured}, ${p.order}, ${p.tagline ?? ''}, ${p.short}, ${j(p.overview ?? [])}, ${j(p.benefits ?? [])}, ${j(p.forWho ?? [])}, ${j(p.notFor ?? [])},
-        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j(p.previews ?? [])}, ${j(p.format ?? {})}, ${j(p.cover ?? {})}, ${j(p.checkout ?? {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
+        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j(p.previews ?? [])}, ${j(p.format ?? {})}, ${j(p.cover ?? {})}, ${j(p.checkout?.url ? { [p.checkout.provider || 'Selar']: p.checkout.url } : {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
       on conflict (slug) do nothing returning id`;
     if (!row) return;
     const [v] = await tx`insert into product_variants (product_id) values (${row.id}) returning id`;

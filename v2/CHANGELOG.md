@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.0.0-alpha.2, 30 December 2026
+
+- All paid checkout moved to Selar and Nestuge links, set per product in the admin; the site's own checkout is switched off
+- Two-step sign-in for staff, a list of signed-in devices, common passwords refused, no lock-out by strangers
+- Palette moved to the owner's five colours, with Midnight Navy in place of black
+- One person can no longer use up the shared AI budget
+- Layout fixed at 320 and 360 px; every page now checked at 320, 360, 390, 430, 768, 1024, 1440 and 1920 px
+- Email retries last three and a half days; members can report a community post
+- Payment disputes, wrong amounts, repeat purchases and unfinished payments handled in the switched-off checkout
+
 ## 2.0.0-alpha.1, 30 December 2026
 
 First working build, not deployed.

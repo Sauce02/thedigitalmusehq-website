@@ -34,7 +34,7 @@ npm run dev                       # http://localhost:3000
 ```
 
 Create an account on the site, then `npm run make-admin -- you@example.com` opens `/admin/` for it.
-Without provider keys the site says so: checkout is closed, emails wait in the outbox marked "held", and the AI tools stay shut.
+All paid checkout is on Selar or Nestuge; the site's own is switched off (`docs/DECISIONS.md`, D1). Without keys, emails wait in the outbox marked "held", and the AI tools stay shut.
 
 ## Check it
 

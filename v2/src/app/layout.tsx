@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: env.siteUrl.includes('thedigitalmusehq.com') && !env.siteUrl.includes('preview') ? undefined : { index: false },
   };
 }
-export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f7f2e8' }, { media: '(prefers-color-scheme: dark)', color: '#0f0d12' }] };
+export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme: light)', color: '#f7f5f0' }, { media: '(prefers-color-scheme: dark)', color: '#0f1826' }] };
 export default async function Root({ children }: { children: React.ReactNode }) {
   const theme = (await cookies()).get('muse_theme')?.value;
   return (

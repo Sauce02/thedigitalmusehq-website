@@ -1,11 +1,11 @@
 @import "tailwindcss";
 
 /* Quality line: reads like a fashion editorial, behaves like an instrument. */
-:root { --ink: #141116; --ivory: #f7f2e8; --ease: cubic-bezier(.2,.7,.2,1); --gutter: clamp(1.125rem, 4vw, 4rem); --bloom: none; --opsz: 18 }
+:root { --ink: #19283d; --ivory: #f7f5f0; --ease: cubic-bezier(.2,.7,.2,1); --gutter: clamp(1.125rem, 4vw, 4rem); --bloom: none; --opsz: 18 }
 @media (min-width: 64rem) { :root { --opsz: 24 } h1 { --opsz: 40 } }
-:root, [data-theme=light] { color-scheme: light; --bg: #f7f2e8; --surface: #fffcf5; --sunk: #ede5d6; --text: #141116; --muted: #5a5361; --line: #cfc5b3; --edge: #81786b; --accent: #56418f; --on-accent: #fffcf5; --lavender: #cdc0f0; --champagne: #ead9b5; --sage: #bfcbb1; --danger: #a3223c; --ok: #35532d; }
-[data-theme=dark] { color-scheme: dark; --bg: #0f0d12; --surface: #1b1821; --sunk: #16131b; --text: #f4eee2; --muted: #b0a7b9; --line: #3a3443; --edge: #857b90; --accent: #c9bbef; --on-accent: #141116; --lavender: #352b55; --champagne: #40361f; --sage: #2b3726; --danger: #ff9aa9; --ok: #b5cda5; --bloom: brightness(.46) saturate(1.35) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: #0f0d12; --surface: #1b1821; --sunk: #16131b; --text: #f4eee2; --muted: #b0a7b9; --line: #3a3443; --edge: #857b90; --accent: #c9bbef; --on-accent: #141116; --lavender: #352b55; --champagne: #40361f; --sage: #2b3726; --danger: #ff9aa9; --ok: #b5cda5; --bloom: brightness(.46) saturate(1.35) } }
+:root, [data-theme=light] { color-scheme: light; --bg: #f7f5f0; --surface: #fffefa; --sunk: #ebe7dd; --text: #19283d; --muted: #505c6d; --line: #d5cfc2; --edge: #75797f; --accent: #56418f; --on-accent: #fffefa; --lavender: #b8a6d9; --champagne: #d7c6a6; --sage: #a7b8b0; --danger: #9c1f38; --ok: #2f5240; }
+[data-theme=dark] { color-scheme: dark; --bg: #0f1826; --surface: #19283d; --sunk: #142031; --text: #f7f5f0; --muted: #adb7c5; --line: #2d3e56; --edge: #8090a6; --accent: #c9bbe8; --on-accent: #19283d; --lavender: #3d3562; --champagne: #493f2d; --sage: #2c413a; --danger: #ff9aa9; --ok: #a9c7b8; --bloom: brightness(.46) saturate(1.35) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: #0f1826; --surface: #19283d; --sunk: #142031; --text: #f7f5f0; --muted: #adb7c5; --line: #2d3e56; --edge: #8090a6; --accent: #c9bbe8; --on-accent: #19283d; --lavender: #3d3562; --champagne: #493f2d; --sage: #2c413a; --danger: #ff9aa9; --ok: #a9c7b8; --bloom: brightness(.46) saturate(1.35) } }
 @theme inline {
   --color-bg: var(--bg); --color-surface: var(--surface); --color-sunk: var(--sunk); --color-text: var(--text); --color-muted: var(--muted);
   --color-line: var(--line); --color-edge: var(--edge); --color-accent: var(--accent); --color-lavender: var(--lavender); --color-champagne: var(--champagne);
@@ -56,7 +56,7 @@
   .note { padding: 1rem 1.15rem; background: var(--sunk); border-radius: 2px } .note-ok { background: var(--sage) } .note-bad { color: var(--danger); background: var(--surface); border: 1px solid var(--danger) }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 1.5rem }
   .stage-0 { background: var(--lavender) } .stage-1 { background: var(--champagne) } .stage-2 { background: var(--sage) } .stage-3 { background: var(--sunk) }
-  .stage-0,.stage-1,.stage-2,.bg-sage,.bg-champagne,.bg-lavender { --muted: color-mix(in oklab, var(--text) 82%, var(--bg)) }
+  .stage-0,.stage-1,.stage-2,.bg-sage,.bg-champagne,.bg-lavender { --muted: color-mix(in oklab, var(--text) 92%, var(--bg)) }
   .tnum { font-variant-numeric: tabular-nums }
   .prose { max-width: 66ch } .prose > * + * { margin-top: 1.15em } .prose h2 { font-size: clamp(1.75rem,2.6vw,2.25rem); margin-top: 1.7em; line-height: 1.1 } .prose h3 { margin-top: 1.6em }
   .prose ul { list-style: disc; padding-left: 1.25em } .prose ol { list-style: decimal; padding-left: 1.4em } .prose li + li { margin-top: .5em } .prose li::marker { color: var(--muted) }
@@ -70,14 +70,14 @@
   .book-in { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s var(--ease) }
   .book-in > .face { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; backface-visibility: hidden; box-shadow: inset 5px 0 7px -4px rgb(255 255 255/.35) }
   .book-in::before { content: ""; position: absolute; right: 0; top: 1%; height: 98%; width: 26px; background: repeating-linear-gradient(90deg,#efe7d8 0 1px,#d3c8b4 1px 2px); transform: translateX(13px) rotateY(90deg) translateZ(0) }
-  .book-in::after { content: ""; position: absolute; inset: 0; background: rgb(20 17 22/.32); filter: blur(22px); transform: translateZ(-40px) translate(7%,5%) }
+  .book-in::after { content: ""; position: absolute; inset: 0; background: rgb(15 24 38/.32); filter: blur(22px); transform: translateZ(-40px) translate(7%,5%) }
   .card:hover .book:not([data-live]) { --ry: -4deg; --rx: 3deg }
   .cover-type { display: flex; flex-direction: column; justify-content: space-between; padding: 11%; background: var(--ink); color: var(--ivory); text-align: left }
   .cover-type b { font: 400 clamp(.9rem,11.5cqi,3.2rem)/1.02 var(--font-display); letter-spacing: -.02em; text-wrap: balance } .cover-type span { font-size: max(.75rem,4.5cqi) } .book { container-type: inline-size }
   @container (max-width: 8rem) { .cover-type b { font-size: 12.5cqi } .cover-type span { display: none } }
 
-  .index-row { display: grid; grid-template-columns: 1fr auto; gap: .25rem 2rem; align-items: baseline; padding-block: clamp(1rem,2vw,1.6rem); text-decoration: none; border-top: 1px solid var(--line); position: relative }
-  .index-row .display { font-size: clamp(1.75rem, 4.4vw, 4rem); transition: translate .45s var(--ease) } .index-row:hover .display { translate: .35em 0; font-style: italic }
+  .index-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem 2rem; align-items: baseline; padding-block: clamp(1rem,2vw,1.6rem); text-decoration: none; border-top: 1px solid var(--line); position: relative }
+  .index-row .display { font-size: clamp(1.5rem, 1rem + 3.2vw, 4rem); overflow-wrap: anywhere; transition: translate .45s var(--ease) } .index-row:hover .display { translate: .35em 0; font-style: italic }
   .rise { animation: rise .9s var(--ease) both; animation-delay: var(--d,0ms) } @keyframes rise { from { translate: 0 14px } }
   .line-mask { display: block; overflow: clip; overflow-clip-margin: .16em; padding-bottom: .08em } .line-mask > span { display: block; animation: line 1s var(--ease) both; animation-delay: var(--d,0ms) } @keyframes line { from { transform: translateY(60%) rotate(1.5deg) } }
   .reveal { transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: var(--d,0ms) } .reveal[data-off] { opacity: 0; translate: 0 26px }

@@ -6,9 +6,9 @@ import { createServer, type IncomingMessage, type Server } from 'node:http';
 import { createRequire } from 'node:module';
 import postgres from 'postgres';
 export const OWNER = process.env.TEST_OWNER_URL ?? 'postgres://muse_owner:owner@localhost:5432/muse_test', APP = process.env.TEST_APP_URL ?? 'postgres://muse_app:app@localhost:5432/muse_test';
-export const PORT = 3100, SITE = `http://localhost:${PORT}`, KEYS = { paystack: 'sk_test_fake', flw: 'flw_test_fake', hash: 'flw-hash', jobs: 'jobs-secret' };
+export const PORT = Number(process.env.TEST_PORT ?? 3100), SITE = `http://localhost:${PORT}`, KEYS = { paystack: 'sk_test_fake', flw: 'flw_test_fake', hash: 'flw-hash', jobs: 'jobs-secret' };
 export type Pay = { status: string; amount: number; currency: string; id: number };
-export const world = { pay: new Map<string, Pay>(), started: [] as any[], refunds: [] as any[], mail: [] as any[], ai: [] as any[], aiMode: 'ok' as 'ok' | 'refusal' | 'error', down: false };
+export const world = { pay: new Map<string, Pay>(), started: [] as any[], refunds: [] as any[], mail: [] as any[], ai: [] as any[], aiMode: 'ok' as 'ok' | 'slow' | 'refusal' | 'error', down: false };
 const body = (r: IncomingMessage) => new Promise<string>((ok) => { let s = ''; r.on('data', (d) => (s += d)); r.on('end', () => ok(s)); });
 let server: Server, site: ChildProcess; export let own: postgres.Sql, app: postgres.Sql;
 export const sign = (raw: string) => createHmac('sha512', KEYS.paystack).update(raw).digest('hex');
@@ -32,12 +32,13 @@ export async function up() {
       world.ai.push({ ...j, beta: q.headers['anthropic-beta'], key: q.headers.authorization }); if (world.aiMode === 'error') return send(400, { type: 'error', error: { type: 'invalid_request_error', message: 'no' } });
       r.writeHead(200, { 'content-type': 'text/event-stream' }); const ev = (type: string, x: object) => r.write(`event: ${type}\ndata: ${JSON.stringify({ type, ...x })}\n\n`), refuse = world.aiMode === 'refusal';
       ev('message_start', { message: { id: 'msg_1', type: 'message', role: 'assistant', model: j.model, content: [], stop_reason: null, stop_sequence: null, usage: { input_tokens: 1000, output_tokens: 1 } } });
+      if (world.aiMode === 'slow') { ev('content_block_start', { index: 0, content_block: { type: 'text', text: '' } }); ev('content_block_delta', { index: 0, delta: { type: 'text_delta', text: 'Slowly' } }); return; }
       if (!refuse) { ev('content_block_start', { index: 0, content_block: { type: 'text', text: '' } }); for (const t of ['## Plan\n\n', 'Do **this** first. ', '<script>alert(1)</script>']) ev('content_block_delta', { index: 0, delta: { type: 'text_delta', text: t } }); ev('content_block_stop', { index: 0 }); }
       ev('message_delta', { delta: { stop_reason: refuse ? 'refusal' : 'end_turn', stop_sequence: null }, usage: { output_tokens: 500 } }); ev('message_stop', {}); return r.end();
     }
     send(404, {});
   });
-  await new Promise<void>((ok) => server.listen(3199, ok)); const F = 'http://localhost:3199';
+  await new Promise<void>((ok) => server.listen(PORT + 99, ok)); const F = `http://localhost:${PORT + 99}`;
   site = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], { stdio: process.env.LOG ? 'inherit' : ['ignore', 'ignore', 'inherit'], env: { ...process.env, SITE_URL: SITE, DATABASE_URL: APP, APP_SECRET: 'test-secret-that-is-long-enough-0123456789', PAYSTACK_SECRET_KEY: KEYS.paystack, PAYSTACK_BASE_URL: `${F}/ps`, FLUTTERWAVE_SECRET_KEY: KEYS.flw, FLUTTERWAVE_WEBHOOK_HASH: KEYS.hash, FLUTTERWAVE_BASE_URL: `${F}/fw`, RESEND_API_KEY: 'fake', RESEND_BASE_URL: `${F}/mail`, AI_API_KEY: 'fake-ai-key', MUSE_AI_BASE_URL: `${F}/ai`, JOBS_SECRET: KEYS.jobs } });
   for (let i = 0; i < 60; i++) { try { if ((await fetch(`${SITE}/robots.txt`)).ok) return; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 250)); }
   throw new Error('the site did not start; run npm run build first');

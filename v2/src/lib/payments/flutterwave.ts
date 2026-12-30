@@ -4,7 +4,7 @@ import { safeEqual, sha256 } from '../crypto';
 import { call, type PaymentProvider } from './types';
 // Flutterwave v3 Standard. Amounts are in whole units with decimals, so they are converted at this edge only.
 export const flutterwave: PaymentProvider = {
-  id: 'flutterwave', label: 'Flutterwave', methods: 'International cards', currencies: ['GBP', 'EUR', 'CAD', 'USD', 'NGN'],
+  id: 'flutterwave', label: 'Flutterwave', methods: () => 'International cards', currencies: ['GBP', 'EUR', 'CAD', 'USD', 'NGN'],
   configured: () => !!(env.flutterwaveKey && env.flutterwaveHash),
   async initialize(i) {
     const r = await call(`${env.flutterwaveUrl}/payments`, env.flutterwaveKey!, { method: 'POST', body: {

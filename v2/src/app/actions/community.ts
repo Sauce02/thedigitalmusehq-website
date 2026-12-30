@@ -30,6 +30,14 @@ export async function writePost(_: State, f: FormData): Promise<State> {
   revalidatePath(`/community/${g.slug}`, 'layout'); if (!d.parent) redirect(`/community/${g.slug}/?t=${r.id}`); return { ok: 'Reply posted.' };
 }
 export async function removePost(f: FormData) { const u = await requireUser(), id = z.uuid().safeParse(f.get('id')); if (id.success) await sql`delete from community_posts where id = ${id.data} and user_id = ${u.id}`; revalidatePath('/community', 'layout'); }
+export async function reportPost(_: State, f: FormData): Promise<State> {
+  const u = await requireUser('/community/'), id = z.uuid().safeParse(f.get('id')), reason = String(f.get('reason') ?? '').trim().slice(0, 500);
+  if (!id.success || (await member(u.id))?.status !== 'active') return { error: 'Only active members can report a post.' };
+  if (!(await allow('report', u.id, 20, 3600))) return { error: 'You have reported a lot of posts this hour. Contact us instead.' };
+  const [p] = await sql`select 1 from community_posts where id = ${id.data} and hidden_at is null and user_id <> ${u.id}`; if (!p) return { error: 'That post has been removed.' };
+  await asUser(u.id, (tx) => tx`insert into community_reports (post_id, user_id, reason) values (${id.data}, ${u.id}, ${reason}) on conflict (post_id, user_id) do update set reason = excluded.reason, handled_at = null`);
+  return { ok: 'Thank you. A person will look at it.' };
+}
 export async function rsvp(f: FormData) {
   const u = await requireUser('/community/'), id = z.uuid().safeParse(f.get('id')); if (!id.success) return;
   const [e] = await sql`select 1 from events where id = ${id.data} and status = 'live'`; if (!e) return;

@@ -9,9 +9,10 @@ Last updated 30 December 2026. Statuses are the ten in the owner's quality manda
 | Homepage, navigation, light and dark | Testing passed | Safari, Firefox, real phones |
 | Shop, categories, search, product pages | Testing passed | Same |
 | Collections, bundles, free resources pages | Testing passed | No bundle exists yet, so a real bundle sale is untested |
-| Cart, discount codes, guest checkout | Testing passed | Same |
-| Paystack payments and refunds | Implemented but untested | Tested against a stand-in only. Blocked on a test account |
-| Flutterwave payments | Implemented but untested | Same. Refunds made in its dashboard are not picked up |
+| Buy buttons to Selar and Nestuge | Testing passed | Professional CV Kit has no link yet. No Nestuge link supplied |
+| Cart, codes and own checkout | Testing passed | Switched off by the owner's decision D1. Used only for free downloads |
+| Paystack payments, refunds, disputes | Implemented but untested | Switched off. Stand-in tests only |
+| Flutterwave payments | Implemented but untested | Switched off |
 | Order fulfilment and downloads | Testing passed | Private R2 storage never used for real |
 | Accounts, sign-in, reset, delete | Testing passed | Email delivery unproven |
 | Customer library, orders, billing, saved | Testing passed | |
@@ -24,7 +25,8 @@ Last updated 30 December 2026. Statuses are the ten in the owner's quality manda
 | Admin: products, orders, refunds, reviews, journal, roles | Testing passed | |
 | Admin: courses, promotions, categories, emails, analytics, settings | Implemented but untested | Pages load and pass accessibility checks; saving is not tested end to end |
 | Privacy, terms, refunds, cookies | Requires human review | See LEGAL-CHANGES.md |
-| Tax on sales outside Nigeria | Requires human review | See risk R1 |
+| Tax on sales outside Nigeria | Requires human review | Lower risk while Selar or Nestuge takes payment |
+| Two-step sign-in for staff | Testing passed | Not tried with a real authenticator app; codes match the published RFC 6238 examples |
 | Cloudflare hosting | Implemented but untested | Runs locally in the Cloudflare runtime. Never deployed |
 | The AI Advantage: Prompt Vault | Blocked | Files and price not found |
 
@@ -41,6 +43,6 @@ Last updated 30 December 2026. Statuses are the ten in the owner's quality manda
 1. Decide how overseas sales are handled (risk R1)
 2. Prompt Vault files and price
 3. Hosting approval
-4. Paystack, Flutterwave, Resend and Claude API accounts
+4. Resend and Claude API accounts
 5. Policy wording
-6. Selar link for the Professional CV Kit
+6. Selar or Nestuge link for the Professional CV Kit, and any Nestuge links

@@ -1,3 +1,4 @@
+import { isUuid } from '@/lib/uuid';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { deleteLesson, saveLesson } from '@/app/actions/admin';

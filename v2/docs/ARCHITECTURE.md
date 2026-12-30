@@ -32,6 +32,8 @@ browser ── Cloudflare Worker (Next.js 16 through OpenNext)
 
 ## A purchase
 
+The site's own checkout is switched off (decision D1, `src/lib/selling.ts`). It still serves free downloads. When switched on:
+
 1. `checkout()` reads prices from the database, saves a pending order and asks the provider for a payment page.
 2. The customer pays on the provider's page.
 3. The signed webhook, the return page and the timer all call the same `settle()`.

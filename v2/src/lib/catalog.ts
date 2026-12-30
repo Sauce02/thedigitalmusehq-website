@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { sql } from './db';
 import type { Prices } from './money';
+import type { Links } from './stores';
 
 export type Product = {
   id: string; slug: string; name: string; kind: 'download' | 'bundle' | 'course' | 'free'; status: 'draft' | 'coming_soon' | 'live' | 'archived';
@@ -9,7 +10,7 @@ export type Product = {
   included: { title: string; detail: string }[]; faqs: { q: string; a: string }[]; previews: { src: string; alt: string; caption: string }[];
   format: { summary?: string; pages?: number; files?: number; delivery?: string };
   cover: { src?: string; small?: string; alt?: string; width?: number; height?: number };
-  external: { provider?: string; url?: string }; seoTitle: string; seoDescription: string;
+  external: Links; seoTitle: string; seoDescription: string;
   category: string; categorySlug: string; variantId: string | null; prices: Prices;
   rating: number | null; reviews: number; publishedAt: Date | null; updatedAt: Date;
 };
@@ -29,7 +30,7 @@ export type Sort = keyof typeof SORTS;
 export type Filter = { q?: string; category?: string; kind?: string; status?: 'live' | 'coming_soon'; sort?: Sort; featured?: boolean; ids?: string[]; limit?: number };
 
 export async function products(f: Filter = {}): Promise<Product[]> {
-  const q = f.q?.trim().slice(0, 100);
+  const q = f.q?.replace(/\0/g, '').trim().slice(0, 100);
   const usd = sql`(select amount from variant_prices where variant_id = v.id and currency = 'USD')`;
   const order = f.sort === 'newest' ? sql`p.published_at desc nulls last` : f.sort === 'price-low' ? sql`${usd} asc nulls last`
     : f.sort === 'price-high' ? sql`${usd} desc nulls last` : f.sort === 'name' ? sql`p.name`

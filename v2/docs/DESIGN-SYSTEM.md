@@ -4,10 +4,10 @@ Defined in `src/app/globals.css`. Use the names, not raw colours.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `bg` / `surface` / `sunk` | ivory #f7f2e8 / #fffcf5 / #ede5d6 | #0f0d12 / #1b1821 / #16131b | Page, fields, quiet panels |
-| `text` / `muted` | #141116 / #5a5361 | #f4eee2 / #b0a7b9 | Words |
-| `lavender`, `champagne`, `sage` | #cdc0f0, #ead9b5, sage | deep versions | Full panels that group things by subject, never small decoration |
-| `accent` | #56418f | #c9bbef | Hover and focus |
+| `bg` / `surface` / `sunk` | Warm Ivory #f7f5f0 / #fffefa / #ebe7dd | #0f1826 / #19283d / #142031 | Page, fields, quiet panels |
+| `text` / `muted` | Midnight Navy #19283d / #505c6d | #f7f5f0 / #adb7c5 | Words |
+| `lavender`, `champagne`, `sage` | #b8a6d9, #d7c6a6, #a7b8b0 | #3d3562, #493f2d, #2c413a | Full panels that group things by subject, always with navy text in light mode |
+| `accent` | #56418f | #c9bbe8 | Hover, focus and small marks. Lavender itself is too pale for a line on ivory |
 
 - **Type.** Bodoni Moda for headings, Commissioner for everything else. Sentence case. Italic marks one word at most.
 - **Shape.** 2 px corners, one-pixel lines, no gradients or glass. The only shadow is under a book.

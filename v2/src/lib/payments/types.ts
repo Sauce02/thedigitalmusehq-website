@@ -1,10 +1,10 @@
 import type { Currency } from '../money';
 export type InitInput = { reference: string; amount: number; currency: Currency; email: string; name: string; returnUrl: string; orderNumber: string };
-export type Verified = { status: 'succeeded' | 'failed' | 'pending'; amount: number; currency: string; transactionId: string; reason?: string; raw: unknown };
-export type WebhookResult = { eventKey: string; reference: string | null; kind: 'charge' | 'refund' | 'other'; amount?: number };
+export type Verified = { status: 'succeeded' | 'failed' | 'pending' | 'unpaid'; amount: number; currency: string; transactionId: string; reason?: string; raw: unknown };
+export type WebhookResult = { eventKey: string; reference: string | null; kind: 'charge' | 'refund' | 'dispute' | 'dispute_closed' | 'other'; amount?: number; note?: string };
 /** Add a provider by writing one of these and listing it in ./index.ts. Nothing else in the shop knows provider names. */
 export interface PaymentProvider {
-  id: string; label: string; methods: string; currencies: Currency[];
+  id: string; label: string; methods(c: Currency): string; currencies: Currency[];
   configured(): boolean;
   /** Creates a hosted payment page and returns its address. */
   initialize(i: InitInput): Promise<string>;

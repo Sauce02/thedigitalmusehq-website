@@ -8,7 +8,7 @@ import { courses } from '@/lib/learning';
 import { visitorCurrency } from '@/lib/request';
 export const metadata = { title: 'Search', robots: { index: false } };
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
-  const raw = (await searchParams).q, q = (Array.isArray(raw) ? raw[0] : raw ?? '').trim().slice(0, 100);
+  const raw = (await searchParams).q, q = (Array.isArray(raw) ? raw[0] : raw ?? '').replace(/\0/g, '').trim().slice(0, 100);
   const [ps, as, cs, cur] = q ? await Promise.all([products({ q }), articles({ q }), courses(), visitorCurrency()]) : [[], [], [], 'USD' as const];
   const cm = cs.filter((c) => `${c.title} ${c.summary}`.toLowerCase().includes(q.toLowerCase())), n = ps.length + as.length + cm.length;
   return <><PageHead title="Search" /><div className="wrap pb-28"><form role="search" className="grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto] sm:items-end"><label className="field"><span>Products, articles and courses</span><input className="input !min-h-14 !text-xl" type="search" name="q" defaultValue={q} autoFocus={!q} /></label><button className="btn !min-h-14">Search</button></form>

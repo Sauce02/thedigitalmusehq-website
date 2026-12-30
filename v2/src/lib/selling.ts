@@ -4,10 +4,11 @@ import { providersFor } from './payments';
 import { country } from './request';
 import { settings } from './settings';
 /**
- * Where this website takes payment itself. Owner's decision, 30 December 2026: Nigeria, in naira. Buyers elsewhere use
- * Selar until an accountant confirms the tax rules. The admin widens it under Settings. A visitor whose country is
- * unknown counts as abroad, because the tax risk is on that side.
+ * Where this website takes payment itself. Owner's decision, 30 December 2026: nowhere. All paid checkout is on Selar,
+ * Nestuge or both. The code below is kept and tested, and stays shut while the list of countries in Settings is empty.
+ * A visitor whose country is unknown counts as abroad, because the tax risk is on that side.
  */
+export const ownCheckout = async () => { const { selling: s } = await settings(); return s.countries.length > 0 && s.currencies.length > 0; };
 export async function canPayHere(c: Currency) {
   const { selling: s } = await settings(), cc = await country();
   return !!cc && s.countries.includes(cc) && s.currencies.includes(c);

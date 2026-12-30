@@ -2,14 +2,17 @@
 
 Each entry separates fact, recommendation and assumption. Confidence is the builder's own.
 
-## D1. Overseas sales: use a seller of record, or sell only in Nigeria at first (needs the owner)
+## D1. Where people pay (decided by the owner)
 
-- **Problem.** In 2.0 the business itself sells to customers abroad. In many countries the seller must then register for and pay sales tax on digital products.
-- **Fact.** HMRC: "If you are not established in the UK, there is no registration threshold for taxable supplies of services", and digital services to UK consumers are taxed where the consumer is. So the first UK sale can create a duty to register. ([VAT Notice 741A](https://www.gov.uk/guidance/vat-place-of-supply-of-services-notice-741a), sections 2.6 and 14, page dated 29 September 2022)
-- **Fact.** The EU offers a "non-Union" scheme for sellers outside the EU with sales to EU consumers, filed every quarter. ([Your Europe](https://europa.eu/youreurope/business/finance-and-tax/vat/one-stop-shop/index_en.htm), checked by the EU 13 May 2026)
-- **Not established.** Whether Selar handles this today for the owner's current sales. No official Selar statement was found.
-- **Recommendation.** Launch own checkout for Nigeria in naira. Keep overseas buyers on the partner-store link until an accountant confirms who is responsible, or a seller of record (a company that sells on your behalf and handles the tax) accepts the business. 2.0 can do this now: a product with no price in a currency is not sold in it.
-- **Trade-off.** Overseas customers leave the site to pay. **Confidence:** high on the UK rule, medium on the best route. **Needs:** an accountant.
+- **Decision, 30 December 2026, 19:12 UTC, in the owner's words:** "ALL CHECKOUT SHOULD BE ON SELAR AND OR NESTUGE". This replaces "own checkout in Nigeria only", chosen eight minutes earlier.
+- **What was done.** A product carries a Selar link, a Nestuge link or both, set in the admin. Each becomes a Buy button. A paid product with neither says it is not on sale yet, and the dashboard lists it. The site's own checkout is switched off, not deleted: it opens only if an admin adds a country under Settings.
+- **One reading to confirm.** Free downloads still open on this site, because nothing is paid.
+- **What it costs.** Purchases happen outside, so the site does not know who bought what:
+  - the customer library fills only with free downloads, or when staff add a product to a customer by hand;
+  - "Bestsellers" and sales figures here stay empty, and reviews are open only to people whose purchase staff have added;
+  - discount codes, bundles and refunds are handled in Selar or Nestuge.
+- **What it saves.** No Paystack or Flutterwave account, and no direct tax registration question for this site. Whether Selar or Nestuge handles overseas VAT for the seller was not established; an accountant should confirm.
+- **Worth checking when 2.0 resumes.** Whether either store can tell this site about a sale automatically. Not researched.
 
 ## D2. Launch the store first; open the AI tools and community later (needs the owner)
 
@@ -38,5 +41,8 @@ Owner's decision, 30 December 2026, because Meta uses Muse for AI. A quick searc
 ## Assumptions not yet proven
 
 - Customers want one library more than a simple download email.
-- Naira checkout converts better than Selar.
 - Phones common among customers run the 3D hero well. It falls back to a picture on data saver.
+
+## D8. Colours
+
+The owner's design standard of 30 December 2026 sets ivory #F7F5F0, Midnight Navy #19283D, lavender #B8A6D9, champagne #D7C6A6 and sage #A7B8B0. Navy replaces the black of the first brief. White text on lavender, champagne or sage fails contrast, so panels in those colours carry navy text. A deeper violet, #56418F, is used only for hover, focus and small marks, because the lavender is too light to be seen as a line on ivory.

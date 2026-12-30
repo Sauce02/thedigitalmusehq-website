@@ -6,16 +6,17 @@ import { asSystem, type Role, type Tx } from './db';
 import { env } from './env';
 import { sha256, token } from './crypto';
 
-const COOKIE = 'muse_session', DAYS = 30;
+const COOKIE = 'muse_session', DAYS = 30, TWO_STEP_HOURS = 12, QUIET_HOURS = 2;
 const secure = () => env.siteUrl.startsWith('https://');
-export type User = { id: string; email: string; name: string; role: Role; emailVerified: boolean; twoStepAt: Date | null };
+export type User = { id: string; email: string; name: string; role: Role; emailVerified: boolean; twoStepAt: Date | null; sessionId: string; lastSeen: Date };
 
 export const getUser = cache(async (): Promise<User | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
-  const [u] = await asSystem((tx) => tx`select p.id, p.email, p.name, p.role, p.email_verified_at is not null as "emailVerified", s.two_step_at as "twoStepAt"
+  const [u] = await asSystem((tx) => tx`select p.id, p.email, p.name, p.role, p.email_verified_at is not null as "emailVerified", s.two_step_at as "twoStepAt", s.id as "sessionId", s.last_seen_at as "lastSeen"
     from sessions s join profiles p on p.id = s.user_id
     where s.token_hash = ${sha256(t)} and s.expires_at > now() and p.disabled_at is null`);
+  if (u && Date.now() - u.lastSeen.getTime() > 5 * 6e4) await asSystem((tx) => tx`update sessions set two_step_at = case when last_seen_at < now() - ${QUIET_HOURS} * interval '1 hour' then null else two_step_at end, last_seen_at = now() where id = ${u.sessionId}`);
   return (u as User) ?? null;
 });
 export async function startSession(userId: string, twoStep = false) {
@@ -34,8 +35,7 @@ export async function requireUser(next = '/account/'): Promise<User> {
   if (!u) redirect(`/sign-in/?next=${encodeURIComponent(next)}`);
   return u;
 }
-const TWO_STEP_HOURS = 12;
-export const passedTwoStep = (u: User) => !!u.twoStepAt && Date.now() - u.twoStepAt.getTime() < TWO_STEP_HOURS * 36e5;
+export const passedTwoStep = (u: User) => !!u.twoStepAt && Date.now() - u.twoStepAt.getTime() < TWO_STEP_HOURS * 36e5 && Date.now() - u.lastSeen.getTime() < QUIET_HOURS * 36e5;
 /** A signed-in staff member who may not have passed the second step yet. Only the two-step page itself uses this. */
 export async function requireStaffAccount(): Promise<User> {
   const u = await getUser();
@@ -43,7 +43,7 @@ export async function requireStaffAccount(): Promise<User> {
   if (u.role === 'customer') notFound();
   return u;
 }
-/** Every staff page and staff action passes through here: role, then a code from their phone within the last 12 hours. Staff pages answer "not found" to everybody else, so their existence is not advertised. */
+/** Every staff page and staff action passes through here: role, then a code from their phone within the last 12 hours, and not left alone for 2. Staff pages answer "not found" to everybody else, so their existence is not advertised. */
 export async function requireStaff(...roles: Role[]): Promise<User> {
   const u = await getUser();
   if (!u) redirect('/sign-in/?next=/admin/');

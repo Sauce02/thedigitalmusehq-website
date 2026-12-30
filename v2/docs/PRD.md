@@ -11,7 +11,7 @@ People anywhere who are changing how they work: job seekers, freelancers, virtua
 
 | Part | Purpose | At launch |
 | --- | --- | --- |
-| Store | Sell digital products in the buyer's currency | Cart, guest checkout, coupons, bundles, free products, partner-store links |
+| Store | Sell digital products in the buyer's currency | Selar and Nestuge Buy buttons, free downloads. Own cart and checkout exist but are switched off (decision D1) |
 | Muse Library | Keep everything a customer owns in one place | Files, versions, receipts, saved items |
 | AI tools, called The Thinking Room | Eight focused tools that ask the right questions first | Thinking Partner, Prompt Architect, Research Assistant, Career Companion, Business Builder, Workflow Designer, Content Studio, Learning Companion |
 | Learning Studio | Short lessons used the same day | Courses, lessons, quizzes, notes, progress |

@@ -6,13 +6,22 @@ import { env } from './env';
 import { commonCurrency, money, type Currency } from './money';
 import { providerById } from './payments';
 import { canPayHere, payHere, whereWeSell } from './selling';
-import { audit } from './request';
+import { settings } from './settings';
+import { allow, audit } from './request';
 import { queue, flushEmails } from './email';
 
 export type CheckoutInput = { cartId: string; couponCode: string | null; currency: Currency; email: string; name: string; country: string | null; userId: string | null; provider: string | null };
 export type CheckoutResult = { redirect: string } | { error: string };
 
+/** Something about an order that a person has to decide. The same thing is only raised once. */
+export async function flag(tx: Tx, orderId: string | null, kind: string, note: string, dedupe: string) {
+  const [f] = await tx`insert into order_flags (order_id, kind, note, dedupe) values (${orderId}, ${kind}, ${note}, ${`${kind}:${dedupe}`}) on conflict (dedupe) do nothing returning id`;
+  if (!f) return;
+  const [o] = orderId ? await tx`select number from orders where id = ${orderId}` : [];
+  await queue(tx, 'staff_alert', (await settings()).supportEmail, { kind, note, number: o?.number ?? null, path: orderId ? `/admin/orders/${orderId}/` : '/admin/orders/' });
+}
 class CouponTaken extends Error {}
+class CouponHeld extends Error {}
 export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
   const lines = await cartLines(i.cartId);
   if (!lines.length) return { error: 'Your cart is empty.' };
@@ -26,24 +35,41 @@ export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
   const open = t.total === 0 ? [] : await payHere(currency), provider = i.provider ? open.find((p) => p.id === i.provider) : open[0];
   if (t.total > 0 && !provider) return { error: `Payment in ${currency} is not open on this website yet.` };
 
+  // Someone signed in is told before paying twice. A guest is not, because that would reveal what an address has bought; staff are told instead.
+  if (i.userId && t.total > 0) {
+    const have = await asSystem((tx) => tx`select product_id from entitlements where user_id = ${i.userId} and revoked_at is null and product_id = any(${lines.map((l) => l.productId)}::uuid[])`);
+    const twice = lines.filter((l) => l.prices[currency]!.amount > 0 && have.some((h) => h.product_id === l.productId)).map((l) => l.name);
+    if (twice.length) return { error: `You already own ${twice.join(' and ')}. Remove ${twice.length > 1 ? 'them' : 'it'} from your cart, and open ${twice.length > 1 ? 'them' : 'it'} from your library.` };
+  }
+  if (!provider && !(await allow('free-to', i.email, 5, 86400))) return { error: 'We have sent several emails to this address today. Try again tomorrow, or sign in to open your library.' };
+  const same = lines.map((l) => l.variantId).sort().join();
+  // The same cart paying for the same things again goes back to the payment it already started.
+  if (provider) {
+    const [open] = await asSystem((tx) => tx`select p.checkout_url from orders o join payments p on p.order_id = o.id where o.cart_id = ${i.cartId} and o.email = ${i.email} and o.status = 'pending' and p.status = 'initiated' and p.failure_reason is null
+      and p.provider = ${provider.id} and p.checkout_url is not null and o.currency = ${currency} and o.total = ${t.total} and o.coupon_id is not distinct from ${coupon?.id ?? null} and o.created_at > now() - interval '30 minutes'
+      and (select string_agg(variant_id::text, ',' order by variant_id::text) from order_items where order_id = o.id) = ${same} order by o.created_at desc limit 1`);
+    if (open) return { redirect: open.checkout_url };
+  }
+
   const access = token(24);
   const made = await asSystem(async (tx) => {
     // The code's row is locked, so orders paid for at the same moment are counted one after another.
     if (coupon) {
       const [c] = await tx`select max_redemptions as max, redemptions as used from coupons where id = ${coupon.id} for update`;
-      const [w] = await tx`select count(distinct email)::int as n from orders where coupon_id = ${coupon.id} and status = 'pending' and email <> ${i.email} and created_at > now() - interval '1 hour'`;
-      if (c.max !== null && c.used + w.n >= c.max) throw new CouponTaken();
+      const [w] = await tx`select count(*)::int as n, count(*) filter (where email = ${i.email})::int as own from orders where coupon_id = ${coupon.id} and status = 'pending' and created_at > now() - interval '1 hour'`;
+      if (c.max !== null && c.used + w.n >= c.max) throw w.own ? new CouponHeld() : new CouponTaken();
     }
-    const [order] = await tx`insert into orders (user_id, email, name, country, currency, subtotal, discount, total, coupon_id, access_token_hash, terms_accepted_at)
-      values (${i.userId}, ${i.email}, ${i.name}, ${i.country}, ${currency}, ${t.subtotal}, ${t.discount}, ${t.total}, ${coupon?.id ?? null}, ${sha256(access)}, now()) returning id, number`;
+    const [order] = await tx`insert into orders (user_id, email, name, country, currency, subtotal, discount, total, coupon_id, cart_id, access_token_hash, terms_accepted_at)
+      values (${i.userId}, ${i.email}, ${i.name}, ${i.country}, ${currency}, ${t.subtotal}, ${t.discount}, ${t.total}, ${coupon?.id ?? null}, ${i.cartId}, ${sha256(access)}, now()) returning id, number`;
     for (const l of lines) await tx`insert into order_items (order_id, product_id, variant_id, name, unit_amount)
       values (${order.id}, ${l.productId}, ${l.variantId}, ${l.name}, ${l.prices[currency]!.amount})`;
     if (!provider) { await fulfil(tx, order.id); return { order, reference: null }; }
     const reference = `${order.number}-${token(8).replace(/[^a-zA-Z0-9]/g, '')}`;
     await tx`insert into payments (order_id, provider, reference, currency, amount) values (${order.id}, ${provider.id}, ${reference}, ${currency}, ${t.total})`;
     return { order, reference };
-  }).catch((e) => { if (e instanceof CouponTaken) return null; throw e; });
-  if (!made) return { error: 'Your discount code has just been used up. Remove it to continue.' };
+  }).catch((e) => { if (e instanceof CouponTaken || e instanceof CouponHeld) return e; throw e; });
+  if (made instanceof CouponHeld) return { error: 'You already started an order with this code. Finish that payment, or wait an hour and try again.' };
+  if (made instanceof CouponTaken) return { error: 'Your discount code has just been used up. Remove it to continue.' };
   const { order, reference } = made;
   const back = `${env.siteUrl}/checkout/complete/?order=${order.id}&key=${access}`;
   if (!provider) {
@@ -51,7 +77,9 @@ export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
     return { redirect: back };
   }
   try {
-    return { redirect: await provider.initialize({ reference: reference!, amount: t.total, currency, email: i.email, name: i.name, returnUrl: back, orderNumber: order.number }) };
+    const url = await provider.initialize({ reference: reference!, amount: t.total, currency, email: i.email, name: i.name, returnUrl: back, orderNumber: order.number });
+    await asSystem((tx) => tx`update payments set checkout_url = ${url} where reference = ${reference!}`);
+    return { redirect: url };
   } catch (e) {
     await asSystem(async (tx) => {
       await tx`update payments set status = 'failed', failure_reason = ${String(e).slice(0, 300)} where reference = ${reference!}`;
@@ -66,15 +94,15 @@ export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
  * Finds out from the provider what happened to a payment and applies it once. Called by the webhook, by the
  * customer's return page and by the scheduled job; whichever arrives first does the work, the others change nothing.
  */
-export async function settle(reference: string): Promise<'succeeded' | 'failed' | 'pending' | 'unknown'> {
+export async function settle(reference: string): Promise<'succeeded' | 'failed' | 'review' | 'pending' | 'unpaid' | 'unknown'> {
   const [pay] = await asSystem((tx) => tx`select provider, status, failure_reason from payments where reference = ${reference}`);
   if (!pay) return 'unknown';
   if (pay.status === 'succeeded' || pay.status === 'refunded') return 'succeeded';
-  if (/^(mismatch|duplicate)/.test(pay.failure_reason ?? '')) return 'failed'; // a person is already looking at this one
+  if (/^(mismatch|duplicate)/.test(pay.failure_reason ?? '')) return 'review'; // a person is already looking at this one
   const provider = providerById(pay.provider);
   if (!provider?.configured()) return 'pending';
   const v = await provider.verify(reference);
-  if (v.status === 'pending') return 'pending';
+  if (v.status === 'pending' || v.status === 'unpaid') return v.status;
   const result = await asSystem(async (tx) => {
     const [p] = await tx`select p.*, o.status as order_status, o.email, o.number, o.name from payments p join orders o on o.id = p.order_id where p.reference = ${reference} for update`;
     if (p.status === 'succeeded') return 'succeeded' as const;
@@ -91,7 +119,9 @@ export async function settle(reference: string): Promise<'succeeded' | 'failed' 
     if (problem) {
       await tx`update payments set status = 'failed', failure_reason = ${problem}, provider_transaction_id = ${v.transactionId}, raw = ${tx.json(v.raw as never)} where id = ${p.id}`;
       await tx`insert into audit_logs (action, entity, entity_id, detail) values ('payment.needs_review', 'order', ${p.order_id}, ${tx.json({ reference, problem })})`;
-      return 'failed' as const;
+      await flag(tx, p.order_id, problem.startsWith('mismatch') ? 'Wrong amount paid' : 'Paid twice for one order', problem, reference);
+      await queue(tx, 'payment_review', p.email, { name: p.name, number: p.number });
+      return 'review' as const;
     }
     await tx`update payments set status = 'succeeded', failure_reason = null, provider_transaction_id = ${v.transactionId}, raw = ${tx.json(v.raw as never)} where id = ${p.id}`;
     await tx`update orders set status = 'paid', paid_at = now() where id = ${p.order_id}`;
@@ -109,6 +139,8 @@ export async function fulfil(tx: Tx, orderId: string) {
   if (!o) return;
   const items = await tx`select product_id from order_items where order_id = ${orderId}
     union select b.product_id from order_items i join bundle_items b on b.bundle_id = i.product_id where i.order_id = ${orderId}`;
+  const had = o.total > 0 ? await tx`select distinct p.name from entitlements e join products p on p.id = e.product_id join order_items i on i.product_id = e.product_id and i.order_id = ${orderId} and i.unit_amount > 0 where e.email = ${o.email} and e.revoked_at is null and e.source = 'purchase'` : [];
+  if (had.length) await flag(tx, orderId, 'Bought again', `${o.email} already owned ${had.map((h) => h.name).join(' and ')}. Offer a refund.`, orderId);
   const [owner] = o.user_id ? [{ id: o.user_id }] : await tx`select id from profiles where email = ${o.email} and email_verified_at is not null`;
   for (const it of items) await tx`insert into entitlements (order_id, user_id, email, product_id, source)
     values (${orderId}, ${owner?.id ?? null}, ${o.email}, ${it.product_id}, ${o.total === 0 ? 'free' : 'purchase'})
@@ -161,4 +193,13 @@ export async function markRefunded(orderId: string) {
     await queue(tx, 'refund', o.email, { name: o.name, number: o.number, amount: money(o.total, o.currency) });
   });
   await flushEmails();
+}
+
+/** A bank has been asked to take the money back, or has decided. Access stays until the money has really gone. */
+export async function dispute(e: { eventKey: string; reference: string | null; kind: string; amount?: number; note?: string }) {
+  const [pay] = e.reference ? await asSystem((tx) => tx`select order_id, amount from payments where reference = ${e.reference}`) : [];
+  const closed = e.kind === 'dispute_closed', lost = closed && e.note === 'merchant-accepted';
+  await asSystem((tx) => flag(tx, pay?.order_id ?? null, closed ? 'Dispute closed' : 'Payment disputed', closed ? `Result: ${e.note || 'not given'}.${lost ? ' The customer is refunded.' : ''}` : `The customer has asked their bank for the money back${e.note ? ` (${e.note})` : ''}. Answer in the Paystack dashboard within 16 hours, or Paystack accepts it for you and refunds them.${pay ? '' : ` We could not match it to an order. Reference: ${e.reference ?? 'none'}.`}`, e.kind === 'dispute' ? (e.reference ?? e.eventKey) : e.eventKey));
+  if (lost && pay && (e.amount ?? 0) >= pay.amount) await markRefunded(pay.order_id); else await flushEmails();
+  return pay ? 'staff told' : 'staff told: no matching order';
 }

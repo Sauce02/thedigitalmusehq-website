@@ -12,5 +12,5 @@ export function Mark({ size = 30 }: { size?: number }) {
   );
 }
 export const Wordmark = () => (
-  <span className="flex items-center gap-2.5"><Mark /><span className="font-display text-[1.45rem] leading-none tracking-tight whitespace-nowrap"><i>The</i> Digital Muse</span></span>
+  <span className="flex items-center gap-2 min-[381px]:gap-2.5"><Mark /><span className="font-display text-[1.3rem] min-[381px]:text-[1.45rem] leading-none tracking-tight whitespace-nowrap"><i>The</i> Digital Muse</span></span>
 );

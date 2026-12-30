@@ -1,14 +1,14 @@
+import { isUuid } from '@/lib/uuid';
 import { getUser } from '@/lib/auth';
 import { asSystem } from '@/lib/db';
 import { checkDownload } from '@/lib/orders';
 import { ipHash } from '@/lib/request';
 import { storage } from '@/lib/storage';
-const UUID = /^[0-9a-f-]{36}$/;
 /** Two ways in: a signed link from an order email, or being signed in as the owner. Either way the entitlement must still stand. */
 export async function GET(req: Request) {
   const u = new URL(req.url), e = u.searchParams.get('e') ?? '', f = u.searchParams.get('f') ?? '', x = Number(u.searchParams.get('x')), s = u.searchParams.get('s') ?? '';
   const no = (t: string, status: number) => new Response(t, { status, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
-  if (!UUID.test(e) || !UUID.test(f)) return no('This download link is not complete.', 404);
+  if (!isUuid(e) || !isUuid(f)) return no('This download link is not complete.', 404);
   const signed = !!s && checkDownload(e, f, x, s), user = signed ? null : await getUser();
   if (!signed && !user) return s ? no('This link has expired. Sign in to your library to download again.', 410) : Response.redirect(new URL('/sign-in/?next=/account/library/', req.url), 303);
   const file = await asSystem(async (tx) => {

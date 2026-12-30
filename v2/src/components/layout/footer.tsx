@@ -13,7 +13,7 @@ export async function Footer() {
     { t: 'Help', l: [['/help/', 'Help'], ['/faq/', 'Common questions'], ['/contact/', 'Contact'], ['/account/orders/', 'Your orders'], ['/refund-policy/', 'Refunds'], ['/terms/', 'Terms'], ['/privacy/', 'Privacy'], ['/cookies/', 'Cookies']] },
   ];
   return (
-    <footer className="bg-[#141119] text-ivory overflow-clip" data-theme="dark">
+    <footer className="bg-[#19283d] text-ivory overflow-clip" data-theme="dark">
       <div className="wrap pt-20 pb-8">
         <div className="grid gap-14 lg:grid-cols-[1.25fr_1.75fr]">
           <div>{s.newsletter && <><h2 className="!text-[clamp(2rem,3.4vw,3rem)]">New work, now and then.</h2><p className="mt-4 mb-6 max-w-[38ch] text-muted">Free resources, new products and the best of the Journal, by email. Leave whenever you like.</p><Newsletter source="footer" /></>}</div>

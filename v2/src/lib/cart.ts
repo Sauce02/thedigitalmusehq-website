@@ -1,18 +1,19 @@
+import { isUuid } from '@/lib/uuid';
 import 'server-only';
 import { cache } from 'react';
 import { cookies } from 'next/headers';
 import { asSystem, sql } from './db';
 import { env } from './env';
+import type { Links } from './stores';
 import { commonCurrency, type Currency, type Prices } from './money';
 import { visitorCurrency } from './request';
 
 const COOKIE = 'muse_cart';
-const UUID = /^[0-9a-f-]{36}$/;
-export type Line = { variantId: string; productId: string; slug: string; name: string; short: string; cover: { small?: string; alt?: string }; prices: Prices; external: { url?: string; provider?: string } };
+export type Line = { variantId: string; productId: string; slug: string; name: string; short: string; cover: { small?: string; alt?: string }; prices: Prices; external: Links };
 export type Coupon = { id: string; code: string; percentOff: number | null; amountOff: number | null; amountCurrency: Currency | null; productId: string | null };
 export type Cart = { id: string | null; lines: Line[]; currency: Currency | null; subtotal: number; discount: number; total: number; coupon: Coupon | null; couponProblem: string | null };
 
-export const cartId = async () => { const v = (await cookies()).get(COOKIE)?.value; return v && UUID.test(v) ? v : null; };
+export const cartId = async () => { const v = (await cookies()).get(COOKIE)?.value; return v && isUuid(v) ? v : null; };
 export async function cartLines(id: string): Promise<Line[]> {
   return (await sql`select v.id as "variantId", p.id as "productId", p.slug, p.name, p.short, p.cover, p.external_checkout as external,
     coalesce((select jsonb_object_agg(currency, jsonb_build_object('amount', amount, 'compareAt', compare_at)) from variant_prices where variant_id = v.id), '{}') as prices

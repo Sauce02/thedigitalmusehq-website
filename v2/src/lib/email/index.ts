@@ -9,15 +9,15 @@ export async function queue(tx: Tx, name: TemplateName, to: string, vars: Record
   const { html, text } = render(e, 'The Digital Muse, Lagos, Nigeria. Questions? Reply to this email.');
   await tx`insert into email_outbox (template, to_email, subject, html, body_text) values (${name}, ${to}, ${e.subject}, ${html}, ${text})`;
 }
-/** Sends what is waiting. With no email key the messages are kept and marked held; nothing pretends to have been sent. */
+/** Tries again after 5, 10, 20 minutes and so on up to every 6 hours, for about three and a half days. Sends what is waiting. With no email key the messages are kept and marked held; nothing pretends to have been sent. */
 export async function flushEmails(limit = 20): Promise<{ sent: number; failed: number; held: number }> {
   const out = { sent: 0, failed: 0, held: 0 };
   if (!env.resendKey) {
     const r = await asSystem((tx) => tx`update email_outbox set status = 'held' where status = 'queued'`);
     return { ...out, held: r.count };
   }
-  const due = await asSystem((tx) => tx`update email_outbox set attempts = attempts + 1, status = 'failed', error = 'sending' where id in (
-    select id from email_outbox where status in ('queued','held') or (status = 'failed' and attempts < 5 and (error <> 'sending' or created_at < now() - interval '5 minutes'))
+  const due = await asSystem((tx) => tx`update email_outbox set attempts = attempts + 1, status = 'failed', error = 'sending', next_at = now() + least(5 * power(2, attempts), 360) * interval '1 minute' where id in (
+    select id from email_outbox where status in ('queued','held') or (status = 'failed' and attempts < 20 and next_at <= now())
     order by created_at limit ${limit} for update skip locked) returning id, to_email, subject, html, body_text`);
   for (const m of due) {
     let ok = false, detail = '', pid = '';

@@ -8,6 +8,7 @@ import { checkout } from '@/lib/orders';
 import { asSystem, asUser, sql } from '@/lib/db';
 import { getUser, requireUser } from '@/lib/auth';
 import { allow, clientIp, country, visitorCurrency } from '@/lib/request';
+import { ownCheckout } from '@/lib/selling';
 import { isCurrency } from '@/lib/money';
 import { env } from '@/lib/env';
 import { token } from '@/lib/crypto';
@@ -26,9 +27,10 @@ export async function setCurrency(_: State, f: FormData): Promise<State> {
 export async function addToCart(_: State, f: FormData): Promise<State> {
   const id = uuid.safeParse(f.get('variant'));
   if (!id.success) return { error: 'This product cannot be added.' };
-  const [v] = await sql`select p.kind, exists (select 1 from variant_prices where variant_id = v.id) as priced, can_deliver(p.id) as ready from product_variants v join products p on p.id = v.product_id
+  const [v] = await sql`select p.kind, exists (select 1 from variant_prices where variant_id = v.id) as priced, not exists (select 1 from variant_prices where variant_id = v.id and amount > 0) as free, can_deliver(p.id) as ready from product_variants v join products p on p.id = v.product_id
     where v.id = ${id.data} and v.active and p.status = 'live'`;
   if (!v?.priced || !v.ready) return { error: 'This product is not on sale yet.' };
+  if (!v.free && !(await ownCheckout())) return { error: 'This one is sold on our other stores. Reload the page to see the links.' };
   const cart = await ensureCart((await getUser())?.id ?? null);
   await sql`insert into cart_items (cart_id, variant_id) values (${cart}, ${id.data}) on conflict do nothing`;
   if (f.get('go') === 'checkout') redirect('/checkout/');

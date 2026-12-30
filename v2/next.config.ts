@@ -9,7 +9,7 @@ const csp = [
   "connect-src 'self'",
   "frame-ancestors 'none'",
   "object-src 'none'",
-  "base-uri 'self'",
+  "base-uri 'none'",
   "form-action 'self' https://checkout.paystack.com https://checkout.flutterwave.com",
 ].join('; ');
 

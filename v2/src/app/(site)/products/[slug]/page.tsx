@@ -15,7 +15,8 @@ import { getCart } from '@/lib/cart';
 import { env } from '@/lib/env';
 import { money, pick } from '@/lib/money';
 import type { Currency } from '@/lib/money';
-import { canPayHere, payableCurrency, payHere } from '@/lib/selling';
+import { canPayHere, ownCheckout, payableCurrency, payHere } from '@/lib/selling';
+import { storeLinks } from '@/lib/stores';
 import { visitorCurrency } from '@/lib/request';
 import { isSaved, owns } from '@/lib/viewer';
 import { date } from '@/lib/journal';
@@ -31,9 +32,10 @@ export default async function ProductPage(props: P) {
   const p = await get(props);
   const [cur, cart, saved, mine, more, reviews, inside, ready] = await Promise.all([visitorCurrency(), getCart(), isSaved('product', p.id), owns(p.id), recommended(p), productReviews(p.id), p.kind === 'bundle' ? bundleItems(p.id) : [], canDeliver(p.id)]);
   const price = pick(p.prices, cur), free = price?.amount === 0;
+  const own = await ownCheckout(), links = storeLinks(p.external);
   const naira = await payableCurrency(Object.keys(p.prices) as Currency[]);
-  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : ready && free ? 'free' : ready && (await payHere(price.currency)).length ? 'cart' : ready && naira ? 'switch' : p.external.url ? 'external' : (await canPayHere(price.currency)) ? 'closed' : 'abroad';
-  const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} payIn={naira} />;
+  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : ready && free ? 'free' : ready && (await payHere(price.currency)).length ? 'cart' : ready && naira ? 'switch' : links.length ? 'external' : !own || (await canPayHere(price.currency)) ? 'closed' : 'abroad';
+  const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} payIn={naira} cart={own} />;
   const url = `${env.siteUrl}/products/${p.slug}/`, facts = [p.format.pages && [`${p.format.pages}`, 'pages'], p.format.files && [`${p.format.files}`, p.format.files === 1 ? 'editable file' : 'editable files']].filter(Boolean) as [string, string][];
   return (
     <>
@@ -64,7 +66,7 @@ export default async function ProductPage(props: P) {
       {p.faqs.length > 0 && <section className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]"><h2>Before you buy</h2><div>{p.faqs.map((f) => <details key={f.q} className="group border-b"><summary className="flex min-h-14 items-center justify-between gap-6 py-4 text-lg font-[560] list-none [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span></summary><p className="max-w-[62ch] pb-6 text-muted">{f.a}</p></details>)}</div></section>}
       {mode === 'soon' || mode === 'closed' ? <section className="wrap pt-24"><div className="stage-1 grid gap-8 p-7 sm:p-12 lg:grid-cols-2"><h2>Hear when it opens</h2><Newsletter source={`product:${p.slug}`} /></div></section> : null}
       <section className="wrap py-24 lg:py-32"><h2>Goes well with</h2><ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{more.map((x) => <li key={x.id}><ProductCard p={x} currency={cur} /></li>)}</ul></section>
-      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && <StickyBuy><div className="wrap flex items-center justify-between gap-4 py-3"><span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>{mode === 'external' ? <a href={p.external.url} className="btn btn-sm">Buy on {p.external.provider}</a> : <a href="#buy" className="btn btn-sm">{free ? 'Get it free' : 'Buy now'}</a>}</div></StickyBuy>}
+      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && <StickyBuy><div className="wrap flex items-center justify-between gap-4 py-3"><span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>{mode === 'external' && links.length === 1 ? <a href={links[0].url} className="btn btn-sm">Buy on {links[0].store}</a> : <a href="#buy" className="btn btn-sm">{free ? 'Get it free' : 'Buy now'}</a>}</div></StickyBuy>}
     </>
   );
 }

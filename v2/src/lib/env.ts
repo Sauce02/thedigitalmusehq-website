@@ -9,6 +9,7 @@ export const env = {
     return s;
   },
   get paystackKey() { return v('PAYSTACK_SECRET_KEY'); },
+  get paystackWebhookSecret() { return v('PAYSTACK_WEBHOOK_SECRET'); },
   get paystackUrl() { return v('PAYSTACK_BASE_URL') ?? 'https://api.paystack.co'; },
   get flutterwaveKey() { return v('FLUTTERWAVE_SECRET_KEY'); },
   get flutterwaveHash() { return v('FLUTTERWAVE_WEBHOOK_HASH'); },

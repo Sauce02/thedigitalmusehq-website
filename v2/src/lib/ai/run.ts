@@ -39,6 +39,9 @@ export async function start(userId: string, tool: string, model: string, chars: 
     if (!t?.enabled) return { error: 'This tool is switched off at the moment.', status: 503 };
     const [m] = await tx`select coalesce(sum(cost_microusd), 0)::bigint as spent from ai_usage where created_at >= date_trunc('month', now())`;
     if (Number(m.spent) + reserve > s.ai.monthlyBudgetUsd * 1e6) return { error: `${AI.name} has reached its limit for this month. It opens again on the 1st.`, status: 503 };
+    // Nobody can use up what everybody shares: one person gets a tenth of the month's budget, and never less than three long answers.
+    const [mine] = await tx`select coalesce(sum(cost_microusd), 0)::bigint as spent from ai_usage where user_id = ${userId} and created_at >= date_trunc('month', now())`;
+    if (Number(mine.spent) + reserve > Math.max(s.ai.monthlyBudgetUsd * 1e5, reserve * 3)) return { error: 'You have used your share of this month’s answers. It starts again on the 1st.', status: 429 };
     const [d] = await tx`select count(*)::int as n from ai_usage where user_id = ${userId} and tool = ${tool} and created_at >= date_trunc('day', now()) and outcome <> 'error'`;
     if (d.n >= t.daily_limit) return { error: `You have used today’s ${t.daily_limit} messages for this tool. The count starts again at midnight UTC.`, status: 429 };
     const [r] = await tx`insert into ai_usage (user_id, session_id, tool, model, cost_microusd) values (${userId}, ${sessionId}, ${tool}, ${model}, ${reserve}) returning id`;
@@ -48,15 +51,15 @@ export async function start(userId: string, tool: string, model: string, chars: 
 /** Streams one answer as lines of JSON: {t} text, then {done, html, session} or {error}. */
 export function answer(o: { userId: string; tool: string; messages: Msg[]; usageId: string; model: string; save: boolean; sessionId: string | null; signal: AbortSignal }): ReadableStream {
   const enc = new TextEncoder(), client = new Anthropic({ apiKey: env.aiKey, authToken: null, baseURL: env.aiUrl ?? 'https://api.anthropic.com', maxRetries: 1, timeout: 120_000 });
-  const finish = (outcome: string, cost: number | null, u?: any, model?: string) => asSystem((tx) => tx`update ai_usage set outcome = ${outcome}, model = ${model ?? o.model}, cost_microusd = coalesce(${cost}, cost_microusd), input_tokens = ${u?.input_tokens ?? 0}, output_tokens = ${u?.output_tokens ?? 0}, cache_read_tokens = ${u?.cache_read_input_tokens ?? 0}, cache_write_tokens = ${u?.cache_creation_input_tokens ?? 0} where id = ${o.usageId}`);
+  const finish = (outcome: string, cost: number | null, u?: any, model?: string) => asSystem((tx) => tx`update ai_usage set outcome = ${outcome}, model = ${model ?? o.model}, cost_microusd = case when ${outcome} in ('stopped', 'interrupted') then least(coalesce(${cost}, cost_microusd), cost_microusd) else coalesce(${cost}, cost_microusd) end, input_tokens = ${u?.input_tokens ?? 0}, output_tokens = ${u?.output_tokens ?? 0}, cache_read_tokens = ${u?.cache_read_input_tokens ?? 0}, cache_write_tokens = ${u?.cache_creation_input_tokens ?? 0} where id = ${o.usageId}`);
   return new ReadableStream({ async start(c) {
     const say = (x: object) => { try { c.enqueue(enc.encode(JSON.stringify(x) + '\n')); } catch { /* the reader left */ } };
-    let began = false;
+    let began = false, seen = 0, asked = 0, usage: { input_tokens: number } | null = null;
     try {
       const [cfg] = await asSystem((tx) => tx`select extra_instructions from ai_tools where slug = ${o.tool}`), haiku = o.model.includes('haiku');
       const stream = client.beta.messages.stream({ model: o.model, max_tokens: MAX_OUT, output_config: { effort: 'low' }, cache_control: { type: 'ephemeral' }, system: systemFor(o.tool, cfg?.extra_instructions ?? ''), messages: o.messages,
         ...(haiku ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }) }, { signal: o.signal });
-      stream.on('text', (t) => { began = true; say({ t }); });
+      asked = Date.now(); stream.on('streamEvent', (e) => { if (e.type === 'message_start') usage = e.message.usage; }); stream.on('text', (t) => { began = true; seen += t.length; say({ t }); });
       const m = await stream.finalMessage(), cost = costOf(m.model, m.usage), text = m.content.map((b) => (b.type === 'text' ? b.text : '')).join('').trim();
       if (m.stop_reason === 'refusal') { await finish('refused', cost, m.usage, m.model); return say({ error: 'This tool cannot help with that request. Try asking in a different way.' }); }
       if (!text) { await finish('empty', cost, m.usage, m.model); return say({ error: 'No answer came back. Try again.' }); }
@@ -74,7 +77,10 @@ export function answer(o: { userId: string; tool: string; messages: Msg[]; usage
     } catch (e) {
       // Nothing came back at all: do not charge the budget or the person's allowance. Otherwise keep the amount set aside.
       const refused = e instanceof Anthropic.APIError && !!e.status && !began;
-      await finish(refused ? 'error' : o.signal.aborted ? 'stopped' : 'interrupted', refused ? 0 : null).catch(() => {});
+      // For an answer that was stopped: the input it reported, plus the most it could have written in the time it had. Never more than was set aside.
+      const p = PRICES[o.model], chars = o.messages.reduce((n, m) => n + m.content.length, 0), input = usage ? (costOf(o.model, { ...(usage as any), output_tokens: 0 }) ?? 0) : ((chars + 6000) / 2) * p[3];
+      const partly = asked && p ? Math.ceil(input + Math.min(MAX_OUT, Math.max(seen / 2, ((Date.now() - asked) / 1000) * 150)) * p[1]) : null;
+      await finish(refused ? 'error' : o.signal.aborted ? 'stopped' : 'interrupted', refused ? 0 : partly).catch(() => {});
       if (!o.signal.aborted) console.error('ai', o.tool, e instanceof Error ? e.message : e);
       say({ error: e instanceof Anthropic.RateLimitError || (e instanceof Anthropic.APIError && e.status === 529) ? `${AI.name} is busy. Wait a minute and try again.` : 'The answer did not come through. Try again.' });
     } finally { try { c.close(); } catch { /* already closed */ } }
