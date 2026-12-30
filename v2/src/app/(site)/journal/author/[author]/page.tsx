@@ -11,7 +11,9 @@ export async function generateMetadata(p: P) {
   const [a] = await get(p);
   return {
     title: `Articles by ${a.author}`,
-    description: a.authorBio,
+    description:
+      a.authorBio ||
+      `Every Journal article by ${a.author}: practical, sourced writing about remote work and careers.`,
     alternates: { canonical: `/journal/author/${a.authorSlug}/` },
   };
 }

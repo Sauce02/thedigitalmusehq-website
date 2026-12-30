@@ -57,7 +57,7 @@ node scripts/check-live.cjs http://localhost:4200 new
 - Every push to `main`, including a save in the editor at `/admin/`, builds this and publishes it (`.github/workflows/deploy.yml`). A missing page or a broken link stops the job and leaves the live site as it was.
 - The editor changes `db/seed/products`, `db/seed/articles` and `db/seed/settings.json`.
 - Its own script, redirects, headers, free files and editor page are in `plain/`.
-- **Going back:** Actions, "Deploy to Cloudflare Pages", Run workflow, choose `old`. Revert the merge too, or the next push publishes 2.0 again.
+- **Going back:** Actions, "Deploy to Cloudflare Pages", Run workflow, choose `old`. Revert the merge too, or the next push publishes 2.0 again. The old site has its own copies of the products and articles, so anything edited in `/admin/` after the switch does not appear on it.
 - A push to `claude/project-thread-n3r419` publishes a test copy at `v2-test.thedigitalmusehq-website.pages.dev` and rehearses going back there.
 
 ## Deploy the full application

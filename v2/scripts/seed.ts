@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import postgres from 'postgres';
 import { parse } from 'yaml';
+import { isStoreLink, STORES, type Store } from '../src/lib/stores';
 const url = process.env.MIGRATE_DATABASE_URL;
 if (!url) throw new Error('MIGRATE_DATABASE_URL is not set');
 const sql = postgres(url, { max: 1 });
@@ -62,10 +63,17 @@ await sql.begin(async (tx) => {
       'remote-work-playbook-2027/working-files/RWP27_L4_Career-Readiness-Self-Check_v1.0.xlsx',
   };
   const addProduct = async (slug: string, p: any, kind = 'download') => {
+    // A mistyped or foreign Buy link stops the build, so the live site keeps the last good version.
+    const store: Store = p.checkout?.provider?.trim() || 'Selar',
+      buy = p.checkout?.url?.trim();
+    if (buy && !(store in STORES && isStoreLink(store, buy)))
+      throw new Error(
+        `${slug}: the checkout link must be an https link on ${Object.values(STORES).flat().join(' or ')}, and its provider Selar or Nestuge`,
+      );
     const [row] =
       await tx`insert into products (slug, name, kind, category_id, status, featured, position, tagline, short, overview, benefits, for_who, not_for, included, faqs, previews, format, cover, external_checkout, seo_title, seo_description, published_at)
       values (${slug}, ${p.name}, ${kind}, ${cat[p.collection]}, ${p.status}, ${!!p.featured}, ${p.order}, ${p.tagline ?? ''}, ${p.short}, ${j(p.overview ?? [])}, ${j(p.benefits ?? [])}, ${j(p.forWho ?? [])}, ${j(p.notFor ?? [])},
-        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j(p.previews ?? [])}, ${j(p.format ?? {})}, ${j(p.cover ?? {})}, ${j(p.checkout?.url ? { [p.checkout.provider || 'Selar']: p.checkout.url } : {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
+        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j(p.previews ?? [])}, ${j(p.format ?? {})}, ${j(p.cover ?? {})}, ${j(buy ? { [store]: buy } : {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
       on conflict (slug) do nothing returning id`;
     if (!row) return;
     const [v] = await tx`insert into product_variants (product_id) values (${row.id}) returning id`;

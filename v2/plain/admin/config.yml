@@ -107,13 +107,17 @@ collections:
         widget: object
         hint: 'Paste the Selar product link. While it is empty, the page says Not on sale yet and shows no price.'
         fields:
-          - { label: Provider, name: provider, widget: string, default: Selar }
+          - { label: Provider, name: provider, widget: select, options: [Selar, Nestuge], default: Selar }
           - {
               label: Checkout link,
               name: url,
               widget: string,
               required: false,
-              pattern: ['^$|^https://', 'Must start with https://'],
+              pattern:
+                [
+                  '^$|^https://([a-z0-9-]+\.)*(selar\.com|selar\.co|nestuge\.com)/',
+                  'Must be a full https:// link from Selar or Nestuge',
+                ],
             }
       - { label: Tagline, name: tagline, widget: string }
       - { label: Short description (cards), name: short, widget: text }
