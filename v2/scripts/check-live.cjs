@@ -10,7 +10,9 @@ const OLD =
 /resources/category/professional-development/ /resources/category/remote-work/
 /resources/remote-work-in-2027-what-the-numbers-say/ /resources/six-ways-to-earn-remotely/
 /resources/ten-red-flags-of-a-remote-job-scam/ /search/ /shop/ /shop/ai-productivity/ /shop/business-entrepreneurship/
-/shop/career-remote-work/ /shop/digital-skills/ /shop/templates-workbooks/ /sitemap-index.xml /terms/`.split(/\s+/);
+/shop/career-remote-work/ /shop/digital-skills/ /shop/templates-workbooks/ /sitemap-index.xml /terms/`.split(
+    /\s+/,
+  );
 const bad = [],
   is = (ok, what) => ok || bad.push(what),
   get = (p, o) => fetch(site + p, o);
