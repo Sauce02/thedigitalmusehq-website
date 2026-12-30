@@ -15,8 +15,10 @@ export function Buy({
   payIn,
   cart,
   me,
+  guide,
 }: {
   me?: string;
+  /** The price shown is not in naira. */ guide?: boolean;
   mode: BuyMode;
   variant: string | null;
   inCart: boolean;
@@ -72,6 +74,11 @@ export function Buy({
             .map((l) => l.store)
             .join(' or ')}
           , and the download link comes by email from there.
+          {/* The stores convert to other currencies themselves, so their total can differ from ours. */}
+          {guide &&
+            ` The price here is a guide: ${storeLinks(external)
+              .map((l) => l.store)
+              .join(' or ')} shows the exact amount in your currency before you pay.`}
         </p>
       </div>
     );

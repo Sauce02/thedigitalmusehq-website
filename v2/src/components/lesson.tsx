@@ -1,7 +1,8 @@
 'use client';
-import { useActionState, useEffect, useRef } from 'react';
-import { checkQuiz, completeLesson, enrol, saveNotes } from '@/app/actions/learn';
-import { ActionForm, Field, Submit } from './form';
+import { useEffect } from 'react';
+import { checkQuiz, completeLesson, enrol, saveNotes, type QuizState } from '@/app/actions/learn';
+import { ActionForm, Field, Lost, Submit } from './form';
+import { useKeptForm } from './kept-form';
 export function Quiz({
   lesson,
   questions,
@@ -9,15 +10,15 @@ export function Quiz({
   lesson: string;
   questions: { q: string; options: string[] }[];
 }) {
-  const [s, run] = useActionState(checkQuiz, {}),
-    ref = useRef<HTMLFormElement>(null),
+  const { state: s, run, ref, note, lost } = useKeptForm<QuizState>(checkQuiz, {}),
     miss = s.error ? (s.picked?.indexOf(-1) ?? -1) : -1;
   useEffect(() => {
+    if (lost) return;
     (
       ref.current?.querySelector<HTMLElement>('[data-score]') ??
       (miss >= 0 ? ref.current?.querySelector<HTMLElement>(`[name=q${miss}]`) : null)
     )?.focus();
-  }, [s, miss]);
+  }, [s, miss, lost, ref]);
   return (
     <form ref={ref} action={run} key={`${s.score ?? 'open'}${s.picked ?? ''}`} className="grid gap-10">
       {s.score !== undefined && (
@@ -65,7 +66,8 @@ export function Quiz({
           </fieldset>
         );
       })}
-      {s.error && miss < 0 && (
+      <Lost lost={lost} note={note} />
+      {s.error && miss < 0 && !lost && (
         <p role="alert" className="note note-bad">
           {s.error}
         </p>

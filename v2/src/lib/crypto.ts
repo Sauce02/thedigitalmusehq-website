@@ -12,7 +12,22 @@ export function safeEqual(a: string, b: string) {
 const N = 32768,
   r = 8,
   p = 3;
-const derive = (pw: string, salt: Buffer, n = N, rr = r, pp = p) =>
+/** Each hash needs 32 MB and a Worker has 128 MB, so only two run at once and the rest wait their turn. */
+let running = 0;
+const waiting: (() => void)[] = [];
+async function inTurn<T>(work: () => Promise<T>) {
+  if (running >= 2) await new Promise<void>((go) => waiting.push(go));
+  else running++;
+  try {
+    return await work();
+  } finally {
+    const next = waiting.shift();
+    if (next) next();
+    else running--;
+  }
+}
+const derive = (pw: string, salt: Buffer, n = N, rr = r, pp = p) => inTurn(() => hash(pw, salt, n, rr, pp));
+const hash = (pw: string, salt: Buffer, n: number, rr: number, pp: number) =>
   new Promise<Buffer>((ok, no) =>
     scrypt(pw.normalize('NFKC'), salt, 32, { N: n, r: rr, p: pp, maxmem: 128 * 1024 * 1024 }, (e, k) =>
       e ? no(e) : ok(k),

@@ -1,10 +1,11 @@
 'use client';
-import { useActionState, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
 import { setCurrency } from '@/app/actions/shop';
 import { Icon } from '../icons';
+import { useKeptForm } from '../kept-form';
 import type { NavItem } from '@/lib/site';
 
 export function ThemeToggle() {
@@ -38,8 +39,7 @@ export function CurrencyPicker({
   options: { code: string; name: string }[];
   id: string;
 }) {
-  const [, run] = useActionState(setCurrency, {});
-  const ref = useRef<HTMLFormElement>(null);
+  const { run, ref, lost } = useKeptForm(setCurrency, {});
   return (
     <form ref={ref} action={run}>
       <label htmlFor={id} className="sr-only">
@@ -59,6 +59,11 @@ export function CurrencyPicker({
           </option>
         ))}
       </select>
+      {lost && (
+        <span role="alert" className="sr-only">
+          The currency was not changed. Check your connection.
+        </span>
+      )}
       <noscript>
         <button>Set</button>
       </noscript>

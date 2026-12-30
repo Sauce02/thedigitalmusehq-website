@@ -3,7 +3,15 @@ import { ImageResponse } from 'next/og';
 import { categories, product } from '@/lib/catalog';
 import { article } from '@/lib/journal';
 import { course } from '@/lib/learning';
+import { allow, clientIp } from '@/lib/request';
 import { FONTS } from '@/lib/share-fonts';
+const GROUND: Record<string, string> = { lavender: '#b8a6d9', champagne: '#d7c6a6', sage: '#a7b8b0' };
+/** Finished pictures, so asking again does not draw again. The words are in the key, so an edit makes a new picture. */
+const drawn = new Map<string, ArrayBuffer>();
+const png = (b: ArrayBuffer) =>
+  new Response(b, {
+    headers: { 'content-type': 'image/png', 'cache-control': 'public, max-age=86400, s-maxage=604800' },
+  });
 const INK = '#19283d',
   IVORY = '#f7f5f0',
   STAGE: Record<string, string> = {
@@ -70,7 +78,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
     if (p) {
       title = p.name;
       line = p.short;
-      bg = STAGE[p.categorySlug] ?? '#ebe7dd';
+      bg = GROUND[p.cover.ground ?? ''] ?? STAGE[p.categorySlug] ?? '#ebe7dd';
       art = await cover(p.cover.small ?? p.cover.src);
     }
   } else if (kind === 'learn') {
@@ -89,9 +97,15 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
     }
   }
   if (!title) return new Response('Not found', { status: 404 });
+  const key = [title, line, bg, art?.length].join('|'),
+    had = drawn.get(key);
+  if (had) return png(had);
+  // Drawing takes about 70 ms of work, so one place cannot ask for it without end.
+  if (!(await allow('share', await clientIp(), 60, 600)))
+    return new Response('Too many requests', { status: 429, headers: { 'retry-after': '600' } });
   const long = title.length > 44,
     size = art ? (long ? 58 : 72) : long ? 80 : 104;
-  return new ImageResponse(
+  const made = new ImageResponse(
     <div
       style={{
         width: '100%',
@@ -151,7 +165,10 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
         { name: 'UI', data: font('ui') },
         { name: 'Ext', data: font('ext') },
       ],
-      headers: { 'cache-control': 'public, max-age=86400, s-maxage=604800' },
     },
   );
+  const bytes = await made.arrayBuffer();
+  if (drawn.size >= 40) drawn.delete(drawn.keys().next().value!);
+  drawn.set(key, bytes);
+  return png(bytes);
 }

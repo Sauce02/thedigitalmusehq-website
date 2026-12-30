@@ -12,8 +12,14 @@
   // Private product files and uploaded pictures. The bucket must have no public access.
   "r2_buckets": [{ "binding": "FILES", "bucket_name": "digital-muse-files" }],
   // Turn query caching OFF on this Hyperdrive: `npx wrangler hyperdrive create digital-muse --connection-string=... --caching-disabled`
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID", "localConnectionString": "postgres://muse_app:app@localhost:5432/muse" }],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "REPLACE_WITH_HYPERDRIVE_ID",
+      "localConnectionString": "postgres://muse_app:app@localhost:5432/muse",
+    },
+  ],
   // Unfinished payments, unsent email and clean-up.
   "triggers": { "crons": ["*/5 * * * *"] },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
 }

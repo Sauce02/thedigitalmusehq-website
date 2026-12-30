@@ -1,0 +1,24 @@
+#copy-note {
+  background: #d7c6a6;
+  color: #19283d;
+  padding: 0.6rem var(--gutter);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.copy-said {
+  margin-top: 0.75rem;
+}
+#menu {
+  animation: copy-menu 0.25s ease-out;
+}
+@keyframes copy-menu {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #menu {
+    animation: none;
+  }
+}

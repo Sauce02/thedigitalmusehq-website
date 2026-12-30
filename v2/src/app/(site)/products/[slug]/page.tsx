@@ -92,6 +92,7 @@ export default async function ProductPage(props: P) {
       payIn={naira}
       cart={own}
       me={user?.email}
+      guide={price?.currency !== 'NGN'}
     />
   );
   const url = `${env.siteUrl}/products/${p.slug}/`,

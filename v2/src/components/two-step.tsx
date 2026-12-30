@@ -1,8 +1,9 @@
 'use client';
 import Link from 'next/link';
-import { useActionState, useEffect, useRef } from 'react';
-import { enterCode, sendSetupLink } from '@/app/actions/two-step';
-import { Submit } from './form';
+import { useEffect, useRef } from 'react';
+import { enterCode, sendSetupLink, type TwoStepState } from '@/app/actions/two-step';
+import { Lost, Submit } from './form';
+import { useKeptForm } from './kept-form';
 type P = {
   stage: 'link' | 'setup' | 'code' | 'on';
   qr: string | null;
@@ -13,14 +14,15 @@ type P = {
   email: string;
 };
 function AskForLink({ email, old }: { email: string; old: boolean }) {
-  const [s, run] = useActionState(sendSetupLink, {}),
+  const { state: s, run, ref, note, lost } = useKeptForm<TwoStepState>(sendSetupLink, {}),
     said = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    if (s.sent || s.error) said.current?.focus();
-  }, [s]);
+    if (!lost && (s.sent || s.error)) said.current?.focus();
+  }, [s, lost]);
   return (
-    <form action={run} className="grid gap-5">
-      {(s.sent || s.error) && (
+    <form ref={ref} action={run} className="grid gap-5">
+      <Lost lost={lost} note={note} />
+      {(s.sent || s.error) && !lost && (
         <p
           ref={said}
           role={s.error ? 'alert' : 'status'}
@@ -42,12 +44,13 @@ function AskForLink({ email, old }: { email: string; old: boolean }) {
   );
 }
 export function TwoStep({ stage, qr, secret, left, next, link, email }: P) {
-  const [s, run] = useActionState(enterCode, {}),
+  const { state: s, run, ref, note, lost } = useKeptForm<TwoStepState>(enterCode, {}),
     alert = useRef<HTMLParagraphElement>(null),
     done = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
+    if (lost) return;
     (s.codes ? done : alert).current?.focus();
-  }, [s]);
+  }, [s, lost]);
   if (stage === 'link' && !s.codes) return <AskForLink email={email} old={!!link} />;
   if (s.codes)
     return (
@@ -70,10 +73,11 @@ export function TwoStep({ stage, qr, secret, left, next, link, email }: P) {
       </div>
     );
   return (
-    <form action={run} className="grid gap-5" noValidate>
+    <form ref={ref} action={run} className="grid gap-5" noValidate>
+      <Lost lost={lost} note={note} />
       <input type="hidden" name="next" value={next} />
       {link && <input type="hidden" name="t" value={link} />}
-      {s.error && (
+      {s.error && !lost && (
         <p ref={alert} role="alert" tabIndex={-1} className="note note-bad">
           {s.error}
         </p>

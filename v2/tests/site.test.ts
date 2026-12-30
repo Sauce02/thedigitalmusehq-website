@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -885,7 +886,7 @@ test('two-step sign-in: staff pages stay shut until a code is entered, and each 
   };
   await enter(p, codeFor(first));
   await p.getByText('That code did not work').waitFor();
-  await p.goto(l2);
+  await p.goto(l2, { waitUntil: 'networkidle' }); // once the page is live, or React puts the field back
   await p.evaluate(() => document.querySelector('input[name=t]')!.remove());
   await enter(p, codeFor(secret));
   await p.getByText('That code did not work').waitFor();
@@ -1179,7 +1180,20 @@ test('odd addresses answer politely', async () => {
     `/media/${'-'.repeat(36)}.png`,
   ])
     assert.ok((await fetch(SITE + u)).status < 500, u);
-  assert.match((await fetch(SITE)).headers.get('content-security-policy')!, /base-uri 'none'/);
+  for (const u of ['/products/%E0%A4%A/', '/share/products/%E0%A4%A.png', '/%c0/'])
+    assert.equal((await fetch(SITE + u)).status, 404, u);
+  // Every page gets a new nonce, every script carries it, and typed-in scripts would be refused.
+  const seen = new Set<string>();
+  for (const u of ['/', '/shop/', '/sign-in/']) {
+    const r = await fetch(SITE + u),
+      csp = r.headers.get('content-security-policy')!,
+      n = csp.match(/script-src 'self' 'nonce-([^']+)';/)?.[1];
+    assert.ok(n && /base-uri 'none'/.test(csp) && !/script-src[^;]*unsafe/.test(csp), csp);
+    seen.add(n);
+    for (const tag of (await r.text()).match(/<script(?![^>]*ld\+json)[^>]*>/g)!)
+      assert.ok(tag.includes(`nonce="${n}"`), tag);
+  }
+  assert.equal(seen.size, 3);
 });
 test('sharing: preview pictures, WhatsApp, copy link, the short version and charts', async () => {
   for (const [path, kind] of [
@@ -1334,6 +1348,12 @@ test('admin: edit a price, publish an article, approve a review, refund, roles, 
   await p.getByText('Keep it to six points').waitFor();
   await p.getByLabel('The short version').fill('Point one\n\nPoint two');
   await p.getByLabel('Status').selectOption('live');
+  await p.context().setOffline(true);
+  await p.getByRole('button', { name: 'Save article' }).click();
+  await p.getByText('You seem to be offline').waitFor();
+  assert.equal(await p.getByLabel('Status').inputValue(), 'live');
+  assert.equal(await p.getByLabel('The short version').inputValue(), 'Point one\n\nPoint two');
+  await p.context().setOffline(false);
   await p.getByRole('button', { name: 'Save article' }).click();
   await p.waitForURL(/journal\/[0-9a-f-]{36}/);
   const art = await (await fetch(`${SITE}/journal/a-test-article/`)).text();
@@ -1364,6 +1384,74 @@ test('admin: edit a price, publish an article, approve a review, refund, roles, 
       )
     ).length >= 5,
   );
+  await p.context().close();
+});
+test('losing the connection keeps what was typed, and sending again works', async () => {
+  const p = await page(),
+    f = p.locator('main'),
+    net = p.context();
+  await p.goto(`${SITE}/contact/`);
+  await f.getByLabel('Your name').fill('Ada');
+  await f.getByLabel('Email address').fill('offline@test.dev');
+  await f.getByLabel('Subject').fill('On the bus');
+  await f.getByLabel('Message').fill('A long message I would hate to type twice.');
+  await net.setOffline(true);
+  for (let i = 0; i < 2; i++) {
+    await f.getByRole('button', { name: 'Send message' }).click();
+    await f.getByText('You seem to be offline').waitFor();
+    assert.equal(
+      await f.getByLabel('Message').inputValue(),
+      'A long message I would hate to type twice.',
+      `try ${i}`,
+    );
+  }
+  assert.equal(await f.getByLabel('Your name').inputValue(), 'Ada');
+  assert.equal(await p.evaluate(() => document.activeElement?.getAttribute('role')), 'alert');
+  await net.setOffline(false);
+  await f.getByRole('button', { name: 'Send message' }).click();
+  await f.getByText('has reached us').waitFor();
+  assert.equal(
+    (await systemQuery((tx) => tx`select 1 from support_tickets where email = 'offline@test.dev'`)).length,
+    1,
+  );
+  // A password and an answer from our server that is not what the page expects.
+  await p.goto(`${SITE}/sign-up/`);
+  await f.getByLabel('Name').fill('Ada');
+  await f.getByLabel('Email address').fill('offline@test.dev');
+  await f.getByLabel('Password').fill(PW);
+  await p.route('**/sign-up/', (r: any) => r.fulfill({ status: 502, body: 'Bad gateway' }));
+  await f.getByRole('button', { name: 'Create account' }).click();
+  await f.getByText('Something went wrong on our side').waitFor();
+  assert.equal(await f.getByLabel('Password').inputValue(), PW);
+  await p.unroute('**/sign-up/');
+  await f.getByRole('button', { name: 'Create account' }).click();
+  await f.getByText('Check your inbox').waitFor();
+  await net.close();
+});
+test('passwords from data leaks are refused, and sign-up works when the list cannot be reached', async () => {
+  const p = await page(),
+    f = p.locator('main'),
+    leaked = 'violet kettle parade',
+    h = createHash('sha1').update(leaked).digest('hex').toUpperCase(),
+    fill = async (email: string, pw: string) => {
+      await p.goto(`${SITE}/sign-up/`);
+      await f.getByLabel('Name').fill('Ada');
+      await f.getByLabel('Email address').fill(email);
+      await f.getByLabel('Password').fill(pw);
+      await f.getByRole('button', { name: 'Create account' }).click();
+    };
+  world.leaked = `${'0'.repeat(35)}:3\r\n${h.slice(5)}:42\r\n`;
+  world.leakAsked.length = 0;
+  await fill('leak@test.dev', leaked);
+  await f.getByText('has appeared in a data leak').waitFor();
+  assert.deepEqual(world.leakAsked, [h.slice(0, 5)], 'only five characters are sent');
+  world.leaked = `${h.slice(5)}:0`; // padding, not a match
+  await fill('leak@test.dev', leaked);
+  await f.getByText('Check your inbox').waitFor();
+  world.leakDown = true;
+  await fill('leak2@test.dev', leaked);
+  await f.getByText('Check your inbox').waitFor();
+  Object.assign(world, { leakDown: false, leaked: '' });
   await p.context().close();
 });
 test('contact, newsletter double opt-in, community waiting list', async () => {

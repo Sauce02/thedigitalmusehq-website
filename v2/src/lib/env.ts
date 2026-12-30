@@ -39,6 +39,10 @@ export const env = {
   get emailFrom() {
     return v('EMAIL_FROM') ?? 'The Digital Muse <hello@thedigitalmusehq.com>';
   },
+  /** Have I Been Pwned's list of leaked passwords. Only five characters of a hash are sent. */
+  get leakedUrl() {
+    return v('LEAKED_PASSWORDS_URL') ?? 'https://api.pwnedpasswords.com';
+  },
   get aiKey() {
     return v('AI_API_KEY');
   },

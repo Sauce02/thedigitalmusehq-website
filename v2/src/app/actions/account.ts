@@ -15,6 +15,7 @@ import { COMMON } from '@/lib/common-passwords';
 import { deviceKey, rememberDevice } from '@/lib/device';
 import { checkPassword, hashPassword, sha256 } from '@/lib/crypto';
 import { asSystem, asUser, sql } from '@/lib/db';
+import { isLeaked } from '@/lib/leaked';
 import { send } from '@/lib/email';
 import { env } from '@/lib/env';
 import { isCurrency } from '@/lib/money';
@@ -38,6 +39,8 @@ const password = z
   .min(10, 'Use at least 10 characters.')
   .max(200, 'Use 200 characters or fewer.')
   .refine((p) => !guessable(p), EASY);
+const LEAKED =
+  'This password has appeared in a data leak on another site, so people may try it. Choose a different one.';
 const hasEmail = (pw: string, mail: string) => {
   const n = mail.split('@')[0];
   return n.length >= 4 && pw.toLowerCase().replace(/[\d!.@#]+$/, '') === n.replace(/\d+$/, '');
@@ -56,6 +59,7 @@ export async function signUp(_: State, f: FormData): Promise<State> {
   if (!(await allow('signup', await clientIp(), 40, 3600)))
     return { values, error: 'Too many attempts. Try again in an hour.' };
   if (!(await allow('signup-to', p.data.email, 4, 3600))) return { ok: SENT }; // nobody can flood someone else's inbox
+  if (await isLeaked(p.data.password)) return { values, fields: { password: LEAKED } };
   const hash = await hashPassword(p.data.password);
   // The answer is the same whether or not the address is taken, so nobody can test who has an account.
   const made = await asSystem(async (tx) => {
@@ -177,6 +181,7 @@ export async function resetPassword(_: State, f: FormData): Promise<State> {
   if (!p.success) return { fields: { password: p.error.issues[0].message } };
   if (!(await allow('reset', await clientIp(), 20, 3600)))
     return { error: 'Too many attempts. Try again in an hour.' };
+  if (await isLeaked(p.data)) return { fields: { password: LEAKED } };
   const hash = await hashPassword(p.data);
   const id = await asSystem(async (tx) => {
     const id = await useToken(tx, str(f, 't'), 'reset');
@@ -238,6 +243,7 @@ export async function changePassword(_: State, f: FormData): Promise<State> {
   if (!p.success) return { fields: { password: p.error.issues[0].message } };
   const bad = await checkOwn(u.id, str(f, 'current'));
   if (bad) return { fields: { current: bad } };
+  if (await isLeaked(p.data)) return { fields: { password: LEAKED } };
   const hash = await hashPassword(p.data);
   await asSystem(async (tx) => {
     await tx`update profiles set password_hash = ${hash} where id = ${u.id}`;

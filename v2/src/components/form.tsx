@@ -1,7 +1,21 @@
 'use client';
-import { useActionState, useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import type { State } from '@/app/actions/shop';
+import { lostText, useKeptForm } from './kept-form';
+
+export const Lost = ({
+  lost,
+  note,
+}: {
+  lost?: { offline: boolean };
+  note: React.Ref<HTMLParagraphElement>;
+}) =>
+  lost ? (
+    <p ref={note} role="alert" tabIndex={-1} className="note note-bad">
+      {lostText(lost)}
+    </p>
+  ) : null;
 
 export function Submit({
   children,
@@ -52,18 +66,20 @@ export function ActionForm({
   /** Show the error above the fields. */ top?: boolean;
   initial?: State;
 }) {
-  const [s, run] = useActionState(action, initial);
-  const ref = useRef<HTMLFormElement>(null);
+  const { state: s, run, ref, note, lost } = useKeptForm<State>(action, initial);
   useEffect(() => {
+    if (lost) return;
     if (s.fields && Object.keys(s.fields).length)
       ref.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus();
     else if (s.error) ref.current?.querySelector<HTMLElement>(':scope > [role=alert]')?.focus();
-  }, [s]);
-  const err = s.error && (
+  }, [s, lost, ref]);
+  const err = lost ? (
+    <Lost lost={lost} note={note} />
+  ) : s.error ? (
     <p role="alert" tabIndex={-1} className="note note-bad">
       {s.error}
     </p>
-  );
+  ) : null;
   if (s.ok && hideOnOk)
     return (
       <p role="status" className="note note-ok">
@@ -75,7 +91,7 @@ export function ActionForm({
       {top && err}
       {typeof children === 'function' ? children(s) : children}
       {!top && err}
-      {s.ok && (
+      {s.ok && !lost && (
         <p role="status" className="note note-ok">
           {s.ok}
         </p>

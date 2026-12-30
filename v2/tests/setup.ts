@@ -19,6 +19,9 @@ export const world = {
   ai: [] as any[],
   aiMode: 'ok' as 'ok' | 'slow' | 'refusal' | 'error',
   down: false,
+  leaked: '',
+  leakDown: false,
+  leakAsked: [] as string[],
 };
 const body = (r: IncomingMessage) =>
   new Promise<string>((ok) => {
@@ -52,6 +55,13 @@ export async function up() {
         r.writeHead(s, { 'content-type': 'application/json' });
         r.end(JSON.stringify(x));
       };
+    // Have I Been Pwned: one leaked password, one padding line that counts zero, and an outage.
+    if (u.pathname.startsWith('/pw/range/')) {
+      world.leakAsked.push(u.pathname.split('/').pop()!);
+      if (world.leakDown) return r.destroy();
+      r.writeHead(200);
+      return r.end(world.leaked);
+    }
     if (world.down) return send(503, { message: 'down' });
     if (u.pathname === '/ps/transaction/initialize') {
       if (q.headers.authorization !== `Bearer ${KEYS.paystack}`) return send(401, {});
@@ -142,6 +152,7 @@ export async function up() {
       AI_API_KEY: 'fake-ai-key',
       MUSE_AI_BASE_URL: `${F}/ai`,
       JOBS_SECRET: KEYS.jobs,
+      LEAKED_PASSWORDS_URL: `${F}/pw`,
     },
   });
   for (let i = 0; i < 60; i++) {
