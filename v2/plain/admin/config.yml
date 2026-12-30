@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+# Admin editor for thedigitalmusehq.com. Sign in with a GitHub token ("Sign In with Token").
+# Every save is a commit to main, which republishes the site in about 5 minutes. If something is missing or a link is
+# broken, nothing is published and the site stays as it was.
+backend:
+  name: github
+  repo: Sauce02/thedigitalmusehq-website
+  branch: main
+  commit_messages:
+    create: 'Admin: add {{collection}} {{slug}}'
+    update: 'Admin: update {{collection}} {{slug}}'
+    delete: 'Admin: delete {{collection}} {{slug}}'
+    uploadMedia: 'Admin: upload {{path}}'
+    deleteMedia: 'Admin: delete {{path}}'
+
+site_url: https://thedigitalmusehq.com
+display_url: https://thedigitalmusehq.com
+media_folder: /v2/public/images/products
+public_folder: /images/products
+
+collections:
+  - name: products
+    label: Products
+    label_singular: Product
+    description: Each product has its own page in the shop. Set Status to Live to show it, Draft to hide it.
+    folder: /v2/db/seed/products
+    extension: json
+    format: json
+    create: true
+    delete: true
+    identifier_field: name
+    summary: '{{name}} {{edition}} ({{status}})'
+    slug: '{{name}} {{edition}}'
+    sortable_fields: [order, name]
+    fields:
+      - { label: Product name, name: name, widget: string }
+      - {
+          label: Edition,
+          name: edition,
+          widget: string,
+          required: false,
+          hint: 'e.g. Second Edition. Leave empty if there is only one edition.',
+        }
+      - {
+          label: Series id,
+          name: series,
+          widget: string,
+          required: false,
+          hint: 'Same value for editions of one product, e.g. remote-work-playbook-2027. Lower case with hyphens.',
+        }
+      - label: Collection
+        name: collection
+        widget: select
+        options:
+          - { label: 'Career and Remote Work', value: career-remote-work }
+          - { label: 'AI and Productivity', value: ai-productivity }
+          - { label: 'Business and Entrepreneurship', value: business-entrepreneurship }
+          - { label: 'Templates and Digital Tools', value: templates-digital-tools }
+          - { label: 'Learning and Professional Development', value: learning-professional-development }
+      - label: Kind
+        name: kind
+        widget: select
+        default: download
+        options:
+          - { label: 'Sold on Selar', value: download }
+          - { label: 'Free file (ask Claude to add the file itself)', value: free }
+      - label: Status
+        name: status
+        widget: select
+        default: draft
+        options:
+          - { label: 'Live (shown in the shop)', value: live }
+          - { label: 'Coming soon', value: coming-soon }
+          - { label: 'Draft (hidden)', value: draft }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - {
+          label: On sale since,
+          name: published,
+          widget: datetime,
+          required: false,
+          time_format: false,
+          date_format: YYYY-MM-DD,
+          format: YYYY-MM-DD,
+        }
+      - {
+          label: Order in the shop,
+          name: order,
+          widget: number,
+          value_type: int,
+          default: 100,
+          hint: 'Lower numbers show first.',
+        }
+      - label: Price
+        name: price
+        widget: object
+        fields:
+          - { label: Price in US dollars, name: usd, widget: number, value_type: float, required: false }
+          - {
+              label: Price in naira (buyers in Nigeria),
+              name: ngn,
+              widget: number,
+              value_type: int,
+              required: false,
+            }
+      - label: Checkout
+        name: checkout
+        widget: object
+        hint: 'Paste the Selar product link. While it is empty, the page says Not on sale yet and shows no price.'
+        fields:
+          - { label: Provider, name: provider, widget: select, options: [Selar, Nestuge], default: Selar }
+          - {
+              label: Checkout link,
+              name: url,
+              widget: string,
+              required: false,
+              pattern:
+                [
+                  '^$|^https://([a-z0-9-]+\.)*(selar\.com|selar\.co|nestuge\.com)/',
+                  'Must be a full https:// link from Selar or Nestuge',
+                ],
+            }
+      - { label: Tagline, name: tagline, widget: string }
+      - { label: Short description (cards), name: short, widget: text }
+      - {
+          label: Overview paragraphs,
+          name: overview,
+          widget: list,
+          field: { label: Paragraph, name: p, widget: text },
+        }
+      - {
+          label: What it helps you do,
+          name: benefits,
+          widget: list,
+          field: { label: Benefit, name: b, widget: string },
+        }
+      - {
+          label: Who it is for,
+          name: forWho,
+          widget: list,
+          field: { label: Reader, name: w, widget: string },
+        }
+      - {
+          label: Who it is not for,
+          name: notFor,
+          widget: list,
+          required: false,
+          field: { label: Line, name: n, widget: string },
+        }
+      - label: What is included
+        name: included
+        widget: list
+        fields:
+          - { label: Title, name: title, widget: string }
+          - { label: Detail, name: detail, widget: text }
+      - label: Format
+        name: format
+        widget: object
+        fields:
+          - { label: Summary, name: summary, widget: text }
+          - { label: Pages, name: pages, widget: number, value_type: int, required: false }
+          - { label: Editable files, name: files, widget: number, value_type: int, required: false }
+          - {
+              label: Delivery,
+              name: delivery,
+              widget: string,
+              default: 'Instant download link by email after payment.',
+            }
+      - label: Cover
+        name: cover
+        widget: object
+        hint: 'Upload a WebP or JPG cover, 900 x 1273 px for the large one and 480 x 679 px for the small one.'
+        fields:
+          - { label: Large cover, name: src, widget: image }
+          - { label: Small cover, name: small, widget: image }
+          - { label: Cover description (for screen readers), name: alt, widget: string }
+          - label: Colour behind the cover
+            name: ground
+            widget: select
+            default: champagne
+            options: [lavender, champagne, sage]
+          - { label: Width, name: width, widget: number, value_type: int, default: 900 }
+          - { label: Height, name: height, widget: number, value_type: int, default: 1273 }
+      - label: Preview pages
+        name: previews
+        widget: list
+        required: false
+        fields:
+          - {
+              label: Page image,
+              name: src,
+              widget: image,
+              media_folder: /v2/public/images/previews,
+              public_folder: /images/previews,
+            }
+          - { label: Description, name: alt, widget: string }
+          - { label: Caption, name: caption, widget: string }
+      - label: Questions and answers
+        name: faqs
+        widget: list
+        required: false
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - label: Search engines
+        name: seo
+        widget: object
+        fields:
+          - {
+              label: Page title,
+              name: title,
+              widget: string,
+              pattern: ['^.{1,65}$', 'Keep it under 65 characters'],
+            }
+          - {
+              label: Description,
+              name: description,
+              widget: text,
+              pattern: ['^.{1,160}$', 'Keep it under 160 characters'],
+            }
+
+  - name: articles
+    label: Articles
+    label_singular: Article
+    description: Articles in the Journal. Tick Draft to keep one off the site.
+    folder: /v2/db/seed/articles
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: '{{slug}}'
+    summary: '{{title}} ({{category}})'
+    sortable_fields: [date, title]
+    fields:
+      - { label: Title, name: title, widget: string }
+      - {
+          label: Description,
+          name: description,
+          widget: text,
+          pattern: ['^.{1,160}$', 'Keep it under 160 characters'],
+        }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          [
+            'Career advice',
+            'Remote work',
+            'AI tools',
+            'Productivity',
+            'Digital entrepreneurship',
+            'Freelancing',
+            'Professional development',
+            'Digital business insights',
+          ]
+      - {
+          label: Date,
+          name: date,
+          widget: datetime,
+          time_format: false,
+          date_format: YYYY-MM-DD,
+          format: YYYY-MM-DD,
+        }
+      - { label: Featured, name: featured, widget: boolean, default: false }
+      - {
+          label: Related product ids,
+          name: relatedProducts,
+          widget: list,
+          required: false,
+          hint: 'File names of products, e.g. remote-work-playbook-2027-complete',
+        }
+      - {
+          label: The short version,
+          name: keyPoints,
+          widget: list,
+          required: false,
+          hint: 'Three to five points shown at the top.',
+          field: { label: Point, name: k, widget: string },
+        }
+      - { label: Draft, name: draft, widget: boolean, default: false }
+      - { label: Article, name: body, widget: markdown }
+
+  - name: settings
+    label: Site settings
+    description: The line at the top of every page, social links and the optional founder section on the About page.
+    files:
+      - name: settings
+        label: Settings
+        file: /v2/db/seed/settings.json
+        format: json
+        fields:
+          - label: Line at the top of every page
+            name: announcement
+            widget: object
+            fields:
+              - { label: Text, name: text, widget: string, required: false, hint: 'Leave empty to hide it.' }
+              - { label: Link, name: href, widget: string, required: false }
+          - label: Social links
+            name: social
+            widget: list
+            fields:
+              - { label: Name, name: label, widget: string }
+              - {
+                  label: Link,
+                  name: url,
+                  widget: string,
+                  required: false,
+                  pattern: ['^$|^https://', 'Must start with https://'],
+                }
+          - label: Founder section
+            name: founder
+            widget: object
+            fields:
+              - { label: Show it, name: show, widget: boolean, default: false }
+              - { label: Name, name: name, widget: string, required: false }
+              - { label: Role, name: role, widget: string, required: false }
+              - { label: Introduction, name: intro, widget: text, required: false }

@@ -1,0 +1,63 @@
+# The steps shared by the live site (deploy.yml) and the test copy (preview-v2.yml). It never runs on its own.
+name: Build and publish
+
+on:
+  workflow_call:
+    inputs:
+      site: { type: string, required: true }
+      branch: { type: string, required: true }
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      # A throwaway database, filled from v2/db/seed and gone when the job ends.
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            v2/package-lock.json
+
+      - name: Build the site from before 2.0
+        if: inputs.site == 'old'
+        run: |
+          npm ci
+          npm run build
+          mv dist /tmp/site
+
+      - name: Build 2.0
+        if: inputs.site != 'old'
+        working-directory: v2
+        run: |
+          psql postgres://postgres:postgres@localhost:5432/postgres \
+            -c "create role muse_owner login password 'owner'" \
+            -c "create role muse_app login password 'app'" \
+            -c "create database muse owner muse_owner"
+          npm ci
+          npm run build
+          npm run static -- /tmp/site
+        env:
+          MIGRATE_DATABASE_URL: postgres://muse_owner:owner@localhost:5432/muse
+          DATABASE_URL: postgres://muse_app:app@localhost:5432/muse
+          APP_SECRET: only-while-the-pages-are-saved-0123456789
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 503c4105a2d3073fe60a13ba96e0b7ce
+          command: pages deploy /tmp/site --project-name thedigitalmusehq-website --branch ${{ inputs.branch }} --commit-dirty=true

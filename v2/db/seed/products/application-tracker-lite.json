@@ -1,0 +1,47 @@
+{
+  "name": "Application Tracker Lite",
+  "kind": "free",
+  "cover": {
+    "src": "/images/products/tracker-lite-cover-900.webp",
+    "small": "/images/products/tracker-lite-cover-480.webp",
+    "alt": "Cover of the Application Tracker Lite: ivory and navy pages rising like steps, on sage",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "collection": "templates-digital-tools",
+  "status": "live",
+  "order": 20,
+  "published": "2026-12-10",
+  "price": {
+    "NGN": 0,
+    "USD": 0,
+    "GBP": 0,
+    "CAD": 0,
+    "EUR": 0
+  },
+  "short": "A simple spreadsheet for every job or client you apply to, with follow-up dates that fill themselves in.",
+  "overview": [
+    "Add each opportunity on one row. When you mark it as applied and enter the date, the follow-up date appears seven days later, and the sheet tells you when it is time to write.",
+    "A dashboard counts what you have saved, applied for and heard back from."
+  ],
+  "included": [
+    {
+      "title": "Tracker",
+      "detail": "Room for 200 jobs, freelance projects or contracts."
+    },
+    {
+      "title": "Weekly dashboard",
+      "detail": "Applications, interviews, offers, response rate and follow-ups due."
+    },
+    {
+      "title": "Example rows",
+      "detail": "Three invented entries that show how to fill it in."
+    }
+  ],
+  "format": {
+    "summary": "One Excel file. It also opens in Google Sheets.",
+    "files": 1,
+    "delivery": "No payment and no account."
+  }
+}

@@ -1,0 +1,61 @@
+# Checks the 2.0 site (folder v2/) on pull requests. It only tests: it has no secrets, and it cannot publish anything.
+name: Check 2.0
+
+on:
+  pull_request:
+    paths: ['v2/**', '.github/workflows/check-v2.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-v2-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: v2
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        tests: [site, pages]
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: v2/package-lock.json
+      - run: npm ci
+      - name: Formatting, types and known weaknesses in packages
+        if: matrix.tests == 'site'
+        run: |
+          npm run format:check
+          npm run typecheck
+          npm audit --omit=dev --audit-level=moderate
+      - run: npm run build
+        env:
+          APP_SECRET: only-for-the-automatic-checks-0123456789
+      - name: Create the test database
+        run: |
+          psql postgres://postgres:postgres@localhost:5432/postgres \
+            -c "create role muse_owner login password 'owner'" \
+            -c "create role muse_app login password 'app'" \
+            -c "create database muse_test owner muse_owner"
+      - name: Install the test browser
+        run: |
+          npm i --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - run: npx tsx --test tests/${{ matrix.tests }}.test.ts

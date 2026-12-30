@@ -1,0 +1,43 @@
+{
+  "name": "Career-Readiness Self-Check",
+  "kind": "free",
+  "cover": {
+    "src": "/images/products/self-check-cover-900.webp",
+    "small": "/images/products/self-check-cover-480.webp",
+    "alt": "Cover of the Career-Readiness Self-Check: five groups of pages of different lengths around one centre, on sage",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "collection": "learning-professional-development",
+  "status": "live",
+  "order": 21,
+  "published": "2026-12-10",
+  "price": {
+    "NGN": 0,
+    "USD": 0,
+    "GBP": 0,
+    "CAD": 0,
+    "EUR": 0
+  },
+  "short": "Twenty honest statements that show where your job search is ready and which part to work on first.",
+  "overview": [
+    "Score yourself from 1 to 5 on twenty statements about your skills, profile, proof of work, digital readiness and safety.",
+    "The results sheet adds up each area and points to your weakest one, so you know what to fix before you apply widely."
+  ],
+  "included": [
+    {
+      "title": "Self-check",
+      "detail": "Twenty statements in five areas."
+    },
+    {
+      "title": "Results",
+      "detail": "A score out of 20 for each area, a total out of 100 and what it means."
+    }
+  ],
+  "format": {
+    "summary": "One Excel file. It also opens in Google Sheets.",
+    "files": 1,
+    "delivery": "No payment and no account."
+  }
+}

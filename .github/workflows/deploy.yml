@@ -1,12 +1,21 @@
-# Builds the site and publishes it to Cloudflare Pages on every push to main,
-# including saves from the admin editor at /admin. If the build fails (for example
-# a product is missing a required field), nothing is published and the live site stays as it was.
+# Builds the site and publishes it to Cloudflare Pages on every push to main, including saves from the editor at /admin.
+# The site is the public part of 2.0 (folder v2/), saved as plain files. If anything is missing or a link is broken, the
+# build stops, nothing is published and the live site stays as it was.
+#
+# To go back to the site from before 2.0: Actions, this workflow, Run workflow, choose "old". The next push to main
+# publishes 2.0 again, so also revert the merge if the old site should stay.
 name: Deploy to Cloudflare Pages
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      site:
+        description: Which site to publish
+        type: choice
+        options: ['2.0', old]
+        default: '2.0'
 
 concurrency:
   group: deploy
@@ -14,20 +23,8 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - name: Publish to Cloudflare Pages
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: 503c4105a2d3073fe60a13ba96e0b7ce
-          command: pages deploy dist --project-name thedigitalmusehq-website --branch main --commit-dirty=true
+    uses: ./.github/workflows/publish.yml
+    with:
+      site: ${{ inputs.site || '2.0' }}
+      branch: main
+    secrets: inherit

@@ -1,0 +1,149 @@
+{
+  "slug": "remote-work-start-with-the-facts",
+  "title": "Remote work: start with the facts",
+  "level": "Beginner",
+  "summary": "A short, free course on what the remote job market looks like, the six ways people earn from it, and how to tell a real offer from a scam.",
+  "outcomes": [
+    "Plan a search around how many remote jobs really exist",
+    "Tell employment, contracting and freelancing apart in an offer",
+    "Recognise ten warning signs of a job scam",
+    "Check a company before you share personal details"
+  ],
+  "modules": [
+    {
+      "title": "The market as it is",
+      "lessons": [
+        {
+          "slug": "how-many-remote-jobs",
+          "title": "How many remote jobs are there?",
+          "minutes": 5,
+          "body": "Remote work has not disappeared, but fully remote jobs are a small part of the job market.\n\n## What the adverts show\n\nIn the third quarter of 2026, 4% of new US job adverts analysed by the recruiter Robert Half were fully remote, 11% were hybrid and 85% were fully on-site.\n\nIn the UK, about 15% of job adverts on Indeed mentioned remote or hybrid working in September 2025. Many of these are hybrid, which means some days in an office.\n\n## Fewer adverts, more applicants\n\nRemote-specialist job boards reported that fully remote adverts fell by about 30% in the 12 months to December 2025. The same source reports that remote roles receive three to six times more applications than on-site roles. The company did not publish its method, so treat that as a direction and not an exact figure.\n\nSources: Robert Half, third quarter 2026. Indeed Hiring Lab, September 2025. Remote-specialist job board report, December 2025.",
+          "exercise": "Search one job board for your role. Count the first 20 results: how many are fully remote, how many are hybrid, and how many accept people in your country? Write the three numbers in your notes.",
+          "quiz": [
+            {
+              "q": "In the Robert Half analysis, about how many new US job adverts were fully remote?",
+              "options": ["4%", "15%", "30%"],
+              "answer": 0,
+              "why": "4% were fully remote, 11% hybrid and 85% on-site."
+            },
+            {
+              "q": "An advert says \"hybrid\". What should you expect?",
+              "options": ["No office days", "Some days in an office", "A choice of any country"],
+              "answer": 1,
+              "why": "Hybrid usually means some days on site, so check where the office is."
+            }
+          ]
+        },
+        {
+          "slug": "plan-your-search",
+          "title": "Plan a search that fits the market",
+          "minutes": 5,
+          "body": "Knowing the market changes how you spend your time.\n\n## Do not rely on one route\n\nSending hundreds of applications for fully remote jobs is the most crowded strategy there is. Employment, freelancing, consulting, digital products and flexible supplementary work can be combined.\n\n## Quality beats volume\n\nWith more applicants for each role, a tailored application with real evidence of your skills matters more.\n\n## Check your location first\n\nMany remote jobs and platforms accept people in certain countries only. Check eligibility before you spend time applying.",
+          "exercise": "Pick two routes you could follow at the same time. For each one, write the first thing you would need to have ready.",
+          "quiz": [
+            {
+              "q": "What should you check before you start an application?",
+              "options": [
+                "The company logo",
+                "Whether they accept people in your country",
+                "How many people work there"
+              ],
+              "answer": 1,
+              "why": "Many remote roles are limited to certain countries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Six ways to earn",
+      "lessons": [
+        {
+          "slug": "jobs-contracts-and-freelancing",
+          "title": "Jobs, contracts and freelancing",
+          "minutes": 6,
+          "body": "\"Remote work\" covers very different arrangements.\n\n## International employment\n\nYou are an employee, sometimes through an employer of record: a company that legally employs you in your country on the real employer's behalf. You are paid through payroll and usually get the protections local law requires.\n\n## Independent contracting\n\nYou provide services to an organisation without being its employee. You invoice by the hour, day, project or month, and you handle your own tax and equipment.\n\n## Freelancing\n\nYou run your own small service business with several clients. You control clients, prices and schedule, and you also find the clients and do the admin.",
+          "exercise": "Look at one offer or advert. Who decides your hours? How are you paid? What does the text call you?",
+          "quiz": [
+            {
+              "q": "What is an employer of record?",
+              "options": [
+                "A company that legally employs you on the real employer's behalf",
+                "A website that lists jobs",
+                "A type of invoice"
+              ],
+              "answer": 0,
+              "why": "It lets a company hire you in a country where it has no office."
+            },
+            {
+              "q": "Who normally handles tax in independent contracting?",
+              "options": ["The client", "You", "The platform"],
+              "answer": 1,
+              "why": "Contractors usually handle their own tax. Rules differ by country, so check official guidance."
+            }
+          ]
+        },
+        {
+          "slug": "platforms-gigs-and-products",
+          "title": "Platforms, gigs and digital products",
+          "minutes": 5,
+          "body": "## Marketplace work\n\nThis is freelancing through a platform. It gives you access to buyers, and you accept its fees, rules and country restrictions.\n\n## Gig work and microtasks\n\nShort tasks such as data labelling, testing or surveys. It is quick to start, and income is usually irregular and low.\n\n## Digital products\n\nYou create something once, such as a template, and earn on each sale. Income is not tied to your hours after that, but it takes upfront work, marketing and customer support.",
+          "exercise": "Write one sentence for each of the six ways: would it suit you this year, and why?",
+          "quiz": [
+            {
+              "q": "Which statement about digital products is true?",
+              "options": [
+                "They need no marketing",
+                "They take work before the first sale",
+                "Income is guaranteed"
+              ],
+              "answer": 1,
+              "why": "Building, marketing and support all take time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Stay safe",
+      "lessons": [
+        {
+          "slug": "ten-red-flags",
+          "title": "Ten red flags",
+          "minutes": 6,
+          "body": "These signs come from guidance by the US Federal Trade Commission (FTC) and the Canadian Anti-Fraud Centre.\n\n1. You are asked to pay to get the job, for training or equipment, or to unlock earnings.\n2. The offer arrives by text or chat app for a job you never applied for.\n3. The recruiter uses a personal email address instead of the company's domain.\n4. The pay is high for very little work, or the work is never explained.\n5. You receive a payment and are asked to send part of it on.\n6. You are asked to move money or reship parcels.\n7. You are asked for ID or bank details before a verified written offer.\n8. You are paid to like, rate or review things, or a task app shows a balance you cannot withdraw.\n9. You are asked to pay in cryptocurrency or gift cards.\n10. You are asked to recruit friends or family.",
+          "exercise": "Think of an offer you have seen that felt wrong. Which of the ten signs did it show?",
+          "quiz": [
+            {
+              "q": "A recruiter asks you to buy equipment and promises to pay you back. What is this?",
+              "options": ["Normal for remote jobs", "A red flag"],
+              "answer": 1,
+              "why": "Paying to get a job is the first sign on the list."
+            },
+            {
+              "q": "You receive a cheque and are asked to forward part of the money. What should you do?",
+              "options": ["Forward it quickly", "Stop and do not send anything"],
+              "answer": 1,
+              "why": "This is a common way to move stolen money or pass on a cheque that later bounces."
+            }
+          ]
+        },
+        {
+          "slug": "check-before-you-reply",
+          "title": "Check before you reply",
+          "minutes": 4,
+          "body": "Three rules cover most cases.\n\n- **Never pay** to get a job or to get paid.\n- **Never share** passwords or one-time codes. No real employer or platform needs them.\n- **Verify the company** through contact details you found yourself, not the ones in the message.\n\nIn April 2026 the FTC described a text about a remote role that asks you to reply \"YES\" instead of clicking a link. Your reply is all the scammer needs to start.\n\nThis lesson is general education. No checklist can catch every scam.",
+          "exercise": "Choose a company you would like to work for. Find its careers page and an official contact address without using a link from a message.",
+          "quiz": [
+            {
+              "q": "How should you verify a company that contacts you?",
+              "options": ["Reply to the message and ask", "Use contact details you found yourself"],
+              "answer": 1,
+              "why": "Details inside the message can be controlled by the scammer."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
