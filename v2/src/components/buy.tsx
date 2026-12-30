@@ -1,11 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { addToCart, getFree, setCurrency, toggleSave } from '@/app/actions/shop';
+import { Newsletter } from './newsletter';
 import { ActionForm, Field, Submit } from './form';
 import { Icon } from './icons';
 import { storeLinks, type Links } from '@/lib/stores';
 import { CURRENCY_NAMES, type Currency } from '@/lib/money';
-export type BuyMode = 'cart' | 'external' | 'closed' | 'soon' | 'owned' | 'free' | 'switch' | 'abroad';
+export type BuyMode =
+  'cart' | 'external' | 'closed' | 'soon' | 'owned' | 'free' | 'file' | 'switch' | 'abroad';
 export function Buy({
   mode,
   variant,
@@ -16,9 +18,15 @@ export function Buy({
   cart,
   me,
   guide,
+  file,
+  source,
+  ask,
 }: {
   me?: string;
   /** The price shown is not in naira. */ guide?: boolean;
+  /** The free file's own address, on the plain-file site. */ file?: string;
+  /** Where an email sign-up is counted. Left out when there is no email list. */ source?: string;
+  /** Who to write to when there is no email list. */ ask?: string;
   mode: BuyMode;
   variant: string | null;
   inCart: boolean;
@@ -36,12 +44,30 @@ export function Buy({
         </Link>
       </div>
     );
-  if (mode === 'soon')
+  if (mode === 'file')
     return (
-      <p className="note">Not on sale yet. Save it, or join the email list below to hear when it opens.</p>
+      <div className="grid justify-items-start gap-3">
+        <a className="btn" href={file} download>
+          Download it free
+        </a>
+        <p className="text-muted">No payment, no account and no email address.</p>
+      </div>
     );
-  if (mode === 'closed')
-    return <p className="note">Not on sale yet. Save it, or join the email list below to hear when it is.</p>;
+  if (mode === 'soon' || mode === 'closed')
+    return source ? (
+      <div className="note grid gap-3">
+        <p>Not on sale yet. Leave your email address to hear when it opens.</p>
+        <Newsletter source={source} />
+      </div>
+    ) : (
+      <p className="note">
+        Not on sale yet. Questions about it? Write to{' '}
+        <a href={`mailto:${ask}?subject=${encodeURIComponent(name)}`} className="break-words">
+          {ask}
+        </a>
+        .
+      </p>
+    );
   if (mode === 'abroad')
     return (
       <p className="note">
@@ -75,10 +101,16 @@ export function Buy({
             .join(' or ')}
           , and the download link comes by email from there.
           {/* The stores convert to other currencies themselves, so their total can differ from ours. */}
-          {guide &&
-            ` The price here is a guide: ${storeLinks(external)
-              .map((l) => l.store)
-              .join(' or ')} shows the exact amount in your currency before you pay.`}
+          {guide && (
+            <span data-c="USD">
+              {' '}
+              The price here is a guide:{' '}
+              {storeLinks(external)
+                .map((l) => l.store)
+                .join(' or ')}{' '}
+              shows the exact amount in your currency before you pay.
+            </span>
+          )}
         </p>
       </div>
     );

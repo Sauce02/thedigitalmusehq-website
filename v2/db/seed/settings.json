@@ -1,0 +1,34 @@
+{
+  "announcement": {
+    "text": "",
+    "href": ""
+  },
+  "social": [
+    {
+      "label": "Instagram",
+      "url": ""
+    },
+    {
+      "label": "X",
+      "url": ""
+    },
+    {
+      "label": "LinkedIn",
+      "url": ""
+    },
+    {
+      "label": "Facebook",
+      "url": ""
+    },
+    {
+      "label": "TikTok",
+      "url": ""
+    }
+  ],
+  "founder": {
+    "show": false,
+    "name": "",
+    "role": "",
+    "intro": ""
+  }
+}

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import postgres from 'postgres';
+import { parse } from 'yaml';
 const url = process.env.MIGRATE_DATABASE_URL;
 if (!url) throw new Error('MIGRATE_DATABASE_URL is not set');
 const sql = postgres(url, { max: 1 });
@@ -85,101 +86,12 @@ await sql.begin(async (tx) => {
         ${f.endsWith('.zip') ? 'application/zip' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})`;
     }
   };
-  const published: Record<string, string> = {
-    'remote-work-playbook-2027-complete': '2026-12-14',
-    'customer-service-advocate-job-kit': '2026-12-17',
-    'ai-work-kit-virtual-assistants': '2026-12-22',
-    'professional-cv-kit': '2026-12-23',
-  };
   for (const f of readdirSync('db/seed/products').sort()) {
-    const slug = f.replace('.json', ''),
-      p = read(`products/${f}`);
-    p.published = published[slug];
-    if (slug === 'ai-work-kit-virtual-assistants') p.checkout.url ||= 'https://selar.com/9132e17yo6'; // found live on the Selar store, 30 Dec 2026
-    await addProduct(slug, p);
+    const p = read(`products/${f}`);
+    // The editor at /admin writes "coming-soon", and leaves empty fields empty.
+    p.status = String(p.status ?? 'draft').replace('-', '_');
+    await addProduct(f.replace('.json', ''), p, p.kind || 'download');
   }
-  await addProduct('the-ai-advantage-prompt-vault', {
-    name: 'The AI Advantage: Prompt Vault',
-    collection: 'ai-productivity',
-    status: 'coming_soon',
-    featured: true,
-    order: 2,
-    short: 'A library of AI prompts from The Digital Muse. Details and price will be here when it opens.',
-  });
-  const freeFmt = {
-    summary: 'One Excel file. It also opens in Google Sheets.',
-    files: 1,
-    delivery: 'No payment and no account.',
-  };
-  await addProduct(
-    'application-tracker-lite',
-    {
-      cover: {
-        src: '/images/products/tracker-lite-cover-900.webp',
-        small: '/images/products/tracker-lite-cover-480.webp',
-        alt: 'Cover of the Application Tracker Lite: ivory and navy pages rising like steps, on sage',
-        width: 900,
-        height: 1273,
-        ground: 'champagne',
-      },
-      name: 'Application Tracker Lite',
-      collection: 'templates-digital-tools',
-      status: 'live',
-      order: 20,
-      published: '2026-12-10',
-      price: Object.fromEntries(['NGN', 'USD', 'GBP', 'CAD', 'EUR'].map((c) => [c, 0])),
-      short:
-        'A simple spreadsheet for every job or client you apply to, with follow-up dates that fill themselves in.',
-      overview: [
-        'Add each opportunity on one row. When you mark it as applied and enter the date, the follow-up date appears seven days later, and the sheet tells you when it is time to write.',
-        'A dashboard counts what you have saved, applied for and heard back from.',
-      ],
-      included: [
-        { title: 'Tracker', detail: 'Room for 200 jobs, freelance projects or contracts.' },
-        {
-          title: 'Weekly dashboard',
-          detail: 'Applications, interviews, offers, response rate and follow-ups due.',
-        },
-        { title: 'Example rows', detail: 'Three invented entries that show how to fill it in.' },
-      ],
-      format: freeFmt,
-    },
-    'free',
-  );
-  await addProduct(
-    'career-readiness-self-check',
-    {
-      cover: {
-        src: '/images/products/self-check-cover-900.webp',
-        small: '/images/products/self-check-cover-480.webp',
-        alt: 'Cover of the Career-Readiness Self-Check: five groups of pages of different lengths around one centre, on sage',
-        width: 900,
-        height: 1273,
-        ground: 'lavender',
-      },
-      name: 'Career-Readiness Self-Check',
-      collection: 'learning-professional-development',
-      status: 'live',
-      order: 21,
-      published: '2026-12-10',
-      price: Object.fromEntries(['NGN', 'USD', 'GBP', 'CAD', 'EUR'].map((c) => [c, 0])),
-      short:
-        'Twenty honest statements that show where your job search is ready and which part to work on first.',
-      overview: [
-        'Score yourself from 1 to 5 on twenty statements about your skills, profile, proof of work, digital readiness and safety.',
-        'The results sheet adds up each area and points to your weakest one, so you know what to fix before you apply widely.',
-      ],
-      included: [
-        { title: 'Self-check', detail: 'Twenty statements in five areas.' },
-        {
-          title: 'Results',
-          detail: 'A score out of 20 for each area, a total out of 100 and what it means.',
-        },
-      ],
-      format: freeFmt,
-    },
-    'free',
-  );
 
   const topics: [string, string, string][] = [
     ['ai', 'AI', 'Using AI tools for real work, and checking what they give you.'],
@@ -197,17 +109,33 @@ await sql.begin(async (tx) => {
     'Remote work': 'remote-work',
     Freelancing: 'remote-work',
     'Career advice': 'careers',
+    'AI tools': 'ai',
+    Productivity: 'productivity',
+    'Digital entrepreneurship': 'entrepreneurship',
+    'Professional development': 'digital-skills',
+    'Digital business insights': 'business',
   };
   for (const f of readdirSync('db/seed/articles')) {
-    const m = readFileSync(`db/seed/articles/${f}`, 'utf8').match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/)!;
-    const get = (k: string) => m[1].match(new RegExp(`^${k}: "?(.*?)"?$`, 'm'))?.[1] ?? '';
+    const m = readFileSync(`db/seed/articles/${f}`, 'utf8').match(
+      /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/,
+    );
+    if (!m) throw new Error(`${f} has no details at the top`);
+    const d = parse(m[1]);
+    if (d.draft) continue;
+    const topic = topicOf[d.category];
+    if (!topic) throw new Error(`${f}: there is no topic for the category "${d.category}"`);
     const [a] =
       await tx`insert into articles (slug, title, description, body, key_points, category_id, author_id, status, featured, published_at)
-      select ${f.replace('.md', '')}, ${get('title')}, ${get('description')}, ${m[2].trim()}, ${JSON.parse(m[1].match(/^keyPoints: (\[.*\])$/m)?.[1] ?? '[]')}, c.id, au.id, 'live', ${get('featured') === 'true'}, ${get('date')}
-      from article_categories c, authors au where c.slug = ${topicOf[get('category')]} and au.slug = 'the-digital-muse' on conflict (slug) do nothing returning id`;
+      select ${f.replace('.md', '')}, ${d.title}, ${d.description}, ${m[2].trim()}, ${d.keyPoints ?? []}, c.id, au.id, 'live', ${!!d.featured}, ${new Date(d.date)}
+      from article_categories c, authors au where c.slug = ${topic} and au.slug = 'the-digital-muse' on conflict (slug) do nothing returning id`;
     if (a)
-      await tx`insert into article_products select ${a.id}, id from products where slug = 'remote-work-playbook-2027-complete'`;
+      await tx`insert into article_products select ${a.id}, id from products where slug = any(${d.relatedProducts ?? []})`;
   }
+
+  const site = read('settings.json');
+  for (const k of ['announcement', 'social', 'founder'])
+    if (site[k])
+      await tx`insert into settings (key, value) values (${k}, ${j(site[k])}) on conflict (key) do nothing`;
 
   const c = read('course.json');
   const [course] =

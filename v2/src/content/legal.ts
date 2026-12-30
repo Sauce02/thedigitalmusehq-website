@@ -45,7 +45,7 @@ Our [refund policy](/refund-policy/) lets you ask for a refund within 14 days of
 
 ## Your licence
 
-Each product is © 2027 Damilola Ibrahim. All rights reserved. When you buy a product, you get a personal, non-transferable licence for one person to use it.
+Each product is © 2027 Damilola Ibrahim, trading as The Digital Muse. All rights reserved. When you buy a product, you get a personal, non-transferable licence for one person to use it.
 
 ### You may
 

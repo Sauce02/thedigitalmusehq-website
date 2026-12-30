@@ -41,6 +41,7 @@ export function CategoryIndex({ rows }: { rows: Row[] }) {
             r.cover?.small && (
               <img
                 key={r.slug}
+                data-row={i}
                 src={r.cover.small}
                 alt=""
                 width={480}

@@ -12,6 +12,7 @@ import { env } from '@/lib/env';
 import { sharePicture } from '@/lib/share';
 import { canLearn, course, modules, progress } from '@/lib/learning';
 import { isSaved } from '@/lib/viewer';
+import { STILL } from '@/lib/still';
 type P = { params: Promise<{ course: string }> };
 const get = async (p: P) => (await course((await p.params).course)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> {
@@ -65,7 +66,15 @@ export default async function CoursePage(p: P) {
             <p className="mt-6 max-w-[54ch] text-lg">{c.summary}</p>
             <div className="mt-8">
               {c.status !== 'live' ? (
-                <Newsletter source={`course:${c.slug}`} />
+                STILL ? (
+                  <p className="text-lg">Coming soon.</p>
+                ) : (
+                  <Newsletter source={`course:${c.slug}`} />
+                )
+              ) : STILL && may ? (
+                <Link href={`/learn/${c.slug}/${all[0]?.slug}/`} className="btn">
+                  Start the course
+                </Link>
               ) : may ? (
                 <Enrol
                   course={c.id}
@@ -78,7 +87,7 @@ export default async function CoursePage(p: P) {
               )}
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-x-6">
-              <Save kind="course" id={c.id} saved={saved} back={`/learn/${c.slug}/`} />
+              {!STILL && <Save kind="course" id={c.id} saved={saved} back={`/learn/${c.slug}/`} />}
               <Share title={c.title} url={`${env.siteUrl}/learn/${c.slug}/`} what="course" />
             </div>
           </div>

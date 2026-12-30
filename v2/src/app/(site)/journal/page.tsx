@@ -26,7 +26,7 @@ export default async function Journal({ searchParams }: { searchParams: Search }
         <section className="stage-2">
           <div className="wrap grid gap-10 py-12 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-20 lg:py-20">
             <div className="group relative">
-              <h2 className="!text-[clamp(2.5rem,6vw,6rem)]">
+              <h2 className="!text-title">
                 <Link
                   href={`/journal/${lead.slug}/`}
                   className="no-underline after:absolute after:inset-0 group-hover:italic"

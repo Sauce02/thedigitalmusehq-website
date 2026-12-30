@@ -3,6 +3,7 @@ import { ProductCard } from '@/components/product';
 import { PageHead } from '@/components/seo';
 import { products } from '@/lib/catalog';
 import { courses } from '@/lib/learning';
+import { STILL } from '@/lib/still';
 import { visitorCurrency } from '@/lib/request';
 export const metadata = {
   title: 'Free resources',
@@ -15,7 +16,9 @@ export default async function Free() {
   return (
     <>
       <PageHead title="Free resources" crumbs={[['Free resources', '/free/']]}>
-        Full tools, not samples. We ask for an email address so the download link has somewhere to go.
+        {STILL
+          ? 'Full tools, not samples. No payment, no account and no email address.'
+          : 'Full tools, not samples. We ask for an email address so the download link has somewhere to go.'}
       </PageHead>
       <div className="wrap pb-28">
         <ul className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">

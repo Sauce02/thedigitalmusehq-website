@@ -1,15 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { PageHead } from '@/components/seo';
-import { courses, roadmaps } from '@/lib/learning';
+import { courses, modules, roadmaps } from '@/lib/learning';
 export const metadata: Metadata = {
   title: 'Learning Studio',
-  description:
-    'Short, practical courses with exercises, quizzes and roadmaps. Learn at your own pace and keep your progress.',
+  description: 'Short, practical courses with exercises, quizzes and roadmaps. Learn at your own pace.',
   alternates: { canonical: '/learn/' },
 };
 export default async function Learn() {
-  const [cs, rs] = await Promise.all([courses(), roadmaps()]);
+  const [cs, rs] = await Promise.all([courses(), roadmaps()]),
+    first = cs[0]?.status === 'live' ? (await modules(cs[0].id))[0]?.lessons[0] : undefined;
   return (
     <>
       <PageHead
@@ -41,11 +41,18 @@ export default async function Learn() {
                 </h3>
                 <p className="mt-5 max-w-[54ch] text-lg">{c.summary}</p>
               </div>
-              <p>
-                {c.status === 'live'
-                  ? `${c.lessons} lessons, about ${c.minutes} minutes. ${c.level}. ${c.productId ? 'Included with the product.' : 'Free.'}`
-                  : 'Coming soon.'}
-              </p>
+              <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+                {i === 0 && first && !c.productId && (
+                  <Link href={`/learn/${c.slug}/${first.slug}/`} className="btn relative z-10">
+                    Start the course
+                  </Link>
+                )}
+                <p>
+                  {c.status === 'live'
+                    ? `${c.lessons} lessons, about ${c.minutes} minutes. ${c.level}. ${c.productId ? 'Included with the product.' : 'Free.'}`
+                    : 'Coming soon.'}
+                </p>
+              </div>
             </li>
           ))}
         </ul>

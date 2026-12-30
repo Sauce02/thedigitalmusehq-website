@@ -7,6 +7,8 @@ import { Prose } from '@/components/prose';
 import { Crumbs } from '@/components/seo';
 import { getUser } from '@/lib/auth';
 import { asUser } from '@/lib/db';
+import { STILL } from '@/lib/still';
+import { StillQuiz } from '@/components/still-quiz';
 import { canLearn, course, modules, progress } from '@/lib/learning';
 type P = { params: Promise<{ course: string; lesson: string }> };
 const get = async (p: P) => {
@@ -117,12 +119,22 @@ export default async function LessonPage(p: P) {
           <section className="mt-16">
             <h2 className="!text-3xl">Quick check</h2>
             <div className="mt-6">
-              <Quiz lesson={l.id} questions={l.quiz.map(({ q, options }) => ({ q, options }))} />
+              {STILL ? (
+                <StillQuiz quiz={l.quiz} />
+              ) : (
+                <Quiz lesson={l.id} questions={l.quiz.map(({ q, options }) => ({ q, options }))} />
+              )}
             </div>
           </section>
         )}
         <section className="mt-16 grid gap-10 border-t pt-10">
-          {u ? (
+          {STILL ? (
+            <p>
+              <Link className="btn" href={next ? `/learn/${c.slug}/${next.slug}/` : '/shop/'}>
+                {next ? `Next: ${next.title}` : 'You have finished. See the shop'}
+              </Link>
+            </p>
+          ) : u ? (
             <>
               <Complete lesson={l.id} done={!!mine?.done} next={next?.slug ?? null} />
               <Notes lesson={l.id} notes={mine?.notes ?? ''} />

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { categories, products } from '@/lib/catalog';
 import { env } from '@/lib/env';
+import { STILL } from '@/lib/still';
 import { articles, topics } from '@/lib/journal';
 import { courses, modules } from '@/lib/learning';
 import { TOOLS } from '@/lib/ai/tools';
@@ -21,8 +22,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ),
       )
     ).flat(),
-    u = (p: string, lastModified?: Date) => ({ url: env.siteUrl + p, lastModified });
-  return [
+    u = (p: string, lastModified?: Date) => ({
+      url: env.siteUrl + p,
+      lastModified: STILL ? undefined : lastModified,
+    });
+  const list = [
     ...[
       '/',
       '/shop/',
@@ -36,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       '/contact/',
       '/help/',
       '/faq/',
+      '/your-downloads/',
       '/privacy/',
       '/terms/',
       '/refund-policy/',
@@ -51,4 +56,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...lessons.map((l) => u(l)),
     ...TOOLS.map((t) => u(`/ai-tools/${t.slug}/`)),
   ];
+  return STILL ? list.filter((x) => !/\/(ai-tools|community)\//.test(x.url)) : list;
 }

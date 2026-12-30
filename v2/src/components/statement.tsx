@@ -42,7 +42,7 @@ export function Statement({ text }: { text: string }) {
     };
   }, []);
   return (
-    <p ref={ref} className="display max-w-[21ch] text-title !leading-[1.08]">
+    <p ref={ref} data-statement className="display max-w-[21ch] text-title !leading-[1.08]">
       {text.split(' ').map((w, i) => (
         <span key={i}>{w} </span>
       ))}

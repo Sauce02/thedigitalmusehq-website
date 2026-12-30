@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test --test-concurrency=1 tests/site.test.ts tests/pages.test.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "static": "node scripts/make-static.cjs"
   },
   "private": "true",
   "dependencies": {
@@ -42,11 +43,13 @@
     "@types/sanitize-html": "^2.16.2",
     "@types/three": "^0.188.0",
     "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
     "prettier": "^3.10.3",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2",
-    "wrangler": "^4.177.0"
+    "wrangler": "^4.177.0",
+    "yaml": "^2.8.0"
   },
   "type": "module"
 }

@@ -1,0 +1,40 @@
+# Publishes a test copy at https://v2-test.thedigitalmusehq-website.pages.dev and checks it there. The live site is not
+# touched. It also rehearses going back: 2.0, then the old site, then 2.0 again.
+name: Test copy of 2.0
+
+on:
+  push:
+    branches: [claude/project-thread-n3r419]
+    paths: ['v2/**', '.github/workflows/p*.yml']
+
+concurrency:
+  group: preview-v2
+  cancel-in-progress: true
+
+jobs:
+  new:
+    uses: ./.github/workflows/publish.yml
+    with: { site: '2.0', branch: v2-test }
+    secrets: inherit
+  check-new:
+    needs: new
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node v2/scripts/check-live.cjs https://v2-test.thedigitalmusehq-website.pages.dev new
+  back:
+    needs: check-new
+    uses: ./.github/workflows/publish.yml
+    with: { site: old, branch: v2-test }
+    secrets: inherit
+  check-back:
+    needs: back
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node v2/scripts/check-live.cjs https://v2-test.thedigitalmusehq-website.pages.dev old
+  again:
+    needs: check-back
+    uses: ./.github/workflows/publish.yml
+    with: { site: '2.0', branch: v2-test }
+    secrets: inherit

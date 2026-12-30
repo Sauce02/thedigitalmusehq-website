@@ -165,10 +165,6 @@
     font-variation-settings: 'opsz' var(--opsz);
     letter-spacing: -0.01em;
   }
-  h1 em,
-  h2 em {
-    font-size: 1.02em;
-  }
   a {
     color: inherit;
     text-underline-offset: 0.2em;
@@ -217,6 +213,15 @@
     line-height: 1.5;
     color: var(--muted);
     max-width: 44ch;
+  }
+  /* The plain-file site writes both prices; plain/early.js says which one to show. */
+  [data-cur] [data-c='or'],
+  [data-cur='NGN'] [data-c='USD'],
+  [data-cur='USD'] [data-c='NGN'] {
+    display: none;
+  }
+  .still-menu {
+    animation: rise 0.3s var(--ease);
   }
   .btn {
     display: inline-flex;
@@ -676,7 +681,7 @@
     }
   }
   .index-row .display {
-    font-size: clamp(1.5rem, 1rem + 3.2vw, 4rem);
+    font-size: clamp(2rem, 4.6vw, 4rem);
     overflow-wrap: anywhere;
     transition: translate 0.45s var(--ease);
   }

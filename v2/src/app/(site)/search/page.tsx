@@ -5,6 +5,7 @@ import type { Search } from '@/components/shop-view';
 import { products } from '@/lib/catalog';
 import { articles } from '@/lib/journal';
 import { courses } from '@/lib/learning';
+import { STILL } from '@/lib/still';
 import { visitorCurrency } from '@/lib/request';
 export const metadata = { title: 'Search', robots: { index: false } };
 export default async function SearchPage({ searchParams }: { searchParams: Search }) {
@@ -32,6 +33,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Searc
           </label>
           <button className="btn !min-h-14">Search</button>
         </form>
+        {STILL && <div data-search role="status" className="mt-8" />}
         {q && (
           <p role="status" className="mt-8 text-lg">
             {n

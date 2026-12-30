@@ -113,8 +113,8 @@ function setup({ canvas, w = 1, h = 1, ratio = 1, pages: N = 54, still = false }
     last = now;
     t += dt;
     const intro = still ? 1 : 1 - Math.pow(1 - Math.min(1, t / 2.2), 4);
-    // Opens, slows and stops within 4.5 seconds (WCAG 2.2.2). After that only the pointer and the scroll move it.
-    const c = Math.min(t, 4.5),
+    // Opens, slows and stops within 3.5 seconds (WCAG 2.2.2). After that only the pointer and the scroll move it.
+    const c = Math.min(t, 3.5),
       drift = still ? 0 : c - (c * c) / 9;
     u.uOpen.value = 0.12 + 0.88 * intro - s * 0.35;
     u.uTime.value = drift;
@@ -126,7 +126,7 @@ function setup({ canvas, w = 1, h = 1, ratio = 1, pages: N = 54, still = false }
       first = false;
       post('ready');
     }
-    raf = t < 4.5 || Math.abs(px - tx) + Math.abs(py - ty) > 0.002 ? requestAnimationFrame(frame) : 0;
+    raf = t < 3.5 || Math.abs(px - tx) + Math.abs(py - ty) > 0.002 ? requestAnimationFrame(frame) : 0;
   };
   let on = true;
   const wake = () => {

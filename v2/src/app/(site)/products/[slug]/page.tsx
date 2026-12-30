@@ -8,7 +8,7 @@ import { Share } from '@/components/share';
 import { StickyBuy } from '@/components/sticky-buy';
 import { Gallery } from '@/components/gallery';
 import { Icon } from '@/components/icons';
-import { Newsletter } from '@/components/newsletter';
+import { Amount } from '@/components/amount';
 import { Price, ProductCard, groundFor } from '@/components/product';
 import { Crumbs, JsonLd } from '@/components/seo';
 import { bundleItems, canDeliver, product, productReviews, recommended } from '@/lib/catalog';
@@ -16,12 +16,14 @@ import { getUser } from '@/lib/auth';
 import { getCart } from '@/lib/cart';
 import { env } from '@/lib/env';
 import { sharePicture } from '@/lib/share';
-import { money, pick } from '@/lib/money';
+import { pick } from '@/lib/money';
 import type { Currency } from '@/lib/money';
 import { canPayHere, ownCheckout, payableCurrency, payHere } from '@/lib/selling';
 import { storeLinks } from '@/lib/stores';
 import { visitorCurrency } from '@/lib/request';
 import { isSaved, owns } from '@/lib/viewer';
+import { settings } from '@/lib/settings';
+import { FREE_FILES, STILL } from '@/lib/still';
 import { date } from '@/lib/journal';
 
 type P = { params: Promise<{ slug: string }> };
@@ -62,26 +64,31 @@ export default async function ProductPage(props: P) {
   ]);
   const price = pick(p.prices, cur),
     free = price?.amount === 0;
-  const own = await ownCheckout(),
+  const s = await settings(),
+    own = await ownCheckout(),
     links = storeLinks(p.external);
   const naira = await payableCurrency(Object.keys(p.prices) as Currency[]);
   const mode: BuyMode = mine
     ? 'owned'
     : p.status !== 'live'
       ? 'soon'
-      : !price
-        ? 'closed'
-        : ready && free
-          ? 'free'
-          : ready && (await payHere(price.currency)).length
-            ? 'cart'
-            : ready && naira
-              ? 'switch'
-              : links.length
-                ? 'external'
-                : !own || (await canPayHere(price.currency))
-                  ? 'closed'
-                  : 'abroad';
+      : STILL && free
+        ? FREE_FILES[p.slug]
+          ? 'file'
+          : 'closed'
+        : !price
+          ? 'closed'
+          : ready && free
+            ? 'free'
+            : ready && (await payHere(price.currency)).length
+              ? 'cart'
+              : ready && naira
+                ? 'switch'
+                : links.length
+                  ? 'external'
+                  : !own || (await canPayHere(price.currency))
+                    ? 'closed'
+                    : 'abroad';
   const buy = (
     <Buy
       mode={mode}
@@ -92,7 +99,10 @@ export default async function ProductPage(props: P) {
       payIn={naira}
       cart={own}
       me={user?.email}
-      guide={price?.currency !== 'NGN'}
+      guide={STILL || price?.currency !== 'NGN'}
+      file={FREE_FILES[p.slug]}
+      source={s.newsletter ? `product:${p.slug}` : undefined}
+      ask={s.supportEmail}
     />
   );
   const url = `${env.siteUrl}/products/${p.slug}/`,
@@ -114,13 +124,16 @@ export default async function ProductPage(props: P) {
           brand: { '@type': 'Brand', name: 'The Digital Muse' },
           offers:
             p.status === 'live' && !['closed', 'abroad'].includes(mode)
-              ? Object.entries(p.prices).map(([c, a]) => ({
-                  '@type': 'Offer',
-                  price: (a!.amount / 100).toFixed(2),
-                  priceCurrency: c,
-                  availability: 'https://schema.org/InStock',
-                  url,
-                }))
+              ? Object.entries(p.prices)
+                  // Selar works out its own dollar price, so only the exact one is stated to search engines.
+                  .filter(([c]) => !STILL || c === 'NGN')
+                  .map(([c, a]) => ({
+                    '@type': 'Offer',
+                    price: (a!.amount / 100).toFixed(2),
+                    priceCurrency: c,
+                    availability: 'https://schema.org/InStock',
+                    url,
+                  }))
               : undefined,
           aggregateRating: p.reviews
             ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews }
@@ -155,9 +168,11 @@ export default async function ProductPage(props: P) {
             </a>
           )}
           <p className="mt-4 max-w-[52ch] text-lg sm:mt-6">{p.short}</p>
-          <p className="mt-4 text-3xl sm:mt-8">
-            <Price p={p} currency={cur} className="font-medium" />
-          </p>
+          {mode !== 'soon' && mode !== 'closed' && (
+            <p className="mt-4 text-3xl sm:mt-8">
+              <Price p={p} currency={cur} className="font-medium" />
+            </p>
+          )}
           {price && price.currency !== cur && (
             <p className="mt-1 text-muted">Sold in {price.currency}. Your bank converts it.</p>
           )}
@@ -165,13 +180,13 @@ export default async function ProductPage(props: P) {
             {buy}
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-x-6">
-            <Save kind="product" id={p.id} saved={saved} back={`/products/${p.slug}/`} />
+            {!STILL && <Save kind="product" id={p.id} saved={saved} back={`/products/${p.slug}/`} />}
             <Share title={p.name} url={url} what="product" />
           </div>
           {p.format.summary && (
             <div className="mt-6 border-t pt-6">
               <p>{p.format.summary}</p>
-              {(free || mode === 'cart') && (
+              {((free && !STILL) || mode === 'cart') && (
                 <p className="mt-2 text-muted">
                   {free
                     ? 'Your file opens on the next page, and we email you the link.'
@@ -279,27 +294,29 @@ export default async function ProductPage(props: P) {
           )}
         </section>
       )}
-      <section id="reviews" className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]">
-        <h2>Reviews</h2>
-        {reviews.length ? (
-          <ul className="grid gap-10">
-            {reviews.map((r, i) => (
-              <li key={i}>
-                <Stars n={r.rating} />
-                {r.title && <h3 className="mt-2">{r.title}</h3>}
-                <p className="mt-2 max-w-[60ch]">{r.body}</p>
-                <p className="mt-2 text-muted">
-                  {r.displayName}, verified buyer, {date(r.createdAt)}
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="max-w-[52ch] text-lg text-muted">
-            No reviews yet. Only people who have this product can write one, from their library.
-          </p>
-        )}
-      </section>
+      {(reviews.length > 0 || !STILL) && (
+        <section id="reviews" className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]">
+          <h2>Reviews</h2>
+          {reviews.length ? (
+            <ul className="grid gap-10">
+              {reviews.map((r, i) => (
+                <li key={i}>
+                  <Stars n={r.rating} />
+                  {r.title && <h3 className="mt-2">{r.title}</h3>}
+                  <p className="mt-2 max-w-[60ch]">{r.body}</p>
+                  <p className="mt-2 text-muted">
+                    {r.displayName}, verified buyer, {date(r.createdAt)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="max-w-[52ch] text-lg text-muted">
+              No reviews yet. Only people who have this product can write one, from their library.
+            </p>
+          )}
+        </section>
+      )}
       {p.faqs.length > 0 && (
         <section className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]">
           <h2>Before you buy</h2>
@@ -321,14 +338,6 @@ export default async function ProductPage(props: P) {
           </div>
         </section>
       )}
-      {mode === 'soon' || mode === 'closed' ? (
-        <section className="wrap pt-24">
-          <div className="stage-1 grid gap-8 p-7 sm:p-12 lg:grid-cols-2">
-            <h2>Hear when it opens</h2>
-            <Newsletter source={`product:${p.slug}`} />
-          </div>
-        </section>
-      ) : null}
       <section className="wrap py-24 lg:py-32">
         <h2>Goes well with</h2>
         <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -339,10 +348,12 @@ export default async function ProductPage(props: P) {
           ))}
         </ul>
       </section>
-      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && (
+      {(mode === 'cart' || mode === 'external' || mode === 'free' || mode === 'file') && price && (
         <StickyBuy>
           <div className="wrap flex items-center justify-between gap-4 py-3">
-            <span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>
+            <span className="font-semibold tnum">
+              <Amount prices={p.prices} currency={cur} />
+            </span>
             {mode === 'external' && links.length === 1 ? (
               <a href={links[0].url} className="btn btn-sm">
                 Buy on {links[0].store}

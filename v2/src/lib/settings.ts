@@ -2,6 +2,7 @@ import 'server-only';
 import { cache } from 'react';
 import { sql } from './db';
 import type { Currency } from './money';
+import { STILL } from './still';
 export type Settings = {
   announcement: { text: string; href: string };
   social: { label: string; url: string }[];
@@ -24,7 +25,8 @@ export const DEFAULTS: Settings = {
 };
 export const settings = cache(async (): Promise<Settings> => {
   const rows = await sql`select key, value from settings`;
-  return { ...DEFAULTS, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) } as Settings;
+  const s = { ...DEFAULTS, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) } as Settings;
+  return STILL ? { ...s, communityOpen: false, newsletter: false, selling: DEFAULTS.selling } : s;
 });
 export async function saveSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
   await sql`insert into settings (key, value) values (${key}, ${sql.json(value as never)})

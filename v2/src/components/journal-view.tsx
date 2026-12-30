@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { articles, topics } from '@/lib/journal';
 import { ArticleList } from './article-list';
 import { Newsletter } from './newsletter';
+import { STILL } from '@/lib/still';
 import type { Search } from './shop-view';
 export async function JournalView({ search, topic, not }: { search: Search; topic?: string; not?: string }) {
   const raw = (await search).q,
@@ -25,7 +26,11 @@ export async function JournalView({ search, topic, not }: { search: Search; topi
             ))}
           </ul>
         </nav>
-        <form role="search" className="grid w-full grid-cols-[1fr_auto] gap-2 sm:w-96">
+        <form
+          role="search"
+          action={STILL ? '/search/' : undefined}
+          className="grid w-full grid-cols-[1fr_auto] gap-2 sm:w-96"
+        >
           <label className="sr-only" htmlFor="jq">
             Search the Journal
           </label>
@@ -50,10 +55,12 @@ export async function JournalView({ search, topic, not }: { search: Search; topi
       ) : (
         <p className="display py-12 text-4xl">Nothing matches yet.</p>
       )}
-      <section className="stage-1 mt-20 grid gap-8 p-7 sm:p-12 lg:grid-cols-2">
-        <h2>New articles, by email</h2>
-        <Newsletter source="journal" />
-      </section>
+      {!STILL && (
+        <section className="stage-1 mt-20 grid gap-8 p-7 sm:p-12 lg:grid-cols-2">
+          <h2>New articles, by email</h2>
+          <Newsletter source="journal" />
+        </section>
+      )}
     </div>
   );
 }

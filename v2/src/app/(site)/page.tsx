@@ -1,29 +1,29 @@
 import Link from 'next/link';
 import { Bloom } from '@/components/bloom';
 import { Book } from '@/components/book';
-import { CategoryIndex } from '@/components/category-index';
+import { Amount } from '@/components/amount';
 import { JsonLd } from '@/components/seo';
 import { Newsletter } from '@/components/newsletter';
-import { ComingSoon, Price, ProductCard, groundFor, stageFor } from '@/components/product';
+import { ComingSoon, Price, ProductCard, groundFor } from '@/components/product';
 import { Reveal } from '@/components/reveal';
 import { Statement } from '@/components/statement';
 import { ToolPicker } from '@/components/tool-picker';
 import { aiOpen } from '@/lib/ai/status';
-import { bestsellers, categories, products, topReviews } from '@/lib/catalog';
+import { bestsellers, products, topReviews } from '@/lib/catalog';
 import { env } from '@/lib/env';
 import { articles, date } from '@/lib/journal';
 import { courses, modules } from '@/lib/learning';
 import { visitorCurrency } from '@/lib/request';
-import { money, pick } from '@/lib/money';
+import { pick } from '@/lib/money';
 import { settings } from '@/lib/settings';
+import { STILL } from '@/lib/still';
 import { AI, SITE } from '@/lib/site';
 
 export const metadata = { alternates: { canonical: '/' } };
 export default async function Home() {
-  const [cur, all, cats, best, posts, studio, ai, quotes, s] = await Promise.all([
+  const [cur, all, best, posts, studio, ai, quotes, s] = await Promise.all([
     visitorCurrency(),
     products(),
-    categories(),
     bestsellers(),
     articles({ limit: 3 }),
     courses(),
@@ -44,10 +44,8 @@ export default async function Home() {
   const sold = paid.filter((p) => p.status === 'live' && p.cover.src && pick(p.prices, cur)),
     side = sold.filter((p) => p.id !== flagship?.id && p.previews.length),
     shelf = [side[0], flagship, side[1]].filter((p): p is NonNullable<typeof p> => !!p?.cover.src);
-  const from = sold
-      .map((p) => pick(p.prices, cur))
-      .filter((x) => x && x.amount > 0)
-      .sort((a, b) => a!.amount - b!.amount)[0],
+  const cost = (p: (typeof all)[number]) => pick(p.prices, cur)?.amount ?? 0,
+    from = sold.filter((p) => cost(p) > 0).sort((a, b) => cost(a) - cost(b))[0],
     mixed = new Set(sold.map((p) => pick(p.prices, cur)?.currency)).size > 1;
   const parts = lead ? await modules(lead.id) : [];
   return (
@@ -103,7 +101,7 @@ export default async function Home() {
         <div>
           <h1
             style={{ '--opsz': 28 } as React.CSSProperties}
-            className="!text-[clamp(2.5rem,min(6.6vw+.4rem,13svh),7rem)] !leading-[.96] !tracking-[-.035em]"
+            className="!text-[clamp(2.5rem,min(7vw,13svh),6rem)] !leading-[.96] !tracking-[-.035em]"
           >
             {['A smarter way', 'to move'].map((l, i) => (
               <span key={l} className="line-mask">
@@ -136,7 +134,7 @@ export default async function Home() {
           </div>
           {from && !mixed && (
             <p className="rise mt-5 text-muted" style={{ '--d': '360ms' } as React.CSSProperties}>
-              From {money(from.amount, from.currency)}. Look inside before you buy.
+              From <Amount prices={from.prices} currency={cur} />. Look inside before you buy.
             </p>
           )}
         </div>
@@ -189,7 +187,7 @@ export default async function Home() {
       )}
 
       <section className="wrap sect">
-        <Statement text="The Digital Muse makes practical things for people changing how they work: books you act on, templates you fill in, courses you finish, and AI you stay in charge of." />
+        <Statement text="The Digital Muse makes practical things for people changing how they work: books you act on, templates you fill in and lessons you can use the same day." />
         <ul className="mt-16 grid gap-x-12 gap-y-10 lg:grid-cols-3">
           {(
             [
@@ -201,7 +199,7 @@ export default async function Home() {
               ],
               [
                 'Work smarter',
-                'Kits and AI tools that take on the repetitive work, each with the checks that keep it right.',
+                'Kits and prompts that take on the repetitive work, each with the checks that keep it right.',
                 '/shop/ai-productivity/',
                 'See AI and productivity',
               ],
@@ -224,24 +222,6 @@ export default async function Home() {
         </ul>
       </section>
 
-      <section className="wrap sect">
-        <h2 className="max-w-[14ch]">Find the shelf you need</h2>
-        <div className="mt-12">
-          <CategoryIndex
-            rows={cats
-              .filter((c) => c.live)
-              .map((c) => ({
-                slug: c.slug,
-                name: c.name,
-                short: c.short,
-                stage: stageFor(c.slug),
-                note: `${c.live} ${c.live === 1 ? 'product' : 'products'}`,
-                cover: all.find((p) => p.categorySlug === c.slug && p.cover.small)?.cover ?? null,
-              }))}
-          />
-        </div>
-      </section>
-
       {best.length > 0 && (
         <section className="wrap pb-24">
           <h2>Bestsellers</h2>
@@ -256,8 +236,8 @@ export default async function Home() {
       <section className="wrap pb-24 lg:pb-36">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2>New in the shop</h2>
-          <Link href="/shop/?sort=newest" className="link">
-            See everything, newest first
+          <Link href={STILL ? '/shop/' : '/shop/?sort=newest'} className="link">
+            {STILL ? 'See everything' : 'See everything, newest first'}
           </Link>
         </div>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-9 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-12">
@@ -266,11 +246,13 @@ export default async function Home() {
               key={p.id}
               delay={i * 80}
               className={
-                [
-                  fresh.length % 2 ? 'max-lg:col-span-2 lg:col-span-5' : 'lg:col-span-5',
-                  'lg:col-span-4 lg:mt-24',
-                  'lg:col-span-3 lg:mt-8',
-                ][i]
+                fresh.length === 2
+                  ? ['lg:col-span-6', 'lg:col-span-6'][i]
+                  : [
+                      fresh.length % 2 ? 'max-lg:col-span-2 lg:col-span-5' : 'lg:col-span-5',
+                      'lg:col-span-4 lg:mt-24',
+                      'lg:col-span-3 lg:mt-8',
+                    ][i]
               }
             >
               <ProductCard p={p} currency={cur} />
@@ -294,18 +276,20 @@ export default async function Home() {
         </section>
       )}
 
-      <section data-theme="dark" className="bg-[#19283d] text-ivory">
-        <div className="wrap sect">
-          <div className="mb-14 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
-            <h2 className="max-w-[12ch]">AI with a job to do</h2>
-            <p className="lede">
-              {AI.name} is eight focused tools. Each one asks the right questions first, so you spend less
-              time fixing the answer. {!ai && 'It is built and will open once we are ready to run it well.'}
-            </p>
+      {ai && (
+        <section data-theme="dark" className="bg-[#19283d] text-ivory">
+          <div className="wrap sect">
+            <div className="mb-14 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+              <h2 className="max-w-[12ch]">AI with a job to do</h2>
+              <p className="lede">
+                {AI.name} is eight focused tools. Each one asks the right questions first, so you spend less
+                time fixing the answer.
+              </p>
+            </div>
+            <ToolPicker open={ai} />
           </div>
-          <ToolPicker open={ai} />
-        </div>
-      </section>
+        </section>
+      )}
 
       {lead && (
         <section className="wrap sect grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-24">
@@ -324,7 +308,7 @@ export default async function Home() {
               </Link>
             </div>
           </div>
-          <ol className="grid gap-10">
+          <ol className="grid gap-10 max-lg:hidden">
             {parts.map((m, i) => (
               <Reveal as="li" key={m.id} className={`stage-${i % 3} p-6 sm:p-8 rounded-[2px]`}>
                 <h3 className="!text-2xl">{m.title}</h3>
@@ -348,7 +332,7 @@ export default async function Home() {
       )}
 
       {free.length > 0 && (
-        <section className="bg-sage">
+        <section className="bg-champagne">
           <div className="wrap grid gap-12 py-20 lg:grid-cols-[1fr_1.6fr] lg:py-28">
             <div>
               <h2>Free, and useful on its own</h2>

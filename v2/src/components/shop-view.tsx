@@ -4,6 +4,8 @@ import { visitorCurrency } from '@/lib/request';
 import { ComingSoon, ProductCard } from './product';
 import { ScrollTabs } from './scroll-tabs';
 import { ShopFilters } from './shop-filters';
+import { WhichOne } from './which-one';
+import { STILL } from '@/lib/still';
 export type Search = Promise<Record<string, string | string[] | undefined>>;
 const one = (x: string | string[] | undefined) => (Array.isArray(x) ? x[0] : x);
 export async function ShopView({
@@ -50,7 +52,7 @@ export async function ShopView({
         </ul>
       </ScrollTabs>
       {/* Sorting and filters earn their place once the shelf is longer than a screen or two. */}
-      {(names.length > 12 || filtered) && (
+      {!STILL && (names.length > 12 || filtered) && (
         <ShopFilters
           base={base}
           q={q}
@@ -84,6 +86,7 @@ export async function ShopView({
               </li>
             ))}
           </ul>
+          {whole && <WhichOne list={list} currency={cur} />}
           {soon.length > 0 && (
             <section className="mt-20">
               <h2 className="!text-4xl">On its way</h2>

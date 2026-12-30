@@ -12,7 +12,12 @@ export function Crumbs({ items }: { items: [string, string][] }) {
   return (
     <>
       <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap gap-x-2 text-muted">
+        {/* One link back on phones, where the full trail would wrap onto two or three lines. */}
+        <Link href={all.at(-2)![1]} className="inline-flex min-h-11 items-center gap-2 text-muted sm:hidden">
+          <span aria-hidden="true">←</span>
+          {all.at(-2)![0]}
+        </Link>
+        <ol className="flex flex-wrap gap-x-2 text-muted max-sm:hidden">
           {all.map(([t, h], i) => (
             <li key={h} className="flex gap-2">
               {i < all.length - 1 ? (

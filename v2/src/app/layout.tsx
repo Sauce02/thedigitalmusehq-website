@@ -36,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(env.siteUrl),
     title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
     description: SITE.description,
-    openGraph: { siteName: SITE.name, type: 'website', locale: 'en_GB', images: ['/images/og-2.jpg'] },
+    openGraph: { siteName: SITE.name, type: 'website', locale: 'en_GB', images: ['/images/og-3.jpg'] },
     twitter: { card: 'summary_large_image' },
     icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
     robots:

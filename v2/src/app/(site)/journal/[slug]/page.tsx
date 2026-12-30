@@ -15,6 +15,7 @@ import { article, articles, date } from '@/lib/journal';
 import { markdown } from '@/lib/markdown';
 import { visitorCurrency } from '@/lib/request';
 import { isSaved } from '@/lib/viewer';
+import { STILL } from '@/lib/still';
 type P = { params: Promise<{ slug: string }> };
 const get = async (p: P) => (await article((await p.params).slug)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> {
@@ -30,7 +31,7 @@ export async function generateMetadata(p: P): Promise<Metadata> {
       description: a.description,
       url: `/journal/${a.slug}/`,
       publishedTime: a.publishedAt.toISOString(),
-      modifiedTime: a.updatedAt.toISOString(),
+      modifiedTime: (STILL ? a.publishedAt : a.updatedAt).toISOString(),
       images: [sharePicture('journal', a.slug, a.title)],
     },
   };
@@ -56,7 +57,7 @@ export default async function ArticlePage(p: P) {
           image: sharePicture('journal', a.slug, a.title).url,
           description: a.description,
           datePublished: a.publishedAt.toISOString(),
-          dateModified: a.updatedAt.toISOString(),
+          dateModified: (STILL ? a.publishedAt : a.updatedAt).toISOString(),
           mainEntityOfPage: `${env.siteUrl}/journal/${a.slug}/`,
           author: {
             '@type': 'Organization',
@@ -81,7 +82,7 @@ export default async function ArticlePage(p: P) {
           <time dateTime={a.publishedAt.toISOString()}>{date(a.publishedAt)}</time>. {a.minutes} minute read.
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-x-6">
-          <Save kind="article" id={a.id} saved={saved} back={`/journal/${a.slug}/`} />
+          {!STILL && <Save kind="article" id={a.id} saved={saved} back={`/journal/${a.slug}/`} />}
           <Share title={a.title} url={url} what="article" />
         </div>
       </header>
@@ -159,12 +160,22 @@ export default async function ArticlePage(p: P) {
             ))}
           </ul>
         </div>
-        <div className="stage-1 h-fit p-7 sm:p-10">
-          <h2 className="!text-4xl">New articles, by email</h2>
-          <div className="mt-6">
-            <Newsletter source={`article:${a.slug}`} />
+        {STILL ? (
+          <div className="stage-1 h-fit p-7 sm:p-10">
+            <h2 className="!text-4xl">Free tools to use with it</h2>
+            <p className="mt-4 mb-6">A tracker, a self-check and a short course. No email address needed.</p>
+            <Link href="/free/" className="btn">
+              See the free resources
+            </Link>
           </div>
-        </div>
+        ) : (
+          <div className="stage-1 h-fit p-7 sm:p-10">
+            <h2 className="!text-4xl">New articles, by email</h2>
+            <div className="mt-6">
+              <Newsletter source={`article:${a.slug}`} />
+            </div>
+          </div>
+        )}
       </section>
     </article>
   );

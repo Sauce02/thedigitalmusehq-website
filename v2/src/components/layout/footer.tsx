@@ -1,6 +1,7 @@
 import { AI } from '@/lib/site';
 import Link from 'next/link';
 import { settings } from '@/lib/settings';
+import { STILL } from '@/lib/still';
 import { categories, products } from '@/lib/catalog';
 import { Newsletter } from '../newsletter';
 import { Mark } from '../mark';
@@ -24,7 +25,7 @@ export async function Footer() {
     {
       t: 'Explore',
       l: [
-        ['/ai-tools/', AI.name],
+        ...(STILL ? [] : [['/ai-tools/', AI.name]]),
         ['/learn/', 'Learning Studio'],
         ['/journal/', 'Journal'],
         ...(s.communityOpen ? [['/community/', 'Community']] : []),
@@ -37,7 +38,7 @@ export async function Footer() {
         ['/help/', 'Help'],
         ['/faq/', 'Common questions'],
         ['/contact/', 'Contact'],
-        ['/account/orders/', 'Your orders'],
+        STILL ? ['/your-downloads/', 'Find a download'] : ['/account/orders/', 'Your orders'],
       ],
     },
   ];
@@ -46,7 +47,7 @@ export async function Footer() {
       <div className="wrap pt-14 pb-8 sm:pt-20">
         <div className="grid gap-10 lg:gap-14 lg:grid-cols-[1.25fr_1.75fr]">
           <div className="foot-news">
-            {s.newsletter && (
+            {s.newsletter ? (
               <>
                 <h2 className="!text-lead">New work, now and then.</h2>
                 <p className="mt-4 mb-6 max-w-[38ch] text-muted">
@@ -54,26 +55,56 @@ export async function Footer() {
                 </p>
                 <Newsletter source="footer" />
               </>
+            ) : (
+              <p className="display max-w-[16ch] text-lead">
+                Think better.
+                <br />
+                Work smarter.
+                <br />
+                Build more.
+              </p>
             )}
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">
-            {cols.map((c) => (
-              <div key={c.t}>
-                <h3 className="mb-3">{c.t}</h3>
+          <nav aria-label="Footer" className="sm:grid sm:grid-cols-3 sm:gap-x-6">
+            {cols.map((c) => {
+              const links = (
                 <ul>
                   {c.l.map(([h, t]) => (
                     <li key={h}>
                       <Link
                         href={h}
-                        className="block py-1.5 text-muted no-underline hover:text-ivory hover:underline"
+                        className="block py-1.5 text-muted no-underline hover:text-ivory hover:underline max-sm:py-2.5"
                       >
                         {t}
                       </Link>
                     </li>
                   ))}
                 </ul>
-              </div>
-            ))}
+              );
+              // Folded on phones, where the full list is two screens long.
+              return (
+                <div key={c.t}>
+                  <details className="group border-t border-[#3a4c66] sm:hidden">
+                    <summary className="flex min-h-12 list-none items-center justify-between text-lg font-[560] [&::-webkit-details-marker]:hidden">
+                      {c.t}
+                      <span
+                        aria-hidden="true"
+                        className="text-2xl font-light transition-transform duration-300 group-open:rotate-45"
+                      >
+                        +
+                      </span>
+                    </summary>
+                    <div className="pb-4">{links}</div>
+                  </details>
+                  <div className="max-sm:hidden">
+                    <h2 className="mb-3 !text-xl !leading-tight !font-[560] !tracking-normal ![font-family:var(--font-ui)]">
+                      {c.t}
+                    </h2>
+                    {links}
+                  </div>
+                </div>
+              );
+            })}
           </nav>
         </div>
         <p

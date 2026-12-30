@@ -85,3 +85,44 @@ export const HELP: { id: string; title: string; items: QA[] }[] = [
     ],
   },
 ];
+/** The same questions for the plain-file site, which has no accounts and sells through Selar only. */
+export const HELP_STILL: typeof HELP = [
+  {
+    id: 'orders',
+    title: 'Orders and downloads',
+    items: [
+      {
+        q: 'How do I get my files?',
+        a: 'You buy on Selar, and the download link comes from there by email. Free resources download straight from this website.',
+      },
+      {
+        q: 'I did not get an email.',
+        a: 'Check your spam folder and the spelling of your address. [This page](/your-downloads/) shows how to find your files on Selar. If they are still missing, [write to us](/contact/) with your order number.',
+      },
+      { q: 'Do I need an account to buy?', a: 'No.' },
+    ],
+  },
+  {
+    id: 'payments',
+    title: 'Payments and refunds',
+    items: [
+      {
+        q: 'Which currencies can I pay in?',
+        a: 'Selar shows the currencies it accepts before you pay. Dollar prices on this website are approximate, and Selar shows the exact amount.',
+      },
+      {
+        q: 'Is it safe to pay?',
+        a: 'No payment is taken on this website. You enter your card or bank details on Selar, and we never see them.',
+      },
+      ...HELP[1].items.slice(2).map((x) => ({ ...x, a: x.a.replace('the store', 'Selar') })),
+    ],
+  },
+  {
+    ...HELP[2],
+    items: HELP[2].items.map((x) =>
+      x.q === 'Do I get updates?'
+        ? { ...x, a: 'When a product is updated, Selar gives you the new files.' }
+        : x,
+    ),
+  },
+];

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { ViewTransition } from 'react';
 import type { Product } from '@/lib/catalog';
-import { money, pick, type Currency } from '@/lib/money';
+import { pick, type Currency } from '@/lib/money';
+import { STILL } from '@/lib/still';
+import { Amount } from './amount';
 import { Book } from './book';
 
 export function Price({
@@ -18,13 +20,7 @@ export function Price({
   if (!x) return <span className={className}>Not on sale yet</span>;
   return (
     <span className={`tnum ${className}`}>
-      {x.amount === 0 ? 'Free' : money(x.amount, x.currency)}
-      {x.compareAt ? (
-        <s className="ml-2 text-muted font-normal">
-          <span className="sr-only">Was </span>
-          {money(x.compareAt, x.currency)}
-        </s>
-      ) : null}
+      <Amount prices={p.prices} currency={currency} was />
     </span>
   );
 }
@@ -121,7 +117,9 @@ export function ComingSoon({ p, heading: H = 'h3' }: { p: Product; heading?: 'h2
         </H>
         <p className="mt-2 max-w-[52ch]">{p.short}</p>
       </div>
-      <span className="link justify-self-start max-sm:col-start-2">Follow its progress</span>
+      <span className="link justify-self-start max-sm:col-start-2">
+        {STILL ? 'Read more' : 'Follow its progress'}
+      </span>
     </article>
   );
 }

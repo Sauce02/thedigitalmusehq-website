@@ -4,6 +4,12 @@ import { ContactForm } from '@/components/contact-form';
 import { PageHead } from '@/components/seo';
 import { getUser } from '@/lib/auth';
 import { settings } from '@/lib/settings';
+import { STILL } from '@/lib/still';
+const TOPICS = [
+  ['Customer support', 'Downloads, access and refunds. Include your order number if you have one.'],
+  ['Business enquiry', 'Group licences, training or other business questions.'],
+  ['Collaboration idea', 'Working together, guest content or affiliate questions.'],
+];
 export const metadata: Metadata = {
   title: 'Contact',
   description:
@@ -18,9 +24,26 @@ export default async function Contact() {
         We reply by email, usually within two working days.
       </PageHead>
       <div className="wrap grid gap-14 pb-28 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
-        <ContactForm name={u?.name} email={u?.email} />
+        {STILL ? (
+          <div>
+            <p className="text-lg">Pick a subject and your email app opens with it filled in.</p>
+            <ul className="mt-6">
+              {TOPICS.map(([t, d]) => (
+                <li key={t}>
+                  <a href={`mailto:${s.supportEmail}?subject=${encodeURIComponent(t)}`} className="index-row">
+                    <span className="display !text-4xl">{t}</span>
+                    <span className="link justify-self-start">Write an email</span>
+                    <span className="max-w-[52ch] text-muted">{d}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <ContactForm name={u?.name} email={u?.email} />
+        )}
         <aside className="stage-1 h-fit p-7 sm:p-10">
-          <h2 className="!text-3xl">Prefer email?</h2>
+          <h2 className="!text-3xl">{STILL ? 'No email app?' : 'Prefer email?'}</h2>
           <p className="mt-4">
             Write to{' '}
             <a href={`mailto:${s.supportEmail}`} className="break-words">
@@ -30,8 +53,16 @@ export default async function Contact() {
           </p>
           <h2 className="mt-10 !text-3xl">Looking for a file?</h2>
           <p className="mt-4">
-            Everything you have bought or claimed here is in{' '}
-            <Link href="/account/library/">your library</Link>.
+            {STILL ? (
+              <>
+                Your files come from Selar by email. <Link href="/your-downloads/">How to find them</Link>.
+              </>
+            ) : (
+              <>
+                Everything you have bought or claimed here is in{' '}
+                <Link href="/account/library/">your library</Link>.
+              </>
+            )}
           </p>
         </aside>
       </div>
