@@ -55,7 +55,11 @@ export async function Header() {
       )}
       <header className="sticky top-0 z-40 bg-bg">
         <nav aria-label="Main" className="wrap flex h-[4.5rem] items-center gap-2 sm:gap-4">
-          <Link href="/" aria-label="The Digital Muse, home" className="no-underline mr-auto lg:mr-10">
+          <Link
+            href="/"
+            aria-label="The Digital Muse, home"
+            className="no-underline mr-auto min-w-0 lg:mr-10 lg:shrink-0"
+          >
             <Wordmark />
           </Link>
           <NavLinks items={nav} />

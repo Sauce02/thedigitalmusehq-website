@@ -29,9 +29,12 @@ export function Mark({ size = 30 }: { size?: number }) {
     </svg>
   );
 }
+/** With very large text the name has no room beside the menu button: it wraps out of sight and the mark stays. */
 export const Wordmark = () => (
-  <span className="flex items-center gap-2 min-[381px]:gap-2.5">
-    <Mark />
+  <span className="flex h-[1.9rem] flex-wrap items-center gap-x-2 overflow-hidden min-[381px]:gap-x-2.5">
+    <span className="grid h-[1.9rem] place-items-center">
+      <Mark />
+    </span>
     <span className="font-display text-[1.3rem] min-[381px]:text-[1.45rem] leading-none tracking-tight whitespace-nowrap">
       <i>The</i> Digital Muse
     </span>

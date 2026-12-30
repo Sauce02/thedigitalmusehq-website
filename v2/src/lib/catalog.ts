@@ -138,6 +138,7 @@ export async function recommended(p: { id: string; categorySlug: string }, limit
   const all = (await products({ status: 'live' })).filter((x) => x.id !== p.id);
   const score = (x: Product) =>
     (together.includes(x.id) ? 100 - together.indexOf(x.id) : 0) +
+    (Object.keys(x.prices).length ? 20 : 0) + // what can be bought or downloaded today comes first
     (x.categorySlug === p.categorySlug ? 10 : 0) -
     x.position / 1000;
   return all.sort((a, b) => score(b) - score(a)).slice(0, limit);

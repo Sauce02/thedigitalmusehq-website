@@ -147,7 +147,8 @@
     font-variation-settings: 'opsz' var(--opsz);
   }
   h1 {
-    font-size: clamp(2.75rem, 7vw, 6rem);
+    font-size: clamp(min(2.75rem, 11.8vw), 7vw, 6rem);
+    overflow-wrap: break-word;
   }
   h2 {
     font-size: clamp(2.125rem, 4.6vw, 4rem);
@@ -169,6 +170,11 @@
     color: inherit;
     text-underline-offset: 0.2em;
     text-decoration-thickness: 1px;
+  }
+  /* Long names and email addresses break before they push a page sideways at very large text sizes. */
+  :is(p, li) a:not([class]),
+  :is(h2, h3) a {
+    overflow-wrap: anywhere;
   }
   a:not([class]),
   .prose a {
