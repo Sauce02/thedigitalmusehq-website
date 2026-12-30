@@ -7,7 +7,7 @@
 | R1 | Overseas sales create tax duties | Low while all paid checkout is on Selar or Nestuge | High | Decision D1. Ask an accountant who accounts for overseas VAT on those stores |
 | R2 | Real payment providers behave differently from the stand-ins | Medium | High | Sandbox tests before any live key. Blocks release |
 | R3 | Emails land in spam or never arrive | Medium | High | Files also open on the page after payment and in the library. Test real inboxes |
-| R4 | A staff password is stolen | Medium | High | Roles and audit log exist. Two-step sign-in is not built. Should block release |
+| R4 | A staff password is stolen | Medium | High | Roles and audit log exist. Two-step sign-in is required for every staff page. First setup needs a link sent to the staff member's email |
 | R5 | AI answers are wrong or manipulated | Medium | Medium | Warning on every tool, no access to customer data or the web. Test with the real model before opening |
 | R6 | AI bill runs away | Low | High | Hard monthly budget and daily limits, tested |
 | R7 | Policies do not match how 2.0 works | Certain today | High | LEGAL-CHANGES.md. Blocks release |
@@ -51,6 +51,20 @@
 | E17 | Odd addresses gave an error 500 | Fixed for search, order and download addresses. **Open:** `/products/%E0%A4%A/` |
 | E18 | Content security policy | `base-uri` fixed. **Open:** scripts still allow `unsafe-inline` |
 | E19 | Bank transfer offered for dollars | Fixed (switched off) |
-| E20 | No way to report a community post | Fixed, untested end to end |
+| E20 | No way to report a community post | Fixed. The reviewer tested it end to end on `ede5cf6` |
+| E21 | Someone with only a staff password could copy the setup key, or finish setup first | Fixed: setup needs a link sent to the staff member's email, each link has its own key, and unconfirmed keys were deleted. Someone who also controls the mailbox can still get in |
+| E22 | Dollar prices differ from Selar's pages ($7 and $7.53, $3 and $3.01, $5 and $3.76, seen by the reviewer on 30 December 2026) | Open. Needs the owner |
 
-Another risk: a staff account whose password is stolen before its owner first turns on two-step sign-in could be set up by the thief. The owner is emailed when it is turned on. Turn it on the day an account is made staff. If a phone and its recovery codes are lost, `npm run reset-two-step -- email` clears it.
+## Design review of `ede5cf6` (30 December 2026: 70.5 of 100, rejected, direction kept)
+
+| No. | Finding | State |
+|---|---|---|
+| D1, D2, D5 | Artwork never stopped, no product on the first screen, artwork crossed the headline | Changed. The artwork stops within 4.5 seconds |
+| D3 | A price on a product nobody can buy | Changed: the price stays hidden until there is a store link. The CV Kit still needs its link |
+| D4, D16 | Three cover styles with the old tagline; nobody named near the price | Waiting for the owner |
+| D7, D17 | Unopened sections and filters in the way | Changed: they appear when they have something in them |
+| D10, D11 | Buy button below the first phone screen; long phone footer; two email forms | Changed. Footer 1,573 to 1,339 px at 390 px wide |
+| D13, D14, D18, D19, D20, D21 | Wrapped menu, square shadows, empty search, sticky hover, small links, artwork colours | Changed |
+| D6, D8, D9, D12, D15, D22 | Pages that open alike, free downloads through checkout, account menu, number of type sizes, product comparison, course panel button | Open |
+
+If a phone and its recovery codes are lost, `npm run reset-two-step -- email` clears it.

@@ -24,7 +24,7 @@ Each entry separates fact, recommendation and assumption. Confidence is the buil
 
 ## D3. Own accounts instead of a sign-in service
 
-No per-user fee and one database, at the cost of owning the security work. Alternatives: Clerk, Auth0, Supabase Auth. No two-step sign-in exists yet; staff accounts should have it before launch (risk R4). **Confidence:** medium. **Needs:** independent security review.
+No per-user fee and one database, at the cost of owning the security work. Alternatives: Clerk, Auth0, Supabase Auth. Two-step sign-in is built for staff (risk R4). **Confidence:** medium. **Needs:** independent security review.
 
 ## D4. Cloudflare Workers through OpenNext
 
@@ -46,3 +46,7 @@ Owner's decision, 30 December 2026, because Meta uses Muse for AI. A quick searc
 ## D8. Colours
 
 The owner's design standard of 30 December 2026 sets ivory #F7F5F0, Midnight Navy #19283D, lavender #B8A6D9, champagne #D7C6A6 and sage #A7B8B0. Navy replaces the black of the first brief. White text on lavender, champagne or sage fails contrast, so panels in those colours carry navy text. A deeper violet, #56418F, is used only for hover, focus and small marks, because the lavender is too light to be seen as a line on ivory.
+
+## D9. Following the owner's content guide
+
+The owner sent a guide on how posts spread and asked for the website to follow it (30 December 2026). It names no sources, so it was used for ideas and not as evidence. What changed: the first screen names what is sold and shows real covers; real book pages come next; articles open with a short version and can carry a sourced bar chart; articles, products and courses can be sent by WhatsApp or copied; each has its own preview picture. Not used: urgency, bait or anything aimed at a single social network's rules. **Confidence:** medium that this helps readers, low on how much it changes sales, because nothing has been measured. **Cost:** drawing the pictures adds a drawing library. The Worker is 2.86 MB compressed; check the plan's size limit before adding more.

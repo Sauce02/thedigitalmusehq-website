@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0-alpha.3 (30 December 2026)
+
+- Home: the first screen says what is sold and for whom, with three real covers. Real book pages follow.
+- Journal: a short version at the top, bar charts written as text with a required source, linked sources. "Remote work in 2027" now also reports FlexJobs figures that point the other way from the older report.
+- Sharing: WhatsApp and copy link on articles, products and courses, and a preview picture for each, and for each shelf.
+- Security: first setup of two-step sign-in needs a link sent to the staff member's own address (E21).
+- Design review: see the table in docs/RISKS.md.
+- Database: migrations 0008 and 0009.
+
 ## 2.0.0-alpha.2, 30 December 2026
 
 - All paid checkout moved to Selar and Nestuge links, set per product in the admin; the site's own checkout is switched off

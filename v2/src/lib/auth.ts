@@ -51,7 +51,7 @@ export async function requireStaff(...roles: Role[]): Promise<User> {
   if (!passedTwoStep(u)) redirect('/two-step/');
   return u;
 }
-export async function issueToken(tx: Tx, userId: string, purpose: 'verify' | 'reset', hours: number) {
+export async function issueToken(tx: Tx, userId: string, purpose: 'verify' | 'reset' | 'two_step', hours: number) {
   const t = token();
   await tx`delete from auth_tokens where user_id = ${userId} and purpose = ${purpose}`;
   await tx`insert into auth_tokens (token_hash, user_id, purpose, expires_at) values (${sha256(t)}, ${userId}, ${purpose}, now() + ${hours} * interval '1 hour')`;
