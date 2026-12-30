@@ -19,7 +19,7 @@ type P = { params: Promise<{ slug: string }> };
 const get = async (p: P) => (await article((await p.params).slug)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> { const a = await get(p); return { title: a.title, description: a.description, alternates: { canonical: `/journal/${a.slug}/` }, authors: [{ name: a.author }], openGraph: { type: 'article', title: a.title, description: a.description, url: `/journal/${a.slug}/`, publishedTime: a.publishedAt.toISOString(), modifiedTime: a.updatedAt.toISOString(), images: [sharePicture('journal', a.slug, a.title)] } }; }
 export default async function ArticlePage(p: P) {
-  const a = await get(p), { html, heads } = markdown(a.body), url = `${env.siteUrl}/journal/${a.slug}/`;
+  const a = await get(p), { html, heads } = markdown(a.body, { charts: true }), url = `${env.siteUrl}/journal/${a.slug}/`;
   const [ids, more, cur, saved] = await Promise.all([sql`select product_id from article_products where article_id = ${a.id}`, articles({ not: a.id, limit: 3 }), visitorCurrency(), isSaved('article', a.id)]);
   const related = ids.length ? await products({ ids: ids.map((r) => r.product_id) }) : [];
   return <article>

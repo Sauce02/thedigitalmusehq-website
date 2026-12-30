@@ -4,7 +4,7 @@ import { Book } from '@/components/book';
 import { CategoryIndex } from '@/components/category-index';
 import { JsonLd } from '@/components/seo';
 import { Newsletter } from '@/components/newsletter';
-import { ComingSoon, Price, ProductCard, stageFor } from '@/components/product';
+import { ComingSoon, Price, ProductCard, groundFor, stageFor } from '@/components/product';
 import { Reveal } from '@/components/reveal';
 import { Statement } from '@/components/statement';
 import { ToolPicker } from '@/components/tool-picker';
@@ -35,7 +35,7 @@ export default async function Home() {
       <section className="wrap grid items-center gap-x-10 gap-y-8 pt-2 pb-14 sm:grid-cols-[1.12fr_1fr] sm:py-5 lg:min-h-[min(calc(100svh-4.5rem),58rem)] lg:gap-x-16">
         <div className="relative mx-auto grid w-full max-w-[21rem] place-items-center sm:order-2 sm:max-w-[min(44rem,88svh)]">
           <Bloom className="aspect-square w-full" />
-          {shelf.length > 0 && <ul className="absolute inset-x-0 bottom-[3%] flex items-end justify-center">{shelf.map((p, i) => <li key={p.id} className={i === 1 || shelf.length === 1 ? 'relative z-10 w-[43%]' : 'w-[29%] first:-mr-[3%] last:-ml-[3%]'}><Link href={`/products/${p.slug}/`} className="card block"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 300px, 40vw" priority /></Link></li>)}</ul>}
+          {shelf.length > 0 && <ul className="absolute inset-x-0 bottom-[3%] flex items-end justify-center">{shelf.map((p, i) => <li key={p.id} className={i === 1 || shelf.length === 1 ? 'relative z-10 w-[43%]' : 'w-[29%] first:-mr-[1.5%] last:-ml-[1%]'}><Link href={`/products/${p.slug}/`} className="card block"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 300px, 40vw" priority /></Link></li>)}</ul>}
         </div>
         <div>
           <h1 style={{ '--opsz': 28 } as React.CSSProperties} className="!text-[clamp(2.5rem,min(6.6vw+.4rem,13svh),7rem)] !leading-[.96] !tracking-[-.035em]">
@@ -47,12 +47,12 @@ export default async function Home() {
         </div>
       </section>
 
-      {flagship && <section className={`${stageFor(flagship.categorySlug)} overflow-clip`}><div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24 lg:py-28">
+      {flagship && <section className={`${groundFor(flagship)} overflow-clip`}><div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1fr_1.1fr] lg:gap-24 lg:py-28">
         <div className="mx-auto w-[min(72%,26rem)] lg:order-2"><Book cover={flagship.cover} name={flagship.name} sizes="(min-width:64rem) 416px, 70vw" live /></div>
         <div><h2>{flagship.name}</h2><p className="mt-6 max-w-[46ch] text-lg">{flagship.short}</p>
           <div className="mt-8 flex flex-wrap items-center gap-6"><Link href={`/products/${flagship.slug}/`} className="btn">See inside the book</Link><Price p={flagship} currency={cur} className="text-4xl font-medium" /></div>
         </div></div>
-        {flagship.previews.length > 0 && <div className="wrap pb-16 lg:pb-28"><h3 className="display !text-3xl !font-normal">Real pages from the book</h3><ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{flagship.previews.slice(0, 4).map((v) => <li key={v.src}><Link href={`/products/${flagship.slug}/`} className="block overflow-hidden shadow-md transition-transform duration-500 ease-out hover:-translate-y-1.5"><img src={v.src} alt={v.alt} loading="lazy" width={700} height={990} className="aspect-[4/5] w-full bg-ivory object-cover object-top" /></Link></li>)}</ul></div>}</section>}
+        {flagship.previews.length > 0 && <div className="wrap pb-16 lg:pb-28"><h3 className="display !text-3xl !font-normal">Real pages from the book</h3><ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">{flagship.previews.slice(0, 4).map((v) => <li key={v.src}><Link href={`/products/${flagship.slug}/`} className="block overflow-hidden shadow-md transition-transform duration-500 ease-out hover:-translate-y-1.5"><img src={v.small ?? v.src} srcSet={v.small && `${v.small} 480w, ${v.src} 820w`} sizes="(min-width:64rem) 23vw, 30vw" alt={v.alt} loading="lazy" width={700} height={990} className="aspect-[4/5] w-full bg-ivory object-cover object-top" /></Link></li>)}</ul></div>}</section>}
 
       <section className="wrap sect"><Statement text="The Digital Muse makes practical things for people changing how they work: books you act on, templates you fill in, courses you finish, and AI you stay in charge of." />
         <ul className="mt-16 grid gap-x-12 gap-y-10 lg:grid-cols-3">{([['Think better', 'Read the Journal, take a course and learn how a thing works before you spend money on it.', '/journal/', 'Read the Journal'], ['Work smarter', 'Kits and AI tools that take on the repetitive work, each with the checks that keep it right.', '/shop/ai-productivity/', 'See AI and productivity'], ['Build more', 'Templates, trackers and guides for a career, a client list or a business of your own.', '/collections/', 'See every collection']] as const).map(([t, d, h, l], i) => (

@@ -48,12 +48,14 @@
 | E14 | Strangers could lock an owner out | Fixed: guesses are counted per place, and known devices separately |
 | E15 | Long staff sessions, no device list | Fixed |
 | E16 | Older Paystack signature | Fixed: the newer one is used once its secret is set (switched off) |
-| E17 | Odd addresses gave an error 500 | Fixed for search, order and download addresses. **Open:** `/products/%E0%A4%A/` |
+| E17 | Odd addresses gave an error 500 | Fixed for search, order, download and shared-picture addresses. **Open:** addresses with broken encoding, such as `/products/%E0%A4%A/` and `/share/products/%E0%A4%A.png`. Next.js stops before our code runs, so this needs a rule in front of the site |
 | E18 | Content security policy | `base-uri` fixed. **Open:** scripts still allow `unsafe-inline` |
 | E19 | Bank transfer offered for dollars | Fixed (switched off) |
 | E20 | No way to report a community post | Fixed. The reviewer tested it end to end on `ede5cf6` |
-| E21 | Someone with only a staff password could copy the setup key, or finish setup first | Fixed: setup needs a link sent to the staff member's email, each link has its own key, and unconfirmed keys were deleted. Someone who also controls the mailbox can still get in |
+| E21 | Someone with only a staff password could copy the setup key, or finish setup first | Fixed: setup needs a link sent to the staff member's email, each link has its own key, and unconfirmed keys were deleted. Someone who also controls the mailbox can still get in. The reviewer tried seven ways round it on `28d4f0d` and none worked |
 | E22 | Dollar prices differ from Selar's pages ($7 and $7.53, $3 and $3.01, $5 and $3.76, seen by the reviewer on 30 December 2026) | Open. Needs the owner |
+| E23 | Any `?query` on a preview picture drew it again, with no limit | Fixed: such addresses go to the one plain address, which caches can hold for a week. No separate request limit |
+| E24 | An AI answer could draw a chart with an invented source | Fixed: only articles can draw charts |
 
 ## Design review of `ede5cf6` (30 December 2026: 70.5 of 100, rejected, direction kept)
 
@@ -61,7 +63,8 @@
 |---|---|---|
 | D1, D2, D5 | Artwork never stopped, no product on the first screen, artwork crossed the headline | Changed. The artwork stops within 4.5 seconds |
 | D3 | A price on a product nobody can buy | Changed: the price stays hidden until there is a store link. The CV Kit still needs its link |
-| D4, D16 | Three cover styles with the old tagline; nobody named near the price | Waiting for the owner |
+| D4 | Three cover styles with the old tagline | Changed after `6c67eb4`: 2.0 has the six matching covers the owner approved on 30 December 2026. The files on sale and the live site keep the old covers until the owner uploads new ones |
+| D16 | Nobody named near the price | Waiting for the owner |
 | D7, D17 | Unopened sections and filters in the way | Changed: they appear when they have something in them |
 | D10, D11 | Buy button below the first phone screen; long phone footer; two email forms | Changed. Footer 1,573 to 1,339 px at 390 px wide |
 | D13, D14, D18, D19, D20, D21 | Wrapped menu, square shadows, empty search, sticky hover, small links, artwork colours | Changed |

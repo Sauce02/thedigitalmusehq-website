@@ -84,28 +84,33 @@
   "cover": {
     "src": "/images/products/rwp27-complete-cover-900.webp",
     "small": "/images/products/rwp27-complete-cover-480.webp",
-    "alt": "Cover of The Remote Work Playbook 2027: a metro map linking Lagos, London, Toronto, New York, Mumbai, Johannesburg and Manila on a deep purple background",
+    "alt": "Cover of The Remote Work Playbook 2027: five fans of pages in lavender, champagne, sage and ivory opening from one spine, on navy",
     "width": 900,
-    "height": 1273
+    "height": 1273,
+    "ground": "lavender"
   },
   "previews": [
     {
       "src": "/images/previews/rwp27-complete-p3.webp",
+      "small": "/images/previews/rwp27-complete-p3-480.webp",
       "alt": "Contents page listing parts A to E, modules 01 to 14 and the career guides",
       "caption": "Contents"
     },
     {
       "src": "/images/previews/rwp27-complete-p9.webp",
+      "small": "/images/previews/rwp27-complete-p9-480.webp",
       "alt": "Module 1 opening page with its module card and lesson 1.1",
       "caption": "Module 1: the 2027 reality"
     },
     {
       "src": "/images/previews/rwp27-complete-p49.webp",
+      "small": "/images/previews/rwp27-complete-p49-480.webp",
       "alt": "Module 7 page on international remote employment with a table of verified job sources",
       "caption": "Module 7: Pathway A"
     },
     {
       "src": "/images/previews/rwp27-complete-p155.webp",
+      "small": "/images/previews/rwp27-complete-p155-480.webp",
       "alt": "First page of the 30-Day Implementation Workbook",
       "caption": "30-Day Implementation Workbook"
     }

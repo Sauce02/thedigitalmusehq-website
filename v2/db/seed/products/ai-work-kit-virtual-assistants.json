@@ -70,11 +70,10 @@
   "cover": {
     "src": "/images/products/ai-work-kit-va-cover-900.webp",
     "small": "/images/products/ai-work-kit-va-cover-480.webp",
-    "alt": "Cover of the AI Work Kit for Virtual Assistants: white serif title on a navy background with a gold outline checklist",
+    "alt": "Cover of the AI Work Kit for Virtual Assistants: a ring of twelve bundles of ivory pages, one of them navy, on champagne",
     "width": 900,
     "height": 1273,
-    "back": "#14243a",
-    "stage": "#e9e1cf"
+    "ground": "sage"
   },
   "previews": [
     {

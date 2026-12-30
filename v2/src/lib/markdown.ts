@@ -13,8 +13,9 @@ function chart(block: string) {
   return `<figure class="chart"><figcaption>${esc(m.title)}</figcaption><ul>${rows.map(([l, n]) => `<li><span>${esc(l)}</span><b>${n}${esc(unit)}</b><i aria-hidden="true" style="--v:${Math.min(100, (n / top) * 100).toFixed(1)}%"></i></li>`).join('')}</ul><p>Source: ${esc(m.source)}</p></figure>`;
 }
 /** Markdown from staff or from AI to safe HTML. Scripts, styles, frames and event handlers never survive. */
-export function markdown(src: string) {
-  const charts: string[] = []; src = src.replace(/\r\n/g, '\n').replace(/^```chart\n([\s\S]*?)\n```$/gm, (all, b: string) => { const c = chart(b); return c ? `\n\nMUSECHART${charts.push(c) - 1}X\n\n` : all; });
+/** Charts are for articles, where an editor has checked the source. Everywhere else, AI answers included, a chart block stays plain text. */
+export function markdown(src: string, { charts: drawn = false } = {}) {
+  const charts: string[] = []; src = src.replace(/\r\n/g, '\n').replace(/^```chart\n([\s\S]*?)\n```$/gm, (all, b: string) => { const c = drawn && chart(b); return c ? `\n\nMUSECHART${charts.push(c) - 1}X\n\n` : all; });
   const html = clean(marked.parse(src, { async: false, gfm: true }) as string, {
     allowedTags: ['h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'blockquote', 'code', 'pre', 'hr', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'img', 'del'],
     allowedAttributes: { a: ['href', 'rel'], img: ['src', 'alt', 'width', 'height', 'loading'], th: ['align'], td: ['align'], ol: ['start'] }, allowedSchemes: ['https', 'mailto'], allowProtocolRelative: false,

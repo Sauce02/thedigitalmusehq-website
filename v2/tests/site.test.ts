@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -242,7 +243,9 @@ test('sharing: preview pictures, WhatsApp, copy link, the short version and char
   for (const [path, kind] of [['/journal/remote-work-in-2027-what-the-numbers-say/', 'journal'], [`/products/${CSA}/`, 'products'], ['/learn/remote-work-start-with-the-facts/', 'learn'], ['/shop/ai-productivity/', 'shop']]) {
     const h = await (await fetch(SITE + path)).text(), src = h.match(/property="og:image" content="([^"]+)"/)?.[1]; assert.ok(src?.includes(`/share/${kind}/`), path); const r = await fetch(SITE + new URL(src!).pathname), b = Buffer.from(await r.arrayBuffer());
     assert.equal(r.status, 200); assert.equal(r.headers.get('content-type'), 'image/png'); assert.deepEqual([b.readUInt32BE(16), b.readUInt32BE(20)], [1200, 630]); assert.ok(b.length < 300_000, `${path} ${b.length}`); }
-  for (const u of ['/share/journal/nope.png', '/share/evil/x.png', '/share/products/..%2f..%2fetc.png']) assert.equal((await fetch(SITE + u)).status, 404, u);
+  for (const u of ['/share/journal/nope.png', '/share/evil/x.png', '/share/products/..%2f..%2fetc.png', '/share/products/%00.png', `/share/products/${CSA}`]) assert.equal((await fetch(SITE + u)).status, 404, u);
+  const again = await fetch(`${SITE}/share/products/${CSA}.png?x=1`, { redirect: 'manual' }); assert.deepEqual([again.status, again.headers.get('location')], [308, `/share/products/${CSA}.png`], 'one address for each picture');
+  const drawn = execFileSync('node', ['--conditions=react-server', '--import', 'tsx', '-e', "const { markdown } = require('./src/lib/markdown.ts'), b = '```chart\\ntitle: T\\nOne | 40\\nsource: Us\\n```'; console.log([markdown(b, { charts: true }), markdown(b)].map((x) => x.html.includes('class=\"chart\"')).join())"]).toString().trim(); assert.equal(drawn, 'true,false', 'an AI answer cannot draw a chart');
   const p = await page(); await p.context().grantPermissions(['clipboard-read', 'clipboard-write']); await p.goto(`${SITE}/journal/remote-work-in-2027-what-the-numbers-say/`); await p.getByRole('heading', { name: 'The short version' }).waitFor(); await p.locator('.chart', { hasText: 'Fully remote' }).getByText('4%').waitFor();
   const to = new URL((await p.getByRole('link', { name: 'Send on WhatsApp' }).first().getAttribute('href'))!); assert.equal(to.host, 'wa.me'); assert.match(to.searchParams.get('text')!, /what the numbers say\nhttp.*\/journal\//);
   await p.getByRole('button', { name: 'Copy link' }).first().click(); await p.getByText('Link copied').waitFor(); assert.match(await p.evaluate(() => navigator.clipboard.readText()), /\/journal\/remote-work-in-2027/); await p.context().close();

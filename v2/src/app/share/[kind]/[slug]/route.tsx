@@ -16,8 +16,12 @@ async function cover(src?: string) {
     return `data:image/${src.endsWith('png') ? 'png' : 'jpeg'};base64,${b.toString('base64')}`;
   } catch { return null; }
 }
-export async function GET(_: Request, { params }: { params: Promise<{ kind: string; slug: string }> }) {
-  const { kind, slug: file } = await params, slug = file.replace(/\.png$/, ''); let title = '', line = '', bg = IVORY, art: string | null = null;
+export async function GET(req: Request, { params }: { params: Promise<{ kind: string; slug: string }> }) {
+  // One address for each picture, so a cache can hold it: anything added after a question mark goes to the plain address instead of being drawn again.
+  const u = new URL(req.url), m = /^\/share\/([a-z]+)\/([a-z0-9-]{1,120})\.png$/.exec(u.pathname); void params;
+  if (!m) return new Response('Not found', { status: 404 });
+  if (u.search) return new Response(null, { status: 308, headers: { location: u.pathname, 'cache-control': 'public, max-age=86400' } });
+  const [, kind, slug] = m; let title = '', line = '', bg = IVORY, art: string | null = null;
   if (kind === 'journal') { const a = await article(slug); if (a) { title = a.title; line = `${a.minutes} minute read, with a one-page summary`; if (!a.keyPoints.length) line = `${a.minutes} minute read`; } }
   else if (kind === 'products') { const p = await product(slug); if (p) { title = p.name; line = p.short; bg = STAGE[p.categorySlug] ?? '#ebe7dd'; art = await cover(p.cover.small ?? p.cover.src); } }
   else if (kind === 'learn') { const c = await course(slug); if (c) { title = c.title; line = `${c.lessons} lessons, about ${c.minutes} minutes`; bg = '#a7b8b0'; } }

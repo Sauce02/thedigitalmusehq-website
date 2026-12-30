@@ -70,11 +70,10 @@
   "cover": {
     "src": "/images/products/csa-job-kit-cover-900.webp",
     "small": "/images/products/csa-job-kit-cover-480.webp",
-    "alt": "Cover of the Customer Service Advocate Job Kit: white serif title on a navy background with gold outline speech bubbles",
+    "alt": "Cover of the Customer Service Advocate Job Kit: two fans of pages, one ivory and one navy, facing each other on lavender",
     "width": 900,
     "height": 1273,
-    "back": "#14243a",
-    "stage": "#e9e1cf"
+    "ground": "champagne"
   },
   "previews": [
     {

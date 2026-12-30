@@ -8,9 +8,9 @@ import { storeLinks, type Links } from './stores';
 export type Product = {
   id: string; slug: string; name: string; kind: 'download' | 'bundle' | 'course' | 'free'; status: 'draft' | 'coming_soon' | 'live' | 'archived';
   featured: boolean; position: number; tagline: string; short: string; overview: string[]; benefits: string[]; forWho: string[]; notFor: string[];
-  included: { title: string; detail: string }[]; faqs: { q: string; a: string }[]; previews: { src: string; alt: string; caption: string }[];
+  included: { title: string; detail: string }[]; faqs: { q: string; a: string }[]; previews: { src: string; small?: string; alt: string; caption: string }[];
   format: { summary?: string; pages?: number; files?: number; delivery?: string };
-  cover: { src?: string; small?: string; alt?: string; width?: number; height?: number };
+  cover: { src?: string; small?: string; alt?: string; ground?: string; width?: number; height?: number };
   external: Links; seoTitle: string; seoDescription: string;
   category: string; categorySlug: string; variantId: string | null; prices: Prices;
   rating: number | null; reviews: number; publishedAt: Date | null; updatedAt: Date;

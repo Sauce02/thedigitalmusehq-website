@@ -76,11 +76,10 @@
   "cover": {
     "src": "/images/products/cv-kit-cover-900.webp",
     "small": "/images/products/cv-kit-cover-480.webp",
-    "alt": "Cover of the Professional CV Kit: white serif title on a navy background with a gold outline of a one-page CV",
+    "alt": "Cover of the Professional CV Kit: one finished CV in front of a fan of lavender pages, on ivory",
     "width": 900,
     "height": 1273,
-    "back": "#14243a",
-    "stage": "#e9e1cf"
+    "ground": "lavender"
   },
   "previews": [
     {

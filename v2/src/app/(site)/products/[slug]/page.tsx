@@ -9,7 +9,7 @@ import { StickyBuy } from '@/components/sticky-buy';
 import { Gallery } from '@/components/gallery';
 import { Icon } from '@/components/icons';
 import { Newsletter } from '@/components/newsletter';
-import { Price, ProductCard, stageFor } from '@/components/product';
+import { Price, ProductCard, groundFor } from '@/components/product';
 import { Crumbs, JsonLd } from '@/components/seo';
 import { bundleItems, canDeliver, product, productReviews, recommended } from '@/lib/catalog';
 import { getUser } from '@/lib/auth';
@@ -47,7 +47,7 @@ export default async function ProductPage(props: P) {
         aggregateRating: p.reviews ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews } : undefined }} />
       <div className="wrap pt-6"><Crumbs items={[['Shop', '/shop/'], [p.category, `/shop/${p.categorySlug}/`], [p.name, `/products/${p.slug}/`]]} /></div>
       <section className="wrap mt-4 grid gap-6 sm:mt-6 sm:gap-10 lg:grid-cols-2 lg:gap-16">
-        <div className={`${stageFor(p.categorySlug)} grid place-items-center px-[31%] py-[7%] sm:px-[16%] sm:py-[12%] lg:py-20 overflow-clip rounded-[2px]`}><ViewTransition name={`cover-${p.slug}`}><div className="w-full max-w-96"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 384px, 65vw" live priority /></div></ViewTransition></div>
+        <div className={`${groundFor(p)} grid place-items-center px-[31%] py-[7%] sm:px-[16%] sm:py-[12%] lg:py-20 overflow-clip rounded-[2px]`}><ViewTransition name={`cover-${p.slug}`}><div className="w-full max-w-96"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 384px, 65vw" live priority /></div></ViewTransition></div>
         <div className="self-center">
           <h1 className="!text-title">{p.name}</h1>
           {p.reviews > 0 && <a href="#reviews" className="mt-4 inline-flex items-center gap-3"><Stars n={p.rating!} />{p.rating!.toFixed(1)} from {p.reviews} {p.reviews === 1 ? 'review' : 'reviews'}</a>}
@@ -56,7 +56,7 @@ export default async function ProductPage(props: P) {
           {price && price.currency !== cur && <p className="mt-1 text-muted">Sold in {price.currency}. Your bank converts it.</p>}
           <div id="buy" className="mt-4 sm:mt-6">{buy}</div>
           <div className="mt-4 flex flex-wrap items-center gap-x-6"><Save kind="product" id={p.id} saved={saved} back={`/products/${p.slug}/`} /><Share title={p.name} url={url} what="product" /></div>
-          {p.format.summary && <div className="mt-6 border-t pt-6"><p>{p.format.summary}</p>{mode !== 'external' && <p className="mt-2 text-muted">{free ? 'Your file opens on the next page, and we email you the link.' : 'Your files open straight after checkout, with a copy of the links by email.'}</p>}{!free && <p className="mt-2 text-muted">You can ask for a refund within 14 days. <Link href="/refund-policy/">Read the refund policy</Link></p>}</div>}
+          {p.format.summary && <div className="mt-6 border-t pt-6"><p>{p.format.summary}</p>{(free || mode === 'cart') && <p className="mt-2 text-muted">{free ? 'Your file opens on the next page, and we email you the link.' : 'Your files open straight after checkout, with a copy of the links by email.'}</p>}{!free && <p className="mt-2 text-muted">You can ask for a refund within 14 days. <Link href="/refund-policy/">Read the refund policy</Link></p>}</div>}
         </div>
       </section>
       {inside.length > 0 && <section className="wrap pt-24"><h2>In this bundle</h2><ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{inside.map((x) => <li key={x.id}><ProductCard p={x} currency={cur} /></li>)}</ul></section>}
