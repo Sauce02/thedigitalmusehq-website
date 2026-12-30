@@ -133,6 +133,7 @@ await sql.begin(async (tx) => {
   }
 
   const site = read('settings.json');
+  site.social = site.social?.filter((x: { url: string }) => x.url);
   for (const k of ['announcement', 'social', 'founder'])
     if (site[k])
       await tx`insert into settings (key, value) values (${k}, ${j(site[k])}) on conflict (key) do nothing`;

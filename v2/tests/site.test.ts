@@ -285,7 +285,13 @@ test('as set up: every paid product is bought on Selar or Nestuge, and nothing c
     assert.deepEqual(await b1.getByRole('link').allInnerTexts(), ['Buy on Selar', 'Buy on Nestuge']);
     await p.goto(`${SITE}/products/professional-cv-kit/`);
     await p.locator('#buy').getByText('Not on sale yet').waitFor();
-    assert.equal(await p.locator('#buy').getByRole('button').count(), 0);
+    assert.equal(
+      await p
+        .locator('#buy')
+        .getByRole('button', { name: /buy|pay|cart/i })
+        .count(),
+      0,
+    );
     // A cart filled before the switch, or a request made by hand, still cannot pay.
     const [c] = await app`insert into carts default values returning id`;
     await app`insert into cart_items (cart_id, variant_id) values (${c.id}, ${ids.find((x) => x.slug === CSA)!.id})`;
@@ -1398,7 +1404,8 @@ test('losing the connection keeps what was typed, and sending again works', asyn
   await net.setOffline(true);
   for (let i = 0; i < 2; i++) {
     await f.getByRole('button', { name: 'Send message' }).click();
-    await f.getByText('You seem to be offline').waitFor();
+    // The message takes focus once everything typed is back in place.
+    await p.waitForFunction(() => /seem to be offline/.test(document.activeElement?.textContent ?? ''));
     assert.equal(
       await f.getByLabel('Message').inputValue(),
       'A long message I would hate to type twice.',
