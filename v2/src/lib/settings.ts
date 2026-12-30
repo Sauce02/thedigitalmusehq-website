@@ -13,7 +13,7 @@ export type Settings = {
 export const DEFAULTS: Settings = {
   announcement: { text: '', href: '' }, social: [], founder: { show: false, name: '', role: '', intro: '' },
   supportEmail: 'support@thedigitalmusehq.com',
-  ai: { model: 'claude-opus-5-6', monthlyBudgetUsd: 0 }, // 0 keeps Muse AI closed until the owner sets a budget
+  ai: { model: 'claude-opus-5-6', monthlyBudgetUsd: 0 }, // 0 keeps AI closed until the owner sets a budget
   communityOpen: false, newsletter: true,
 };
 export const settings = cache(async (): Promise<Settings> => {

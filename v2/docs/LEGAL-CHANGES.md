@@ -7,7 +7,7 @@
 - **Accounts.** "If you create an account we keep your name, email address, an encrypted form of your password, your orders, downloads, saved items, notes and course progress. You can download this data or delete your account in Settings. After deletion we keep your order records, and the email address on them, so that you can still get what you paid for and we can meet tax rules."
 - **Payments.** "Paystack or Flutterwave takes your payment on its own page. We receive the result, amount and reference. We never see your full card number."
 - **Email.** "Resend sends our emails."
-- **Muse AI.** "What you type into Muse AI goes to Anthropic, which runs the model. Anthropic may keep it for up to 30 days for safety checks. We save the conversation to your account unless you choose private mode. Do not enter passwords, card details or ID numbers."
+- **AI tools.** "What you type into the AI tools goes to Anthropic, which runs the model. Anthropic may keep it for up to 30 days for safety checks. We save the conversation to your account unless you choose private mode. Do not enter passwords, card details or ID numbers."
 - **Hosting.** Name the database host and region once chosen.
 - **Newsletter.** "We email you only after you confirm. Every email has an unsubscribe link."
 - **Page counts.** "We count page views without cookies and without identifying you."
@@ -26,7 +26,7 @@ All are needed for something you asked for. None is for advertising.
 
 - Buying directly from The Digital Muse as well as through Selar, and when a contract is formed.
 - Account responsibility, and closing an account that breaks the terms.
-- Muse AI can be wrong and is not legal, financial or medical advice.
+- AI answers can be wrong and is not legal, financial or medical advice.
 - Community rules, before Community opens.
 
 ## Refunds: decide

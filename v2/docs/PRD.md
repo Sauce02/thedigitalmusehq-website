@@ -13,7 +13,7 @@ People anywhere who are changing how they work: job seekers, freelancers, virtua
 | --- | --- | --- |
 | Store | Sell digital products in the buyer's currency | Cart, guest checkout, coupons, bundles, free products, partner-store links |
 | Muse Library | Keep everything a customer owns in one place | Files, versions, receipts, saved items |
-| Muse AI | Eight focused tools that ask the right questions first | Muse Chat, Prompt Architect, Research Assistant, Career Companion, Business Builder, Workflow Designer, Content Studio, Learning Companion |
+| AI tools, called The Thinking Room | Eight focused tools that ask the right questions first | Thinking Partner, Prompt Architect, Research Assistant, Career Companion, Business Builder, Workflow Designer, Content Studio, Learning Companion |
 | Learning Studio | Short lessons used the same day | Courses, lessons, quizzes, notes, progress |
 | Muse Journal | Dated, sourced writing that brings people in | Topics, authors, related products |
 | Muse Community | Groups for people doing the same work | Foundations and waiting list; opened from admin when someone can moderate |

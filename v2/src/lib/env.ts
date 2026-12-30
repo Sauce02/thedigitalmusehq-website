@@ -16,7 +16,7 @@ export const env = {
   get resendKey() { return v('RESEND_API_KEY'); },
   get resendUrl() { return v('RESEND_BASE_URL') ?? 'https://api.resend.com'; },
   get emailFrom() { return v('EMAIL_FROM') ?? 'The Digital Muse <hello@thedigitalmusehq.com>'; },
-  get aiKey() { return v('MUSE_AI_API_KEY'); },
+  get aiKey() { return v('AI_API_KEY'); },
   get aiUrl() { return v('MUSE_AI_BASE_URL'); },
   get jobsSecret() { return v('JOBS_SECRET'); },
 };

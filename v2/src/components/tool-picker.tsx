@@ -1,4 +1,5 @@
 'use client';
+import { AI } from '@/lib/site';
 import Link from 'next/link';
 import { useState } from 'react';
 import { AnimatePresence, LazyMotion, domAnimation, m, useReducedMotion } from 'motion/react';
@@ -16,7 +17,7 @@ export function ToolPicker({ open }: { open: boolean }) {
           <h3 className="!text-2xl">{t.does}</h3>
           <p className="mt-6 mb-3 text-muted">You give it:</p>
           <dl className="grid gap-4">{t.fields.map((f) => <div key={f.name} className={`border border-[#5d5470] px-4 py-3 ${f.long ? 'min-h-20' : ''}`}><dt className="font-medium">{f.label}</dt>{(f.hint || f.options) && <dd className="text-muted">{f.hint ?? f.options!.join(', ')}</dd>}</div>)}</dl>
-          <p className="mt-auto pt-8">{open ? <Link href={`/muse-ai/${t.slug}/`} className="btn">Open {t.name}</Link> : <Link href="/muse-ai/" className="link">See how Muse AI will work</Link>}</p>
+          <p className="mt-auto pt-8">{open ? <Link href={`/ai-tools/${t.slug}/`} className="btn">Open {t.name}</Link> : <Link href="/ai-tools/" className="link">See how {AI.name} will work</Link>}</p>
         </m.div></AnimatePresence></LazyMotion>
     </div>
   );

@@ -12,7 +12,7 @@ Last updated 30 December 2026.
 | 6 Accounts, cart, payments | Built, tested against stand-ins. Needs real test keys |
 | 7 Orders, delivery, library | Built, tested against stand-ins |
 | 8 Admin and content | Done |
-| 9 Muse AI and Learning | Built. Muse AI needs a key and a budget |
+| 9 AI tools and Learning | Built. The AI tools need a key and a budget |
 | 10 SEO, analytics, email | Built. Email needs a Resend key |
 | 11 Security, accessibility, quality | Automated checks pass. Real devices and real providers remain |
 | 12 Production | Not started. Needs approval |

@@ -3,7 +3,7 @@ import { marked } from 'marked';
 import clean from 'sanitize-html';
 import { env } from './env';
 const slug = (s: string) => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[^;]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-/** Markdown from staff or from Muse AI to safe HTML. Scripts, styles, frames and event handlers never survive. */
+/** Markdown from staff or from AI to safe HTML. Scripts, styles, frames and event handlers never survive. */
 export function markdown(src: string) {
   const html = clean(marked.parse(src, { async: false, gfm: true }) as string, {
     allowedTags: ['h2', 'h3', 'h4', 'p', 'ul', 'ol', 'li', 'strong', 'em', 'a', 'blockquote', 'code', 'pre', 'hr', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'img', 'del'],

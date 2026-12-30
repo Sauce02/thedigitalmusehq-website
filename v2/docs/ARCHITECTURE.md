@@ -8,7 +8,7 @@ browser ── Cloudflare Worker (Next.js 16 through OpenNext)
               ├─ R2 bucket (private)             customer files, uploaded pictures
               ├─ Paystack / Flutterwave          payments
               ├─ Resend                          email
-              └─ Claude API                      Muse AI
+              └─ Claude API                      AI tools
         5-minute timer ── /api/jobs/run/         unfinished payments, unsent email, clean-up
 ```
 
@@ -41,9 +41,9 @@ browser ── Cloudflare Worker (Next.js 16 through OpenNext)
 
 Downloads check that the entitlement still stands on every request. Email links are signed and last 7 days. Each product can be downloaded 30 times a day.
 
-## Muse AI
+## AI tools
 
-Runs on our server only. It stays closed until a key is set **and** admin has set a monthly budget. Before each answer the largest possible cost is reserved against that budget; after it, the real cost is recorded. Each tool has a daily limit per customer. Private conversations are not saved. Default model `claude-opus-5-6`; admin can pick a cheaper one. Anthropic may keep messages for up to 30 days, which the Muse AI page states.
+Runs on our server only. It stays closed until a key is set **and** admin has set a monthly budget. Before each answer the largest possible cost is reserved against that budget; after it, the real cost is recorded. Each tool has a daily limit per customer. Private conversations are not saved. Default model `claude-opus-5-6`; admin can pick a cheaper one. Anthropic may keep messages for up to 30 days, which the AI tools page states.
 
 ## Security
 

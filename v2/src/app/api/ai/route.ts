@@ -1,3 +1,4 @@
+import { AI } from '@/lib/site';
 import { z } from 'zod';
 import { answer, firstMessage, LIMITS, MODELS, start, type Msg } from '@/lib/ai/run';
 import { aiOpen } from '@/lib/ai/status';
@@ -11,8 +12,8 @@ const Body = z.object({ tool: z.string().max(40), fields: z.record(z.string(), z
 const no = (error: string, status: number) => Response.json({ error }, { status, headers: { 'Cache-Control': 'no-store' } });
 export async function POST(req: Request) {
   if (!sameOrigin(req)) return no('This request did not come from our website.', 403);
-  const u = await getUser(); if (!u) return no('Sign in to use Muse AI.', 401);
-  if (!(await aiOpen())) return no('Muse AI is not open yet.', 503);
+  const u = await getUser(); if (!u) return no(`Sign in to use ${AI.name}.`, 401);
+  if (!(await aiOpen())) return no(`${AI.name} is not open yet.`, 503);
   const p = Body.safeParse(await req.json().catch(() => null));
   if (!p.success) return no(`Messages can be up to ${LIMITS.message.toLocaleString('en-GB')} characters.`, 400);
   const b = p.data, tool = toolBySlug(b.tool); if (!tool) return no('We do not have that tool.', 404);

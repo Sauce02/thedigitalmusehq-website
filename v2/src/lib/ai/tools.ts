@@ -1,8 +1,9 @@
-/** The eight Muse AI tools: what each one asks for, and the instructions it works under. Safe to import anywhere; the instructions are only sent from the server. */
+/** The eight AI tools: what each one asks for, and the instructions it works under. Safe to import anywhere; the instructions are only sent from the server. */
+import { AI } from '../site';
 export type AiField = { name: string; label: string; hint?: string; long?: boolean; options?: string[]; required?: boolean };
 export type AiTool = { slug: string; name: string; does: string; fields: AiField[]; go: string; follow: string };
 export const TOOLS: AiTool[] = [
-  { slug: 'muse-chat', name: 'Muse Chat', does: 'Think a problem through in conversation.', go: 'Send', follow: 'Reply', fields: [{ name: 'message', label: 'What is on your mind?', long: true, required: true }] },
+  { slug: 'chat', name: AI.chat, does: 'Think a problem through in conversation.', go: 'Send', follow: 'Reply', fields: [{ name: 'message', label: 'What is on your mind?', long: true, required: true }] },
   { slug: 'prompt-architect', name: 'Prompt Architect', does: 'Turn a rough idea into a prompt you can reuse.', go: 'Write the prompt', follow: 'Ask for a change', fields: [
     { name: 'task', label: 'What should the AI do?', long: true, required: true }, { name: 'context', label: 'What does it need to know?', hint: 'Audience, source material, examples', long: true }, { name: 'output', label: 'What should come back?', hint: 'For example, a table with three columns' }] },
   { slug: 'research-assistant', name: 'Research Assistant', does: 'Plan a research question and make sense of material you paste in.', go: 'Start', follow: 'Ask about this', fields: [

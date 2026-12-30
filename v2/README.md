@@ -1,6 +1,6 @@
 # The Digital Muse 2.0
 
-Store, library, Muse AI, Learning Studio, Journal, Community foundations and admin, in one Next.js application.
+Store, library, AI tools, Learning Studio, Journal, Community foundations and admin, in one Next.js application.
 It lives in `v2/` beside the current Astro site and does not change it. The live site is still built from the repository root.
 
 | Document | What it covers |
@@ -29,7 +29,7 @@ npm run dev                       # http://localhost:3000
 ```
 
 Create an account on the site, then `npm run make-admin -- you@example.com` opens `/admin/` for it.
-Without provider keys the site says so: checkout is closed, emails wait in the outbox marked "held", and Muse AI stays shut.
+Without provider keys the site says so: checkout is closed, emails wait in the outbox marked "held", and the AI tools stay shut.
 
 ## Check it
 

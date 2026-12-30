@@ -99,7 +99,7 @@ await sql.begin(async (tx) => {
   const groups: [string, string, string][] = [['remote-careers', 'Remote careers', 'Applications, interviews and working across time zones.'], ['working-with-ai', 'Working with AI', 'Prompts that worked, prompts that did not, and how you check the results.'],
     ['building-a-business', 'Building a business', 'Pricing, first customers and digital products.'], ['study-hall', 'Study hall', 'Learn alongside other people taking the courses.']];
   for (const [i, x] of groups.entries()) await tx`insert into community_groups (slug, name, description, position) values (${x[0]}, ${x[1]}, ${x[2]}, ${i + 1}) on conflict (slug) do nothing`;
-  for (const t of ['muse-chat', 'prompt-architect', 'research-assistant', 'career-companion', 'business-builder', 'workflow-designer', 'content-studio', 'learning-companion'])
+  for (const t of ['chat', 'prompt-architect', 'research-assistant', 'career-companion', 'business-builder', 'workflow-designer', 'content-studio', 'learning-companion'])
     await tx`insert into ai_tools (slug) values (${t}) on conflict (slug) do nothing`;
 });
 console.log('products', (await sql`select count(*)::int as n from products`)[0].n);

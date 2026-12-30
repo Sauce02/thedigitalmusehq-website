@@ -1,3 +1,4 @@
+import { AI } from '@/lib/site';
 import Link from 'next/link';
 import { settings } from '@/lib/settings';
 import { categories } from '@/lib/catalog';
@@ -8,7 +9,7 @@ export async function Footer() {
   const [s, cats] = await Promise.all([settings(), categories()]);
   const cols = [
     { t: 'Shop', l: [['/shop/', 'Everything'], ...cats.filter((c) => c.live).map((c) => [`/shop/${c.slug}/`, c.name]), ['/bundles/', 'Bundles'], ['/free/', 'Free resources']] },
-    { t: 'Explore', l: [['/muse-ai/', 'Muse AI'], ['/learn/', 'Learning Studio'], ['/journal/', 'Journal'], ['/community/', 'Community'], ['/about/', 'About']] },
+    { t: 'Explore', l: [['/ai-tools/', AI.name], ['/learn/', 'Learning Studio'], ['/journal/', 'Journal'], ['/community/', 'Community'], ['/about/', 'About']] },
     { t: 'Help', l: [['/help/', 'Help'], ['/faq/', 'Common questions'], ['/contact/', 'Contact'], ['/account/orders/', 'Your orders'], ['/refund-policy/', 'Refunds'], ['/terms/', 'Terms'], ['/privacy/', 'Privacy'], ['/cookies/', 'Cookies']] },
   ];
   return (

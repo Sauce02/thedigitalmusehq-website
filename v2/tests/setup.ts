@@ -38,7 +38,7 @@ export async function up() {
     send(404, {});
   });
   await new Promise<void>((ok) => server.listen(3199, ok)); const F = 'http://localhost:3199';
-  site = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], { stdio: process.env.LOG ? 'inherit' : ['ignore', 'ignore', 'inherit'], env: { ...process.env, SITE_URL: SITE, DATABASE_URL: APP, APP_SECRET: 'test-secret-that-is-long-enough-0123456789', PAYSTACK_SECRET_KEY: KEYS.paystack, PAYSTACK_BASE_URL: `${F}/ps`, FLUTTERWAVE_SECRET_KEY: KEYS.flw, FLUTTERWAVE_WEBHOOK_HASH: KEYS.hash, FLUTTERWAVE_BASE_URL: `${F}/fw`, RESEND_API_KEY: 'fake', RESEND_BASE_URL: `${F}/mail`, MUSE_AI_API_KEY: 'fake-ai-key', MUSE_AI_BASE_URL: `${F}/ai`, JOBS_SECRET: KEYS.jobs } });
+  site = spawn('node', ['node_modules/next/dist/bin/next', 'start', '-p', String(PORT)], { stdio: process.env.LOG ? 'inherit' : ['ignore', 'ignore', 'inherit'], env: { ...process.env, SITE_URL: SITE, DATABASE_URL: APP, APP_SECRET: 'test-secret-that-is-long-enough-0123456789', PAYSTACK_SECRET_KEY: KEYS.paystack, PAYSTACK_BASE_URL: `${F}/ps`, FLUTTERWAVE_SECRET_KEY: KEYS.flw, FLUTTERWAVE_WEBHOOK_HASH: KEYS.hash, FLUTTERWAVE_BASE_URL: `${F}/fw`, RESEND_API_KEY: 'fake', RESEND_BASE_URL: `${F}/mail`, AI_API_KEY: 'fake-ai-key', MUSE_AI_BASE_URL: `${F}/ai`, JOBS_SECRET: KEYS.jobs } });
   for (let i = 0; i < 60; i++) { try { if ((await fetch(`${SITE}/robots.txt`)).ok) return; } catch { /* starting */ } await new Promise((r) => setTimeout(r, 250)); }
   throw new Error('the site did not start; run npm run build first');
 }

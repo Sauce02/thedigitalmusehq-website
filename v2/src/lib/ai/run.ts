@@ -1,3 +1,4 @@
+import { AI } from '@/lib/site';
 import 'server-only';
 import Anthropic from '@anthropic-ai/sdk';
 import { asSystem, asUser } from '../db';
@@ -37,7 +38,7 @@ export async function start(userId: string, tool: string, model: string, chars: 
     const [t] = await tx`select enabled, daily_limit from ai_tools where slug = ${tool}`;
     if (!t?.enabled) return { error: 'This tool is switched off at the moment.', status: 503 };
     const [m] = await tx`select coalesce(sum(cost_microusd), 0)::bigint as spent from ai_usage where created_at >= date_trunc('month', now())`;
-    if (Number(m.spent) + reserve > s.ai.monthlyBudgetUsd * 1e6) return { error: 'Muse AI has reached its limit for this month. It opens again on the 1st.', status: 503 };
+    if (Number(m.spent) + reserve > s.ai.monthlyBudgetUsd * 1e6) return { error: `${AI.name} has reached its limit for this month. It opens again on the 1st.`, status: 503 };
     const [d] = await tx`select count(*)::int as n from ai_usage where user_id = ${userId} and tool = ${tool} and created_at >= date_trunc('day', now()) and outcome <> 'error'`;
     if (d.n >= t.daily_limit) return { error: `You have used today’s ${t.daily_limit} messages for this tool. The count starts again at midnight UTC.`, status: 429 };
     const [r] = await tx`insert into ai_usage (user_id, session_id, tool, model, cost_microusd) values (${userId}, ${sessionId}, ${tool}, ${model}, ${reserve}) returning id`;
@@ -57,7 +58,7 @@ export function answer(o: { userId: string; tool: string; messages: Msg[]; usage
         ...(haiku ? {} : { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' as const }) }, { signal: o.signal });
       stream.on('text', (t) => { began = true; say({ t }); });
       const m = await stream.finalMessage(), cost = costOf(m.model, m.usage), text = m.content.map((b) => (b.type === 'text' ? b.text : '')).join('').trim();
-      if (m.stop_reason === 'refusal') { await finish('refused', cost, m.usage, m.model); return say({ error: 'Muse AI cannot help with that request. Try asking in a different way.' }); }
+      if (m.stop_reason === 'refusal') { await finish('refused', cost, m.usage, m.model); return say({ error: 'This tool cannot help with that request. Try asking in a different way.' }); }
       if (!text) { await finish('empty', cost, m.usage, m.model); return say({ error: 'No answer came back. Try again.' }); }
       const cut = m.stop_reason === 'max_tokens', full = cut ? `${text}\n\n(This answer was cut off because it reached the length limit. Ask for the rest.)` : text;
       await finish(cut ? 'cut' : 'ok', cost, m.usage, m.model);
@@ -74,8 +75,8 @@ export function answer(o: { userId: string; tool: string; messages: Msg[]; usage
       // Nothing came back at all: do not charge the budget or the person's allowance. Otherwise keep the amount set aside.
       const refused = e instanceof Anthropic.APIError && !!e.status && !began;
       await finish(refused ? 'error' : o.signal.aborted ? 'stopped' : 'interrupted', refused ? 0 : null).catch(() => {});
-      if (!o.signal.aborted) console.error('muse ai', o.tool, e instanceof Error ? e.message : e);
-      say({ error: e instanceof Anthropic.RateLimitError || (e instanceof Anthropic.APIError && e.status === 529) ? 'Muse AI is busy. Wait a minute and try again.' : 'The answer did not come through. Try again.' });
+      if (!o.signal.aborted) console.error('ai', o.tool, e instanceof Error ? e.message : e);
+      say({ error: e instanceof Anthropic.RateLimitError || (e instanceof Anthropic.APIError && e.status === 529) ? `${AI.name} is busy. Wait a minute and try again.` : 'The answer did not come through. Try again.' });
     } finally { try { c.close(); } catch { /* already closed */ } }
   } });
 }

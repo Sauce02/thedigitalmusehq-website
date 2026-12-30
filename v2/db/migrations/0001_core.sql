@@ -309,7 +309,7 @@ create table learning_progress (
   updated_at timestamptz not null default now(), primary key (user_id, lesson_id)
 );
 
--- Muse AI ------------------------------------------------------------------
+-- AI tools ------------------------------------------------------------------
 create table ai_sessions (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references profiles on delete cascade,

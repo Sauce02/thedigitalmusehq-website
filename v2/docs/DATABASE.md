@@ -12,7 +12,7 @@ PostgreSQL 16. The schema is `db/migrations/*.sql`, applied in order by `npm run
 | Owning | entitlements, downloads |
 | Journal | articles, article_categories, article_products, authors |
 | Learning | courses, course_modules, lessons, roadmaps, enrollments, learning_progress |
-| Muse AI | ai_tools, ai_sessions, ai_usage |
+| AI tools | ai_tools, ai_sessions, ai_usage |
 | Community | community_groups, community_members, community_posts, events, event_rsvps |
 | Running it | settings, email_outbox, newsletter_subscribers, support_tickets, page_views, rate_limits, audit_logs |
 

@@ -18,5 +18,5 @@ export const HELP: { id: string; title: string; items: QA[] }[] = [
   { id: 'account', title: 'Your account', items: [
     { q: 'I forgot my password.', a: 'Use [reset your password](/forgot-password/). The link we send works once, for one hour.' },
     { q: 'How do I delete my account?', a: 'Open [account settings](/account/settings/) and choose Delete my account. Order records are kept for tax and accounting.' },
-    { q: 'Does Muse AI keep my conversations?', a: 'Conversations are saved to your account so you can return to them, and you can delete any of them. Turn on private mode and we do not save the conversation at all.' }] },
+    { q: 'Do the AI tools keep my conversations?', a: 'Conversations are saved to your account so you can return to them, and you can delete any of them. Turn on private mode and we do not save the conversation at all.' }] },
 ];
