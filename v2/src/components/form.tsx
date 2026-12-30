@@ -1,5 +1,5 @@
 'use client';
-import { useActionState, useId } from 'react';
+import { useActionState, useEffect, useId, useRef } from 'react';
 import { useFormStatus } from 'react-dom';
 import type { State } from '@/app/actions/shop';
 
@@ -11,9 +11,11 @@ type Action = (s: State, f: FormData) => Promise<State>;
 /** A form with its server action, error summary and success message. Children can read field errors through <Field>. */
 export function ActionForm({ action, children, className, hideOnOk, initial = {} }: { action: Action; children: React.ReactNode | ((s: State) => React.ReactNode); className?: string; hideOnOk?: boolean; initial?: State }) {
   const [s, run] = useActionState(action, initial);
+  const ref = useRef<HTMLFormElement>(null);
+  useEffect(() => { if (s.fields && Object.keys(s.fields).length) ref.current?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus(); }, [s]);
   if (s.ok && hideOnOk) return <p role="status" className="note note-ok">{s.ok}</p>;
   return (
-    <form action={run} className={className} noValidate>
+    <form ref={ref} action={run} className={className} noValidate>
       {typeof children === 'function' ? children(s) : children}
       {s.error && <p role="alert" className="note note-bad">{s.error}</p>}
       {s.ok && <p role="status" className="note note-ok">{s.ok}</p>}

@@ -46,7 +46,7 @@ export async function start(userId: string, tool: string, model: string, chars: 
 }
 /** Streams one answer as lines of JSON: {t} text, then {done, html, session} or {error}. */
 export function answer(o: { userId: string; tool: string; messages: Msg[]; usageId: string; model: string; save: boolean; sessionId: string | null; signal: AbortSignal }): ReadableStream {
-  const enc = new TextEncoder(), client = new Anthropic({ apiKey: env.aiKey, baseURL: env.aiUrl ?? 'https://api.anthropic.com', maxRetries: 1, timeout: 120_000 });
+  const enc = new TextEncoder(), client = new Anthropic({ apiKey: env.aiKey, authToken: null, baseURL: env.aiUrl ?? 'https://api.anthropic.com', maxRetries: 1, timeout: 120_000 });
   const finish = (outcome: string, cost: number | null, u?: any, model?: string) => asSystem((tx) => tx`update ai_usage set outcome = ${outcome}, model = ${model ?? o.model}, cost_microusd = coalesce(${cost}, cost_microusd), input_tokens = ${u?.input_tokens ?? 0}, output_tokens = ${u?.output_tokens ?? 0}, cache_read_tokens = ${u?.cache_read_input_tokens ?? 0}, cache_write_tokens = ${u?.cache_creation_input_tokens ?? 0} where id = ${o.usageId}`);
   return new ReadableStream({ async start(c) {
     const say = (x: object) => { try { c.enqueue(enc.encode(JSON.stringify(x) + '\n')); } catch { /* the reader left */ } };

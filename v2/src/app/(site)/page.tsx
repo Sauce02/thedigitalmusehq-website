@@ -31,10 +31,10 @@ export default async function Home() {
 
       <section className="relative overflow-clip">
         <div className="wrap relative grid min-h-[calc(100svh-4.5rem)] content-end pb-10 lg:pb-16">
-          <Bloom className="!absolute aspect-square w-[128vw] max-w-none -right-[36vw] -top-[14vw] sm:w-[96vw] sm:-right-[22vw] sm:-top-[14vw] lg:w-[min(70vw,120svh)] lg:-right-[9vw] lg:-top-[8svh]" />
+          <Bloom className="!absolute aspect-square w-[128vw] max-w-none -right-[36vw] -top-[14vw] sm:w-[96vw] sm:-right-[22vw] sm:-top-[14vw] lg:w-[min(70vw,120svh)] lg:-right-[15vw] lg:-top-[13svh] lg:[mask-image:linear-gradient(200deg,#000_52%,transparent_80%)]" />
           <div className="relative pt-[82vw] sm:pt-[52vw] lg:pt-0">
-            <h1 className="!text-[clamp(3.1rem,9.2vw,9rem)] !leading-[.94] !tracking-[-.035em]">
-              {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em>forward</em></>}</span></span>)}
+            <h1 style={{ '--opsz': 28 } as React.CSSProperties} className="!text-[clamp(3.1rem,9.2vw,9rem)] !leading-[.94] !tracking-[-.035em]">
+              {['A smarter way', 'to move'].map((l, i) => <span key={l} className="line-mask"><span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>{l}{i === 1 && <> <em>forward.</em></>}</span></span>)}
             </h1>
             <div className="mt-7 grid gap-7 lg:mt-10 lg:grid-cols-[minmax(0,34rem)_auto] lg:items-end lg:justify-between">
               <p className="lede rise !text-text" style={{ '--d': '220ms' } as React.CSSProperties}>Resources, tools and intelligent experiences designed to help you think better, work smarter and build what comes next.</p>

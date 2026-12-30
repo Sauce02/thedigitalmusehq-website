@@ -1,0 +1,19 @@
+{
+  // The 2.0 site as its own Worker. It does not touch the live Pages project "thedigitalmusehq-website".
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "digital-muse-v2",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "digital-muse-v2" }],
+  "workers_dev": true,
+  "vars": { "SITE_URL": "https://preview.example.com" },
+  // Private product files and uploaded pictures. The bucket must have no public access.
+  "r2_buckets": [{ "binding": "FILES", "bucket_name": "digital-muse-files" }],
+  // Turn query caching OFF on this Hyperdrive: `npx wrangler hyperdrive create digital-muse --connection-string=... --caching-disabled`
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "REPLACE_WITH_HYPERDRIVE_ID", "localConnectionString": "postgres://muse_app:app@localhost:5432/muse" }],
+  // Unfinished payments, unsent email and clean-up.
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "observability": { "enabled": true }
+}

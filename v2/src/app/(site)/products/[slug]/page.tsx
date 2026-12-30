@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ViewTransition } from 'react';
 import { Book } from '@/components/book';
 import { Buy, Save, type BuyMode } from '@/components/buy';
+import { StickyBuy } from '@/components/sticky-buy';
 import { Gallery } from '@/components/gallery';
 import { Icon } from '@/components/icons';
 import { Newsletter } from '@/components/newsletter';
@@ -61,7 +62,7 @@ export default async function ProductPage(props: P) {
       {p.faqs.length > 0 && <section className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]"><h2>Before you buy</h2><div>{p.faqs.map((f) => <details key={f.q} className="group border-b"><summary className="flex min-h-14 items-center justify-between gap-6 py-4 text-lg font-[560] list-none [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span></summary><p className="max-w-[62ch] pb-6 text-muted">{f.a}</p></details>)}</div></section>}
       {mode === 'soon' || mode === 'closed' ? <section className="wrap pt-24"><div className="stage-1 grid gap-8 p-7 sm:p-12 lg:grid-cols-2"><h2>Hear when it opens</h2><Newsletter source={`product:${p.slug}`} /></div></section> : null}
       <section className="wrap py-24 lg:py-32"><h2>Goes well with</h2><ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{more.map((x) => <li key={x.id}><ProductCard p={x} currency={cur} /></li>)}</ul></section>
-      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && <div className="sticky bottom-0 z-30 border-t bg-surface lg:hidden"><div className="wrap flex items-center justify-between gap-4 py-3"><span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>{mode === 'external' ? <a href={p.external.url} className="btn btn-sm">Buy on {p.external.provider}</a> : <a href="#buy" className="btn btn-sm">{free ? 'Get it free' : 'Buy now'}</a>}</div></div>}
+      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && <StickyBuy><div className="wrap flex items-center justify-between gap-4 py-3"><span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>{mode === 'external' ? <a href={p.external.url} className="btn btn-sm">Buy on {p.external.provider}</a> : <a href="#buy" className="btn btn-sm">{free ? 'Get it free' : 'Buy now'}</a>}</div></StickyBuy>}
     </>
   );
 }

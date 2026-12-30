@@ -1,7 +1,8 @@
 @import "tailwindcss";
 
 /* Quality line: reads like a fashion editorial, behaves like an instrument. */
-:root { --ink: #141116; --ivory: #f7f2e8; --ease: cubic-bezier(.2,.7,.2,1); --gutter: clamp(1.125rem, 4vw, 4rem); --bloom: none }
+:root { --ink: #141116; --ivory: #f7f2e8; --ease: cubic-bezier(.2,.7,.2,1); --gutter: clamp(1.125rem, 4vw, 4rem); --bloom: none; --opsz: 18 }
+@media (min-width: 64rem) { :root { --opsz: 24 } h1 { --opsz: 40 } }
 :root, [data-theme=light] { color-scheme: light; --bg: #f7f2e8; --surface: #fffcf5; --sunk: #ede5d6; --text: #141116; --muted: #5a5361; --line: #cfc5b3; --edge: #81786b; --accent: #56418f; --on-accent: #fffcf5; --lavender: #cdc0f0; --champagne: #ead9b5; --sage: #bfcbb1; --danger: #a3223c; --ok: #35532d; }
 [data-theme=dark] { color-scheme: dark; --bg: #0f0d12; --surface: #1b1821; --sunk: #16131b; --text: #f4eee2; --muted: #b0a7b9; --line: #3a3443; --edge: #857b90; --accent: #c9bbef; --on-accent: #141116; --lavender: #352b55; --champagne: #40361f; --sage: #2b3726; --danger: #ff9aa9; --ok: #b5cda5; --bloom: brightness(.46) saturate(1.35) }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { color-scheme: dark; --bg: #0f0d12; --surface: #1b1821; --sunk: #16131b; --text: #f4eee2; --muted: #b0a7b9; --line: #3a3443; --edge: #857b90; --accent: #c9bbef; --on-accent: #141116; --lavender: #352b55; --champagne: #40361f; --sage: #2b3726; --danger: #ff9aa9; --ok: #b5cda5; --bloom: brightness(.46) saturate(1.35) } }
@@ -16,16 +17,18 @@
   * { border-color: var(--line) }
   html { background: var(--bg); color: var(--text); scroll-padding-top: 6rem; -webkit-text-size-adjust: 100% }
   body { font: 400 1.0625rem/1.55 var(--font-ui); font-variation-settings: "FLAR" 60; -webkit-font-smoothing: antialiased; min-height: 100dvh; display: flex; flex-direction: column }
-  main { flex: 1 } h1,h2,h3 { text-wrap: balance } p,li { text-wrap: pretty }
-  h1,h2,.display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -.022em; font-optical-sizing: none; font-variation-settings: "opsz" 40 }
+  main { flex: 1 } h1,h2,h3 { text-wrap: balance } p,li { text-wrap-style: pretty }
+  h1,h2,.display { font-family: var(--font-display); font-weight: 400; line-height: 1.02; letter-spacing: -.022em; font-optical-sizing: none; font-variation-settings: "opsz" var(--opsz) }
   h1 { font-size: clamp(2.75rem, 7vw, 6rem) } h2 { font-size: clamp(2.125rem, 4.6vw, 4rem) }
   h3 { font-weight: 560; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.008em; font-variation-settings: "FLAR" 100 }
-  em { font-family: var(--font-display); font-style: italic; font-variation-settings: "opsz" 40; letter-spacing: -.01em } h1 em,h2 em { font-size: 1.02em }
+  em { font-family: var(--font-display); font-style: italic; font-variation-settings: "opsz" var(--opsz); letter-spacing: -.01em } h1 em,h2 em { font-size: 1.02em }
   a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+  a:not([class]), .prose a { text-decoration-line: underline }
   button,select,summary,label[for],[type=checkbox],[type=radio] { cursor: pointer }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
   ::selection { background: var(--lavender); color: var(--text) }
   img { max-width: 100%; height: auto }
+  :where(.grid) > :where(*) { min-width: 0 }
 }
 @layer components {
   .wrap { width: 100%; max-width: 96rem; margin-inline: auto; padding-inline: var(--gutter) }
@@ -50,6 +53,7 @@
   .note { padding: 1rem 1.15rem; background: var(--sunk); border-radius: 2px } .note-ok { background: var(--sage) } .note-bad { color: var(--danger); background: var(--surface); border: 1px solid var(--danger) }
   .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 2px; padding: 1.5rem }
   .stage-0 { background: var(--lavender) } .stage-1 { background: var(--champagne) } .stage-2 { background: var(--sage) } .stage-3 { background: var(--sunk) }
+  .stage-0,.stage-1,.stage-2,.bg-sage,.bg-champagne,.bg-lavender { --muted: color-mix(in oklab, var(--text) 82%, var(--bg)) }
   .tnum { font-variant-numeric: tabular-nums }
   .prose { max-width: 66ch } .prose > * + * { margin-top: 1.15em } .prose h2 { font-size: clamp(1.75rem,2.6vw,2.25rem); margin-top: 1.7em; line-height: 1.1 } .prose h3 { margin-top: 1.6em }
   .prose ul { list-style: disc; padding-left: 1.25em } .prose ol { list-style: decimal; padding-left: 1.4em } .prose li + li { margin-top: .5em } .prose li::marker { color: var(--muted) }

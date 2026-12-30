@@ -27,7 +27,7 @@ export const paystack: PaymentProvider = {
     if (!env.paystackKey || !safeEqual(hmac('sha512', env.paystackKey, raw), h.get('x-paystack-signature') ?? '')) return null;
     const e = JSON.parse(raw);
     const kind = String(e.event).startsWith('charge.') ? 'charge' : e.event === 'refund.processed' ? 'refund' : 'other';
-    return { eventKey: `${e.event}:${e.data?.id ?? sha256(raw)}`, reference: e.data?.reference ?? e.data?.transaction_reference ?? null, kind };
+    return { eventKey: `${e.event}:${e.data?.id ?? sha256(raw)}`, reference: e.data?.reference ?? e.data?.transaction_reference ?? null, kind, amount: Number(e.data?.amount) || undefined };
   },
   async refund(id, amount) {
     const r = await call(`${env.paystackUrl}/refund`, env.paystackKey!, { method: 'POST', body: { transaction: id, amount } });
