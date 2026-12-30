@@ -4,7 +4,8 @@ import { cartLines, findCoupon, totals } from './cart';
 import { hmac, safeEqual, sha256, token } from './crypto';
 import { env } from './env';
 import { commonCurrency, money, type Currency } from './money';
-import { providerById, providersFor } from './payments';
+import { providerById } from './payments';
+import { canPayHere, payHere, whereWeSell } from './selling';
 import { audit } from './request';
 import { queue, flushEmails } from './email';
 
@@ -21,7 +22,8 @@ export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
   if (i.couponCode && !coupon) return { error: 'Your discount code is no longer valid. Remove it to continue.' };
   const t = totals(lines, currency, coupon);
   if (t.problem) return { error: t.problem };
-  const provider = t.total === 0 ? null : i.provider ? providersFor(currency).find((p) => p.id === i.provider) : providersFor(currency)[0];
+  if (t.total > 0 && !(await canPayHere(currency))) { const w = await whereWeSell(); return { error: `${w ? `On this website we only take payment ${w}, for now.` : 'This website is not taking payments at the moment.'} Reload this page to see where else you can buy.` }; }
+  const open = t.total === 0 ? [] : await payHere(currency), provider = i.provider ? open.find((p) => p.id === i.provider) : open[0];
   if (t.total > 0 && !provider) return { error: `Payment in ${currency} is not open on this website yet.` };
 
   const access = token(24);

@@ -47,3 +47,5 @@ export async function down() { site?.kill(); server?.closeAllConnections(); serv
 export async function browser() { const { chromium } = createRequire(import.meta.url)('playwright'); return chromium.launch(); }
 export const lastMail = async (to: string, has: string) => { for (let i = 0; i < 40; i++) { const m = world.mail.findLast((x) => x.to[0] === to && x.subject.includes(has)); if (m) return m; await new Promise((r) => setTimeout(r, 100)); } throw new Error(`no email “${has}” to ${to}; have ${world.mail.map((m) => m.subject).join(' | ')}`); };
 export const linkIn = (m: any, part: string): string => m.text.match(/https?:\/\/\S+/g).find((x: string) => x.includes(part));
+/** Marks a person's sessions as past two-step sign-in, for tests that are about something else. */
+export const stepUp = (email: string) => systemQuery((tx) => tx`update sessions set two_step_at = now() where user_id = (select id from profiles where email = ${email})`);

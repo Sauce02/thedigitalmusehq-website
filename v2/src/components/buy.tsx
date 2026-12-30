@@ -1,13 +1,16 @@
 'use client';
 import Link from 'next/link';
-import { addToCart, toggleSave } from '@/app/actions/shop';
+import { addToCart, setCurrency, toggleSave } from '@/app/actions/shop';
 import { ActionForm, Submit } from './form';
 import { Icon } from './icons';
-export type BuyMode = 'cart' | 'external' | 'closed' | 'soon' | 'owned' | 'free';
-export function Buy({ mode, variant, inCart, external, name }: { mode: BuyMode; variant: string | null; inCart: boolean; external?: { url?: string; provider?: string }; name: string }) {
+import { CURRENCY_NAMES, type Currency } from '@/lib/money';
+export type BuyMode = 'cart' | 'external' | 'closed' | 'soon' | 'owned' | 'free' | 'switch' | 'abroad';
+export function Buy({ mode, variant, inCart, external, name, payIn }: { mode: BuyMode; variant: string | null; inCart: boolean; external?: { url?: string; provider?: string }; name: string; payIn?: Currency | null }) {
   if (mode === 'owned') return <div className="grid gap-2"><p>You own this.</p><Link href="/account/library/" className="btn">Open in your library</Link></div>;
   if (mode === 'soon') return <p className="note">Not on sale yet. Save it, or join the email list below to hear when it opens.</p>;
   if (mode === 'closed') return <p className="note">Checkout is not open yet. Join the email list below to hear when it is.</p>;
+  if (mode === 'abroad') return <p className="note">This one is not on sale in your country yet. Save it, or join the email list below to hear when it is.</p>;
+  if (mode === 'switch') return <ActionForm action={setCurrency} className="grid gap-2"><input type="hidden" name="currency" value={payIn!} /><Submit busy="One moment…">Pay in {CURRENCY_NAMES[payIn!]}</Submit><p className="text-muted">You can pay on this website in {payIn}. This changes the prices you see to {payIn} as well.</p></ActionForm>;
   if (mode === 'external') return <div className="grid gap-2"><a href={external!.url} className="btn" rel="noopener">Buy on {external!.provider ?? 'our partner store'}</a><p className="text-muted">You pay on {external!.provider ?? 'their'} secure checkout, and the download link comes by email.</p></div>;
   if (inCart) return <div className="flex flex-wrap items-center gap-4"><Link href="/checkout/" className="btn">Go to checkout</Link><Link href="/cart/" className="link">It is in your cart</Link></div>;
   return (

@@ -5,6 +5,7 @@
     "migrate": "tsx scripts/migrate.ts",
     "seed": "tsx scripts/seed.ts",
     "make-admin": "tsx scripts/make-admin.ts",
+    "reset-two-step": "tsx scripts/reset-two-step.ts",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -27,6 +28,7 @@
     "sanitize-html": "^2.19.0",
     "server-only": "^0.0.1",
     "three": "^0.188.0",
+    "uqr": "^0.1.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {

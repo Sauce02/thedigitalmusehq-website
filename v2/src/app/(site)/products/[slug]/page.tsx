@@ -14,7 +14,8 @@ import { bundleItems, canDeliver, product, productReviews, recommended } from '@
 import { getCart } from '@/lib/cart';
 import { env } from '@/lib/env';
 import { money, pick } from '@/lib/money';
-import { providersFor } from '@/lib/payments';
+import type { Currency } from '@/lib/money';
+import { canPayHere, payableCurrency, payHere } from '@/lib/selling';
 import { visitorCurrency } from '@/lib/request';
 import { isSaved, owns } from '@/lib/viewer';
 import { date } from '@/lib/journal';
@@ -30,13 +31,14 @@ export default async function ProductPage(props: P) {
   const p = await get(props);
   const [cur, cart, saved, mine, more, reviews, inside, ready] = await Promise.all([visitorCurrency(), getCart(), isSaved('product', p.id), owns(p.id), recommended(p), productReviews(p.id), p.kind === 'bundle' ? bundleItems(p.id) : [], canDeliver(p.id)]);
   const price = pick(p.prices, cur), free = price?.amount === 0;
-  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : ready && free ? 'free' : ready && providersFor(price.currency).length ? 'cart' : p.external.url ? 'external' : 'closed';
-  const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} />;
+  const naira = await payableCurrency(Object.keys(p.prices) as Currency[]);
+  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : ready && free ? 'free' : ready && (await payHere(price.currency)).length ? 'cart' : ready && naira ? 'switch' : p.external.url ? 'external' : (await canPayHere(price.currency)) ? 'closed' : 'abroad';
+  const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} payIn={naira} />;
   const url = `${env.siteUrl}/products/${p.slug}/`, facts = [p.format.pages && [`${p.format.pages}`, 'pages'], p.format.files && [`${p.format.files}`, p.format.files === 1 ? 'editable file' : 'editable files']].filter(Boolean) as [string, string][];
   return (
     <>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.seoDescription || p.short, url, image: p.cover.src ? env.siteUrl + p.cover.src : undefined, category: p.category, brand: { '@type': 'Brand', name: 'The Digital Muse' },
-        offers: p.status === 'live' && mode !== 'closed' ? Object.entries(p.prices).map(([c, a]) => ({ '@type': 'Offer', price: (a!.amount / 100).toFixed(2), priceCurrency: c, availability: 'https://schema.org/InStock', url })) : undefined,
+        offers: p.status === 'live' && !['closed', 'abroad'].includes(mode) ? Object.entries(p.prices).map(([c, a]) => ({ '@type': 'Offer', price: (a!.amount / 100).toFixed(2), priceCurrency: c, availability: 'https://schema.org/InStock', url })) : undefined,
         aggregateRating: p.reviews ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews } : undefined }} />
       <div className="wrap pt-6"><Crumbs items={[['Shop', '/shop/'], [p.category, `/shop/${p.categorySlug}/`], [p.name, `/products/${p.slug}/`]]} /></div>
       <section className="wrap mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">

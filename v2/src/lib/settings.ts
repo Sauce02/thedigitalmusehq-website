@@ -1,6 +1,7 @@
 import 'server-only';
 import { cache } from 'react';
 import { sql } from './db';
+import type { Currency } from './money';
 export type Settings = {
   announcement: { text: string; href: string };
   social: { label: string; url: string }[];
@@ -9,12 +10,13 @@ export type Settings = {
   ai: { model: string; monthlyBudgetUsd: number };
   communityOpen: boolean;
   newsletter: boolean;
+  selling: { countries: string[]; currencies: Currency[] };
 };
 export const DEFAULTS: Settings = {
   announcement: { text: '', href: '' }, social: [], founder: { show: false, name: '', role: '', intro: '' },
   supportEmail: 'support@thedigitalmusehq.com',
   ai: { model: 'claude-opus-5-6', monthlyBudgetUsd: 0 }, // 0 keeps AI closed until the owner sets a budget
-  communityOpen: false, newsletter: true,
+  communityOpen: false, newsletter: true, selling: { countries: ['NG'], currencies: ['NGN'] },
 };
 export const settings = cache(async (): Promise<Settings> => {
   const rows = await sql`select key, value from settings`;

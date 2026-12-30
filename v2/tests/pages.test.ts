@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { after, before, test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { app, browser, down, lastMail, linkIn, SITE, systemQuery, up } from './setup';
+import { app, browser, down, lastMail, linkIn, SITE, systemQuery, stepUp, up } from './setup';
 let b: any; const axe = readFileSync('node_modules/axe-core/axe.min.js', 'utf8'); before(async () => { await up(); b = await browser(); }, { timeout: 60000 }); after(async () => { await b?.close(); await down(); });
 const PUBLIC = ['/', '/shop/', '/shop/?q=zzz', '/shop/career-remote-work/', '/collections/', '/bundles/', '/free/', '/products/remote-work-playbook-2027-complete/', '/products/application-tracker-lite/', '/search/?q=remote', '/cart/', '/journal/', '/journal/ten-red-flags-of-a-remote-job-scam/', '/journal/topic/remote-work/', '/learn/', '/ai-tools/', '/ai-tools/career-companion/', '/community/', '/about/', '/contact/', '/help/', '/faq/', '/privacy/', '/terms/', '/refund-policy/', '/cookies/', '/sign-in/', '/sign-up/', '/forgot-password/', '/nope/'];
 const PRIVATE = ['/account/', '/account/library/', '/account/downloads/', '/account/saved/', '/account/ai/', '/account/learning/', '/account/community/', '/account/orders/', '/account/billing/', '/account/settings/', ...['', 'products/', 'products/new/', 'categories/', 'orders/', 'customers/', 'support/', 'reviews/', 'journal/', 'courses/', 'community/', 'promotions/', 'analytics/', 'ai/', 'emails/', 'settings/', 'audit/'].map((x) => `/admin/${x}`)];
@@ -22,7 +22,7 @@ test('public pages', { timeout: 110000 }, async () => {
 });
 test('account and admin pages', { timeout: 110000 }, async () => {
   const c = await b.newContext(), p = await c.newPage(), e = 'pages@test.dev', main = p.locator('main'); await p.goto(`${SITE}/sign-up/`); await p.getByLabel('Name').fill('Ada'); await main.getByLabel('Email address').fill(e); await p.getByLabel('Password').fill('correct horse battery'); await p.getByRole('button', { name: 'Create account' }).click(); await p.goto(linkIn(await lastMail(e, 'Confirm your email'), '/verify/')); await p.getByLabel('Your password').fill('correct horse battery'); await p.getByRole('button', { name: 'Confirm and sign in' }).click(); await p.waitForURL('**/account/');
-  await systemQuery(async (tx) => { await tx`update profiles set role = 'admin'`; await tx`insert into entitlements (user_id, email, product_id) select u.id, u.email, p.id from profiles u, products p`; }); const [x] = await app`select id from products limit 1`;
+  await systemQuery(async (tx) => { await tx`update profiles set role = 'admin'`; await tx`insert into entitlements (user_id, email, product_id) select u.id, u.email, p.id from profiles u, products p`; }); await stepUp(e); const [x] = await app`select id from products limit 1`;
   if (process.env.SHOTS) { const q = await c.newPage(); for (const [n, u, w] of [['ad', '/admin/', 1440], ['ap', `/admin/products/${x.id}/`, 1440], ['ac', '/account/', 1440], ['al', '/account/library/', 1440], ['am', '/account/', 390], ['ao', '/admin/orders/', 390]] as const) { await q.setViewportSize({ width: w, height: 900 }); await q.goto(SITE + u); await q.waitForTimeout(500); await q.screenshot({ path: `${process.env.SHOTS}/${n}.png`, fullPage: true }); } }
   assert.deepEqual(await sweep([...PRIVATE, `/admin/products/${x.id}/`], await c.cookies()), []);
 });

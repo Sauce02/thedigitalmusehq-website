@@ -8,20 +8,20 @@ import { sha256, token } from './crypto';
 
 const COOKIE = 'muse_session', DAYS = 30;
 const secure = () => env.siteUrl.startsWith('https://');
-export type User = { id: string; email: string; name: string; role: Role; emailVerified: boolean };
+export type User = { id: string; email: string; name: string; role: Role; emailVerified: boolean; twoStepAt: Date | null };
 
 export const getUser = cache(async (): Promise<User | null> => {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
-  const [u] = await asSystem((tx) => tx`select p.id, p.email, p.name, p.role, p.email_verified_at is not null as "emailVerified"
+  const [u] = await asSystem((tx) => tx`select p.id, p.email, p.name, p.role, p.email_verified_at is not null as "emailVerified", s.two_step_at as "twoStepAt"
     from sessions s join profiles p on p.id = s.user_id
     where s.token_hash = ${sha256(t)} and s.expires_at > now() and p.disabled_at is null`);
   return (u as User) ?? null;
 });
-export async function startSession(userId: string) {
+export async function startSession(userId: string, twoStep = false) {
   const t = token(), expires = new Date(Date.now() + DAYS * 864e5);
   const ua = ((await headers()).get('user-agent') ?? '').slice(0, 200);
-  await asSystem((tx) => tx`insert into sessions (token_hash, user_id, user_agent, expires_at) values (${sha256(t)}, ${userId}, ${ua}, ${expires})`);
+  await asSystem((tx) => tx`insert into sessions (token_hash, user_id, user_agent, expires_at, two_step_at) values (${sha256(t)}, ${userId}, ${ua}, ${expires}, ${twoStep ? new Date() : null})`);
   (await cookies()).set(COOKIE, t, { httpOnly: true, sameSite: 'lax', secure: secure(), path: '/', expires });
 }
 export async function endSession() {
@@ -34,11 +34,21 @@ export async function requireUser(next = '/account/'): Promise<User> {
   if (!u) redirect(`/sign-in/?next=${encodeURIComponent(next)}`);
   return u;
 }
-/** Staff pages answer "not found" to everybody else, so their existence is not advertised. */
+const TWO_STEP_HOURS = 12;
+export const passedTwoStep = (u: User) => !!u.twoStepAt && Date.now() - u.twoStepAt.getTime() < TWO_STEP_HOURS * 36e5;
+/** A signed-in staff member who may not have passed the second step yet. Only the two-step page itself uses this. */
+export async function requireStaffAccount(): Promise<User> {
+  const u = await getUser();
+  if (!u) redirect('/sign-in/?next=/admin/');
+  if (u.role === 'customer') notFound();
+  return u;
+}
+/** Every staff page and staff action passes through here: role, then a code from their phone within the last 12 hours. Staff pages answer "not found" to everybody else, so their existence is not advertised. */
 export async function requireStaff(...roles: Role[]): Promise<User> {
   const u = await getUser();
   if (!u) redirect('/sign-in/?next=/admin/');
   if (u.role !== 'admin' && !roles.includes(u.role)) notFound();
+  if (!passedTwoStep(u)) redirect('/two-step/');
   return u;
 }
 export async function issueToken(tx: Tx, userId: string, purpose: 'verify' | 'reset', hours: number) {
