@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.0.0-static.1 (30 December 2026)
+
+- The public pages can be saved as plain files for the free hosting: menu, theme, currency, search, course checks and picture viewer work without a server. Accounts, AI tools, Community and the cart are left out.
+- Old addresses redirect, the two free spreadsheets download directly, contact is by email link, and `/admin/` edits 2.0's products and articles.
+- Dollar prices say "about", and product pages say that Selar shows the exact amount.
+- Second design review: shorter home page and footer on phones, only products on sale are compared, sign-up beside "Not on sale yet", new share picture.
+- A lost connection keeps what was typed in a form. Scripts need a one-time code (nonce). Passwords found in known leaks are refused. Addresses with broken encoding answer 404.
+- Blank social links no longer block saving admin settings.
+
 ## 2.0.0-alpha.3 (30 December 2026)
 
 - Home: the first screen says what is sold and for whom, with three real covers. Real book pages follow.

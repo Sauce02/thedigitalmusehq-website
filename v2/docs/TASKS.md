@@ -6,6 +6,7 @@ Last updated 30 December 2026. Statuses are the ten in the owner's quality manda
 
 | Feature | Status | What is missing |
 | --- | --- | --- |
+| Public site as plain files (the version for the live address) | Testing passed | Checked on this machine only until the test copy on Cloudflare has run |
 | Homepage, navigation, light and dark | Testing passed | Safari, Firefox, real phones |
 | Shop, categories, search, product pages | Testing passed | Same |
 | Collections, bundles, free resources pages | Testing passed | No bundle exists yet, so a real bundle sale is untested |
@@ -45,4 +46,5 @@ Last updated 30 December 2026. Statuses are the ten in the owner's quality manda
 3. Hosting approval
 4. Resend and Claude API accounts
 5. Policy wording
-6. Selar or Nestuge link for the Professional CV Kit, and any Nestuge links
+6. Fixed dollar prices on Selar, so that they match the site
+7. Selar or Nestuge link for the Professional CV Kit, and any Nestuge links

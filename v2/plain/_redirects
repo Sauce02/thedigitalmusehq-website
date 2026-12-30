@@ -19,6 +19,10 @@
 /cart/ /shop/ 302
 /cart /shop/ 302
 /favicon.svg /icon.svg 301
+/favicon-32.png /icon-512.png 301
+/favicon-512.png /icon-512.png 301
+/sitemap-index.xml /sitemap.xml 301
+/sitemap-0.xml /sitemap.xml 301
 /resources/category/* /journal/ 302
 /resources/* /journal/:splat 301
 /account/* /your-downloads/ 302

@@ -1,6 +1,6 @@
-# Moving from the live site
+# Moving from the live site to the full application
 
-Nothing here has been done. Each step marked **Owner** waits for Damilola's approval.
+The public pages move first, as plain files on the hosting already in use (decision D10, and the README). The rest of this page is for the full application with accounts. None of it has been done. Each step marked **Owner** waits for Damilola's approval.
 
 ## What exists today
 

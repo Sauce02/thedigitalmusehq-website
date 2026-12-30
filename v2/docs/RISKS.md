@@ -10,7 +10,8 @@
 | R4 | A staff password is stolen | Medium | High | Roles and audit log exist. Two-step sign-in is required for every staff page. First setup needs a link sent to the staff member's email |
 | R5 | AI answers are wrong or manipulated | Medium | Medium | Warning on every tool, no access to customer data or the web. Test with the real model before opening |
 | R6 | AI bill runs away | Low | High | Hard monthly budget and daily limits, tested |
-| R7 | Policies do not match how 2.0 works | Certain today | High | LEGAL-CHANGES.md. Blocks release |
+| R7 | Policies do not match how the full application works | Certain today | High | LEGAL-CHANGES.md. Blocks the full application, not the plain-file site, which has no accounts, AI or email list |
+| R11 | The plain-file site cannot be published while GitHub Actions is down | Low | Low | The site already published stays up. Seen on 30 December 2026 |
 | R8 | Someone locks a customer out by guessing their password 8 times | Low | Low | Lasts 15 minutes; reset link still works |
 | R9 | Files leak because a customer shares a link | Medium | Low | Links last 7 days, 30 downloads a day |
 | R10 | One person runs everything | High | Medium | Written setup, rollback and tests |
@@ -40,7 +41,7 @@
 | E5 | Same product paid for twice | Fixed: refused when signed in, raised with staff for guests (switched off) |
 | E6, E7 | Endless "Checking your payment" | Fixed: separate pages for a wrong amount and for an unfinished payment (switched off) |
 | E8 | Emails given up after 25 minutes | Fixed: retried for about three and a half days |
-| E9 | Going offline during a form loses what was typed | **Open** |
+| E9 | Going offline during a form loses what was typed | Fixed: the text stays and the page says it was not sent |
 | E10 | Common passwords accepted | Fixed: 4,970 most used passwords and simple patterns refused |
 | E11 | Free downloads could email strangers | Fixed: five a day per address, and odd names are left out of the greeting |
 | E12 | Order page gave out files for ever | Fixed: stops after 30 days |
@@ -48,12 +49,12 @@
 | E14 | Strangers could lock an owner out | Fixed: guesses are counted per place, and known devices separately |
 | E15 | Long staff sessions, no device list | Fixed |
 | E16 | Older Paystack signature | Fixed: the newer one is used once its secret is set (switched off) |
-| E17 | Odd addresses gave an error 500 | Fixed for search, order, download and shared-picture addresses. **Open:** addresses with broken encoding, such as `/products/%E0%A4%A/` and `/share/products/%E0%A4%A.png`. Next.js stops before our code runs, so this needs a rule in front of the site |
-| E18 | Content security policy | `base-uri` fixed. **Open:** scripts still allow `unsafe-inline` |
+| E17 | Odd addresses gave an error 500 | Fixed for search, order, download and shared-picture addresses. Addresses with broken encoding now answer 404 |
+| E18 | Content security policy | `base-uri` fixed. Scripts now need a nonce |
 | E19 | Bank transfer offered for dollars | Fixed (switched off) |
 | E20 | No way to report a community post | Fixed. The reviewer tested it end to end on `ede5cf6` |
 | E21 | Someone with only a staff password could copy the setup key, or finish setup first | Fixed: setup needs a link sent to the staff member's email, each link has its own key, and unconfirmed keys were deleted. Someone who also controls the mailbox can still get in. The reviewer tried seven ways round it on `28d4f0d` and none worked |
-| E22 | Dollar prices differ from Selar's pages ($7 and $7.53, $3 and $3.01, $5 and $3.76, seen by the reviewer on 30 December 2026) | Open. Needs the owner |
+| E22 | Dollar prices differ from Selar's pages ($7 and $7.53, $3 and $3.01, $5 and $3.76, seen by the reviewer on 30 December 2026) | Reduced: dollars say "about" and Selar's amount is final. The owner can set fixed dollar prices on Selar |
 | E23 | Any `?query` on a preview picture drew it again, with no limit | Fixed: such addresses go to the one plain address, which caches can hold for a week. No separate request limit |
 | E24 | An AI answer could draw a chart with an invented source | Fixed: only articles can draw charts |
 
@@ -69,6 +70,8 @@
 | D10, D11 | Buy button below the first phone screen; long phone footer; two email forms | Changed. Footer 1,573 to 1,339 px at 390 px wide |
 | D13, D14, D18, D19, D20, D21 | Wrapped menu, square shadows, empty search, sticky hover, small links, artwork colours | Changed |
 | D6, D8, D9, D12 | Pages that open alike, free downloads through checkout, long account menu, too many type sizes | Changed after `28d4f0d` |
-| D15, D22 | Product comparison, course panel button | Open |
+| D15, D22 | Product comparison, course panel button | Changed after `5b8d21b` |
+
+Second review, `e08fa8d`: 84 of 100, nothing that blocks. R1 to R11 changed in `b9d4f92`. R12 (the seed never updates rows that exist) stays; the live build always starts empty.
 
 If a phone and its recovery codes are lost, `npm run reset-two-step -- email` clears it.

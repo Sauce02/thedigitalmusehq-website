@@ -50,3 +50,7 @@ The owner's design standard of 30 December 2026 sets ivory #F7F5F0, Midnight Nav
 ## D9. Following the owner's content guide
 
 The owner sent a guide on how posts spread and asked for the website to follow it (30 December 2026). It names no sources, so it was used for ideas and not as evidence. What changed: the first screen names what is sold and shows real covers; real book pages come next; articles open with a short version and can carry a sourced bar chart; articles, products and courses can be sent by WhatsApp or copied; each has its own preview picture. Not used: urgency, bait or anything aimed at a single social network's rules. **Confidence:** medium that this helps readers, low on how much it changes sales, because nothing has been measured. **Cost:** drawing the pictures adds a drawing library. The Worker is 2.86 MB compressed; check the plan's size limit before adding more.
+
+## D10. The live site becomes the public pages of 2.0, as plain files
+
+Owner's decision, 30 December 2026: "Just replace based on existing protocol", read as the existing free Cloudflare Pages hosting, published from `main`. **Alternatives:** the full application on paid hosting (accounts and AI, but a monthly bill, new policies and accounts with Resend and Anthropic first), or keeping the old site until then. **Trade-offs:** no accounts, AI tools, Community, cart or email list; every edit takes about five minutes to appear because the site is rebuilt. The application stays whole, so the full version can follow without a rewrite. **Confidence:** high.

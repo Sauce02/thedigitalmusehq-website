@@ -1,7 +1,7 @@
 # The Digital Muse 2.0
 
 Store, library, AI tools, Learning Studio, Journal, Community foundations and admin, in one Next.js application.
-It lives in `v2/` beside the current Astro site and does not change it. The live site is still built from the repository root.
+The live site at thedigitalmusehq.com is the public part of this application, saved as plain files (owner's decision, 30 December 2026). Accounts, AI tools, Community and the site's own checkout are left out of it, because the free hosting cannot run them. The site from before 2.0 is still in the repository root, so it can be published again.
 
 | Document | What it covers |
 | --- | --- |
@@ -46,6 +46,20 @@ npm run build && npm test
 `npm test` empties the `muse_test` database, starts stand-ins for Paystack, Flutterwave, Resend and the AI service, and drives the built site in a real browser.
 It needs Playwright with Chromium (`npm i -D playwright` once, if it is not installed globally). No real provider is contacted.
 
-## Deploy
+## The live site: plain files
+
+```sh
+npm run build && npm run static   # needs an EMPTY database in MIGRATE_DATABASE_URL and DATABASE_URL; writes dist-static/
+node scripts/serve-static.cjs dist-static 4200
+node scripts/check-live.cjs http://localhost:4200 new
+```
+
+- Every push to `main`, including a save in the editor at `/admin/`, builds this and publishes it (`.github/workflows/deploy.yml`). A missing page or a broken link stops the job and leaves the live site as it was.
+- The editor changes `db/seed/products`, `db/seed/articles` and `db/seed/settings.json`.
+- Its own script, redirects, headers, free files and editor page are in `plain/`.
+- **Going back:** Actions, "Deploy to Cloudflare Pages", Run workflow, choose `old`. Revert the merge too, or the next push publishes 2.0 again.
+- A push to `claude/project-thread-n3r419` publishes a test copy at `v2-test.thedigitalmusehq-website.pages.dev` and rehearses going back there.
+
+## Deploy the full application
 
 See [docs/MIGRATION.md](docs/MIGRATION.md). Production replacement, paid hosting, live payments, policy changes and customer data each need the owner's approval first.
