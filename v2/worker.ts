@@ -6,6 +6,16 @@ type Ctx = { waitUntil(p: Promise<unknown>): void };
 export default {
   fetch: (req: Request, env: Env, ctx: Ctx) => handler.fetch(req, env, ctx),
   async scheduled(_: unknown, env: Env, ctx: Ctx) {
-    if (env.JOBS_SECRET) ctx.waitUntil(handler.fetch(new Request(`${env.SITE_URL}/api/jobs/run/`, { method: 'POST', headers: { authorization: `Bearer ${env.JOBS_SECRET}` } }), env, ctx));
+    if (env.JOBS_SECRET)
+      ctx.waitUntil(
+        handler.fetch(
+          new Request(`${env.SITE_URL}/api/jobs/run/`, {
+            method: 'POST',
+            headers: { authorization: `Bearer ${env.JOBS_SECRET}` },
+          }),
+          env,
+          ctx,
+        ),
+      );
   },
 };

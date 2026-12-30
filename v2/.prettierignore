@@ -1,0 +1,10 @@
+node_modules
+.next
+.open-next
+public
+docs
+*.md
+package-lock.json
+next-env.d.ts
+src/lib/common-passwords.ts
+src/lib/share-fonts.ts

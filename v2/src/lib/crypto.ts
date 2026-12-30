@@ -2,14 +2,22 @@ import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'no
 
 export const token = (bytes = 32) => randomBytes(bytes).toString('base64url');
 export const sha256 = (s: string | Uint8Array) => createHash('sha256').update(s).digest('hex');
-export const hmac = (algo: 'sha256' | 'sha512', key: string, data: string) => createHmac(algo, key).update(data).digest('hex');
+export const hmac = (algo: 'sha256' | 'sha512', key: string, data: string) =>
+  createHmac(algo, key).update(data).digest('hex');
 export function safeEqual(a: string, b: string) {
-  const x = Buffer.from(a), y = Buffer.from(b);
+  const x = Buffer.from(a),
+    y = Buffer.from(b);
   return x.length === y.length && timingSafeEqual(x, y);
 }
-const N = 32768, r = 8, p = 3;
-const derive = (pw: string, salt: Buffer, n = N, rr = r, pp = p) => new Promise<Buffer>((ok, no) =>
-  scrypt(pw.normalize('NFKC'), salt, 32, { N: n, r: rr, p: pp, maxmem: 128 * 1024 * 1024 }, (e, k) => (e ? no(e) : ok(k))));
+const N = 32768,
+  r = 8,
+  p = 3;
+const derive = (pw: string, salt: Buffer, n = N, rr = r, pp = p) =>
+  new Promise<Buffer>((ok, no) =>
+    scrypt(pw.normalize('NFKC'), salt, 32, { N: n, r: rr, p: pp, maxmem: 128 * 1024 * 1024 }, (e, k) =>
+      e ? no(e) : ok(k),
+    ),
+  );
 export async function hashPassword(pw: string) {
   const salt = randomBytes(16);
   return `scrypt$${N}$${r}$${p}$${salt.toString('base64')}$${(await derive(pw, salt)).toString('base64')}`;

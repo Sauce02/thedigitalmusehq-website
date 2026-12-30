@@ -13,9 +13,7 @@ const csp = [
   "form-action 'self' https://checkout.paystack.com https://checkout.flutterwave.com",
 ].join('; ');
 
-const p = (source: string, destination: string) => [
-  { source, destination, permanent: true },
-];
+const p = (source: string, destination: string) => [{ source, destination, permanent: true }];
 
 const config: NextConfig = {
   trailingSlash: true,
@@ -28,14 +26,17 @@ const config: NextConfig = {
   experimental: { serverActions: { bodySizeLimit: '30mb' } },
   async headers() {
     return [
-      { source: '/:path*', headers: [
-        { key: 'Content-Security-Policy', value: csp },
-        { key: 'X-Content-Type-Options', value: 'nosniff' },
-        { key: 'X-Frame-Options', value: 'DENY' },
-        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
-        { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
-      ] },
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'Content-Security-Policy', value: csp },
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'X-Frame-Options', value: 'DENY' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000' },
+        ],
+      },
       { source: '/images/:path*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
     ];
   },
