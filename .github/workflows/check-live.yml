@@ -1,0 +1,27 @@
+# Checks the live site from outside, after each publish and on demand. It reads pages only; it changes nothing.
+name: Check the live site
+
+on:
+  workflow_run:
+    workflows: [Deploy to Cloudflare Pages]
+    types: [completed]
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-n3r419]
+    paths: [.github/workflows/check-live.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node v2/scripts/check-live.cjs https://thedigitalmusehq.com new
+      - name: The www address
+        run: curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.thedigitalmusehq.com/
+      - name: The editor page
+        run: curl -sS https://thedigitalmusehq.com/admin/ | grep sveltia-cms
