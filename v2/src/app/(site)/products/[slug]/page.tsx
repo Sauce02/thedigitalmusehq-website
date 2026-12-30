@@ -10,7 +10,7 @@ import { Icon } from '@/components/icons';
 import { Newsletter } from '@/components/newsletter';
 import { Price, ProductCard, stageFor } from '@/components/product';
 import { Crumbs, JsonLd } from '@/components/seo';
-import { bundleItems, product, productReviews, recommended } from '@/lib/catalog';
+import { bundleItems, canDeliver, product, productReviews, recommended } from '@/lib/catalog';
 import { getCart } from '@/lib/cart';
 import { env } from '@/lib/env';
 import { money, pick } from '@/lib/money';
@@ -28,9 +28,9 @@ export async function generateMetadata(p: P): Promise<Metadata> {
 const Stars = ({ n }: { n: number }) => <span className="inline-flex" role="img" aria-label={`${n} out of 5`}>{[1, 2, 3, 4, 5].map((i) => <Icon key={i} name="star" size={18} fill={i <= Math.round(n)} />)}</span>;
 export default async function ProductPage(props: P) {
   const p = await get(props);
-  const [cur, cart, saved, mine, more, reviews, inside] = await Promise.all([visitorCurrency(), getCart(), isSaved('product', p.id), owns(p.id), recommended(p), productReviews(p.id), p.kind === 'bundle' ? bundleItems(p.id) : []]);
+  const [cur, cart, saved, mine, more, reviews, inside, ready] = await Promise.all([visitorCurrency(), getCart(), isSaved('product', p.id), owns(p.id), recommended(p), productReviews(p.id), p.kind === 'bundle' ? bundleItems(p.id) : [], canDeliver(p.id)]);
   const price = pick(p.prices, cur), free = price?.amount === 0;
-  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : free ? 'free' : providersFor(price.currency).length ? 'cart' : p.external.url ? 'external' : 'closed';
+  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : ready && free ? 'free' : ready && providersFor(price.currency).length ? 'cart' : p.external.url ? 'external' : 'closed';
   const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} />;
   const url = `${env.siteUrl}/products/${p.slug}/`, facts = [p.format.pages && [`${p.format.pages}`, 'pages'], p.format.files && [`${p.format.files}`, p.format.files === 1 ? 'editable file' : 'editable files']].filter(Boolean) as [string, string][];
   return (

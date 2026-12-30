@@ -22,7 +22,8 @@ export async function signUp(_: State, f: FormData): Promise<State> {
   if (f.get('website')) return { ok: SENT };
   const p = z.object({ name, email, password }).safeParse({ ...values, password: str(f, 'password') });
   if (!p.success) return { values, fields: issues(p.error) };
-  if (!(await allow('signup', await clientIp(), 8, 3600))) return { values, error: 'Too many attempts. Try again in an hour.' };
+  if (!(await allow('signup', await clientIp(), 40, 3600))) return { values, error: 'Too many attempts. Try again in an hour.' };
+  if (!(await allow('signup-to', p.data.email, 4, 3600))) return { ok: SENT }; // nobody can flood someone else's inbox
   const hash = await hashPassword(p.data.password);
   // The answer is the same whether or not the address is taken, so nobody can test who has an account.
   const made = await asSystem(async (tx) => {
@@ -57,7 +58,7 @@ export async function verifyEmail(_: State, f: FormData): Promise<State> {
 export async function signIn(_: State, f: FormData): Promise<State> {
   const values = { email: str(f, 'email') }, p = z.object({ email, password: z.string().min(1, 'Enter your password.').max(200) }).safeParse({ ...values, password: str(f, 'password') });
   if (!p.success) return { values, fields: issues(p.error) };
-  if (!(await allow('signin-ip', await clientIp(), 30, 900)) || !(await allow('signin', p.data.email, 8, 900))) return { values, error: 'Too many attempts. Wait 15 minutes, or reset your password.' };
+  if (!(await allow('signin-ip', await clientIp(), 100, 900)) || !(await allow('signin', p.data.email, 8, 900))) return { values, error: 'Too many attempts. Wait 15 minutes, or reset your password.' };
   const [u] = await asSystem((tx) => tx`select id, name, password_hash, email_verified_at, disabled_at from profiles where email = ${p.data.email}`);
   const ok = await checkPassword(p.data.password, u?.password_hash ?? null);
   if (!u || !ok || u.disabled_at) return { values, error: 'That email and password do not match.' };
@@ -73,7 +74,7 @@ export async function forgotPassword(_: State, f: FormData): Promise<State> {
   const values = { email: str(f, 'email') }, p = email.safeParse(values.email);
   if (!p.success) return { values, fields: { email: 'Enter a valid email address.' } };
   const ok = 'If that address has an account, a reset link is on its way.';
-  if (!(await allow('forgot-ip', await clientIp(), 10, 3600))) return { values, error: 'Too many attempts. Try again in an hour.' };
+  if (!(await allow('forgot-ip', await clientIp(), 40, 3600))) return { values, error: 'Too many attempts. Try again in an hour.' };
   if (!(await allow('forgot', p.data, 3, 3600))) return { ok };
   const r = await asSystem(async (tx) => { const [u] = await tx`select id, name from profiles where email = ${p.data} and disabled_at is null`; return u ? { name: u.name, t: await issueToken(tx, u.id, 'reset', 1) } : null; });
   if (r) await send('reset', p.data, { name: r.name, url: `${env.siteUrl}/reset-password/?t=${r.t}` });

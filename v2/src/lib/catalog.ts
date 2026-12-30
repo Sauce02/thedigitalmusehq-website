@@ -65,6 +65,8 @@ export async function recommended(p: { id: string; categorySlug: string }, limit
   const score = (x: Product) => (together.includes(x.id) ? 100 - together.indexOf(x.id) : 0) + (x.categorySlug === p.categorySlug ? 10 : 0) - x.position / 1000;
   return all.sort((a, b) => score(b) - score(a)).slice(0, limit);
 }
+/** False when nothing would be delivered, so it must not be sold here. */
+export const canDeliver = async (id: string) => (await sql`select can_deliver(${id}) as ok`)[0].ok as boolean;
 export const bundleItems = (productId: string) => sql`select product_id from bundle_items where bundle_id = ${productId} order by position`
   .then((r) => products({ ids: r.map((x) => x.product_id as string) }));
 export const productReviews = async (id: string) => (await sql`select rating, title, body, display_name as "displayName", created_at as "createdAt"

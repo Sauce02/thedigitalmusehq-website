@@ -11,6 +11,7 @@ import { queue, flushEmails } from './email';
 export type CheckoutInput = { cartId: string; couponCode: string | null; currency: Currency; email: string; name: string; country: string | null; userId: string | null; provider: string | null };
 export type CheckoutResult = { redirect: string } | { error: string };
 
+class CouponTaken extends Error {}
 export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
   const lines = await cartLines(i.cartId);
   if (!lines.length) return { error: 'Your cart is empty.' };
@@ -24,19 +25,26 @@ export async function checkout(i: CheckoutInput): Promise<CheckoutResult> {
   if (t.total > 0 && !provider) return { error: `Payment in ${currency} is not open on this website yet.` };
 
   const access = token(24);
-  const { order, reference } = await asSystem(async (tx) => {
+  const made = await asSystem(async (tx) => {
+    // The code's row is locked, so orders paid for at the same moment are counted one after another.
+    if (coupon) {
+      const [c] = await tx`select max_redemptions as max, redemptions as used from coupons where id = ${coupon.id} for update`;
+      const [w] = await tx`select count(distinct email)::int as n from orders where coupon_id = ${coupon.id} and status = 'pending' and email <> ${i.email} and created_at > now() - interval '1 hour'`;
+      if (c.max !== null && c.used + w.n >= c.max) throw new CouponTaken();
+    }
     const [order] = await tx`insert into orders (user_id, email, name, country, currency, subtotal, discount, total, coupon_id, access_token_hash, terms_accepted_at)
       values (${i.userId}, ${i.email}, ${i.name}, ${i.country}, ${currency}, ${t.subtotal}, ${t.discount}, ${t.total}, ${coupon?.id ?? null}, ${sha256(access)}, now()) returning id, number`;
     for (const l of lines) await tx`insert into order_items (order_id, product_id, variant_id, name, unit_amount)
       values (${order.id}, ${l.productId}, ${l.variantId}, ${l.name}, ${l.prices[currency]!.amount})`;
-    if (!provider) return { order, reference: null };
+    if (!provider) { await fulfil(tx, order.id); return { order, reference: null }; }
     const reference = `${order.number}-${token(8).replace(/[^a-zA-Z0-9]/g, '')}`;
     await tx`insert into payments (order_id, provider, reference, currency, amount) values (${order.id}, ${provider.id}, ${reference}, ${currency}, ${t.total})`;
     return { order, reference };
-  });
+  }).catch((e) => { if (e instanceof CouponTaken) return null; throw e; });
+  if (!made) return { error: 'Your discount code has just been used up. Remove it to continue.' };
+  const { order, reference } = made;
   const back = `${env.siteUrl}/checkout/complete/?order=${order.id}&key=${access}`;
   if (!provider) {
-    await asSystem((tx) => fulfil(tx, order.id));
     await flushEmails();
     return { redirect: back };
   }
@@ -142,7 +150,12 @@ export async function markRefunded(orderId: string) {
     const [o] = await tx`update orders set status = 'refunded', refunded_at = now() where id = ${orderId} and status <> 'refunded' returning *`;
     if (!o) return;
     await tx`update payments set status = 'refunded' where order_id = ${orderId} and status = 'succeeded'`;
-    await tx`update entitlements set revoked_at = now() where order_id = ${orderId}`;
+    // Access ends unless staff granted it, or another order that still stands also paid for the product.
+    await tx`update entitlements set order_id = null where order_id = ${orderId} and source = 'admin'`;
+    const rows = await tx`select id, product_id from entitlements where order_id = ${orderId} and revoked_at is null`;
+    for (const e of rows) await tx`with other as (select o.id from orders o join order_items i on i.order_id = o.id left join bundle_items b on b.bundle_id = i.product_id
+      where o.email = ${o.email} and o.status = 'fulfilled' and (i.product_id = ${e.product_id} or b.product_id = ${e.product_id}) order by o.created_at limit 1)
+      update entitlements set order_id = coalesce((select id from other), order_id), revoked_at = case when exists (select 1 from other) then null else now() end where id = ${e.id}`;
     await queue(tx, 'refund', o.email, { name: o.name, number: o.number, amount: money(o.total, o.currency) });
   });
   await flushEmails();

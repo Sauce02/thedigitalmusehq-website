@@ -16,7 +16,7 @@ export const cartId = async () => { const v = (await cookies()).get(COOKIE)?.val
 export async function cartLines(id: string): Promise<Line[]> {
   return (await sql`select v.id as "variantId", p.id as "productId", p.slug, p.name, p.short, p.cover, p.external_checkout as external,
     coalesce((select jsonb_object_agg(currency, jsonb_build_object('amount', amount, 'compareAt', compare_at)) from variant_prices where variant_id = v.id), '{}') as prices
-    from cart_items ci join product_variants v on v.id = ci.variant_id and v.active join products p on p.id = v.product_id and p.status = 'live'
+    from cart_items ci join product_variants v on v.id = ci.variant_id and v.active join products p on p.id = v.product_id and p.status = 'live' and can_deliver(p.id)
     where ci.cart_id = ${id} order by ci.added_at`) as unknown as Line[];
 }
 export async function findCoupon(code: string): Promise<Coupon | null> {

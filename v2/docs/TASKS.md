@@ -1,38 +1,46 @@
-# Task tracker
+# Feature status
 
-Last updated 30 December 2026.
+Last updated 30 December 2026. Statuses are the ten in the owner's quality mandate. The builder never marks a feature "Approved for release"; that takes the independent review and the owner.
 
-| Phase | State |
-| --- | --- |
-| 1 Discovery and requirements | Done |
-| 2 Architecture and database | Done |
-| 3 Brand and design system | Done |
-| 4 Homepage and frontend | Done |
-| 5 Storefront | Done |
-| 6 Accounts, cart, payments | Built, tested against stand-ins. Needs real test keys |
-| 7 Orders, delivery, library | Built, tested against stand-ins |
-| 8 Admin and content | Done |
-| 9 AI tools and Learning | Built. The AI tools need a key and a budget |
-| 10 SEO, analytics, email | Built. Email needs a Resend key |
-| 11 Security, accessibility, quality | Automated checks pass. Real devices and real providers remain |
-| 12 Production | Not started. Needs approval |
+"Testing passed" below means automated tests on one machine, in Chromium, with stand-ins for every outside service. **No feature is proven in production.** The test behind each line is in [ACCEPTANCE.md](ACCEPTANCE.md).
+
+| Feature | Status | What is missing |
+| --- | --- | --- |
+| Homepage, navigation, light and dark | Testing passed | Safari, Firefox, real phones |
+| Shop, categories, search, product pages | Testing passed | Same |
+| Collections, bundles, free resources pages | Testing passed | No bundle exists yet, so a real bundle sale is untested |
+| Cart, discount codes, guest checkout | Testing passed | Same |
+| Paystack payments and refunds | Implemented but untested | Tested against a stand-in only. Blocked on a test account |
+| Flutterwave payments | Implemented but untested | Same. Refunds made in its dashboard are not picked up |
+| Order fulfilment and downloads | Testing passed | Private R2 storage never used for real |
+| Accounts, sign-in, reset, delete | Testing passed | Email delivery unproven |
+| Customer library, orders, billing, saved | Testing passed | |
+| Email | Implemented but untested | Blocked on a Resend account and domain records |
+| The Thinking Room (8 AI tools) | Implemented but untested | Limits, budget and failures pass with a stand-in. Answer quality, prompt injection and real cost have never been tested. Blocked on a key |
+| Learning Studio | Testing passed | One course. Its content needs human review |
+| Journal | Testing passed | |
+| Community | Testing passed | Waiting list, a post and a reply. Closed to customers. Reporting and moderation are not tested end to end |
+| Events, paid subscriptions | Not started | Tables only |
+| Admin: products, orders, refunds, reviews, journal, roles | Testing passed | |
+| Admin: courses, promotions, categories, emails, analytics, settings | Implemented but untested | Pages load and pass accessibility checks; saving is not tested end to end |
+| Privacy, terms, refunds, cookies | Requires human review | See LEGAL-CHANGES.md |
+| Tax on sales outside Nigeria | Requires human review | See risk R1 |
+| Cloudflare hosting | Implemented but untested | Runs locally in the Cloudflare runtime. Never deployed |
+| The AI Advantage: Prompt Vault | Blocked | Files and price not found |
+
+## Tests that could not be run
+
+- Real payments, webhooks, email or AI: no accounts yet
+- Safari and Firefox: not installed in the build environment
+- Real phones, screen readers used by a person, real-user Core Web Vitals
+- Load testing on the real host and database
+- Restoring a real backup
 
 ## Waiting on the owner
 
-1. Prompt Vault files and price
-2. Hosting approval (Workers paid plan, managed PostgreSQL)
-3. Paystack and Flutterwave accounts, test keys first
-4. Resend account
-5. Claude API key and a monthly budget
-6. Policy wording
-7. Selar link for the Professional CV Kit
-
-## Known limits
-
-- No real payment, email or AI request has been made. All were tested against stand-ins.
-- Tested in Chromium only. Safari and Firefox remain.
-- Refunds made in the Flutterwave dashboard are not picked up; refund from admin instead.
-- Changing an account's email address goes through support.
-- GBP, EUR and CAD work, but no product has a price in them yet.
-- Past Selar orders are not in the library.
-- Paid subscriptions have a table and no screens.
+1. Decide how overseas sales are handled (risk R1)
+2. Prompt Vault files and price
+3. Hosting approval
+4. Paystack, Flutterwave, Resend and Claude API accounts
+5. Policy wording
+6. Selar link for the Professional CV Kit

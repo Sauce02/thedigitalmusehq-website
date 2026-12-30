@@ -26,9 +26,9 @@ export async function setCurrency(_: State, f: FormData): Promise<State> {
 export async function addToCart(_: State, f: FormData): Promise<State> {
   const id = uuid.safeParse(f.get('variant'));
   if (!id.success) return { error: 'This product cannot be added.' };
-  const [v] = await sql`select p.kind, exists (select 1 from variant_prices where variant_id = v.id) as priced from product_variants v join products p on p.id = v.product_id
+  const [v] = await sql`select p.kind, exists (select 1 from variant_prices where variant_id = v.id) as priced, can_deliver(p.id) as ready from product_variants v join products p on p.id = v.product_id
     where v.id = ${id.data} and v.active and p.status = 'live'`;
-  if (!v?.priced) return { error: 'This product is not on sale yet.' };
+  if (!v?.priced || !v.ready) return { error: 'This product is not on sale yet.' };
   const cart = await ensureCart((await getUser())?.id ?? null);
   await sql`insert into cart_items (cart_id, variant_id) values (${cart}, ${id.data}) on conflict do nothing`;
   if (f.get('go') === 'checkout') redirect('/checkout/');
@@ -44,7 +44,7 @@ export async function applyCoupon(_: State, f: FormData): Promise<State> {
   const id = await cartId(), code = String(f.get('code') ?? '').trim().toUpperCase().slice(0, 40);
   if (!id) return { error: 'Your cart is empty.' };
   if (f.get('remove')) { await sql`update carts set coupon_code = null where id = ${id}`; revalidatePath('/cart'); return {}; }
-  if (!(await allow('coupon', await clientIp(), 10, 600))) return { error: 'Too many codes tried. Wait ten minutes and try again.' };
+  if (!(await allow('coupon', await clientIp(), 40, 600))) return { error: 'Too many codes tried. Wait ten minutes and try again.' };
   if (!code || !(await findCoupon(code))) return { error: 'We do not recognise that code, or it has ended.' };
   await sql`update carts set coupon_code = ${code} where id = ${id}`;
   revalidatePath('/cart');
@@ -57,7 +57,8 @@ export async function startCheckout(_: State, f: FormData): Promise<State> {
   if (!p.success) return { values, fields: Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.message])) };
   const id = await cartId();
   if (!id) return { error: 'Your cart is empty.' };
-  if (!(await allow('checkout', await clientIp(), 12, 600))) return { values, error: 'Too many attempts. Wait ten minutes and try again.' };
+  // Many phones share one address in Nigeria, so the tight limit is per cart and the one per address is only a ceiling.
+  if (!(await allow('checkout', id, 10, 600)) || !(await allow('checkout-ip', await clientIp(), 120, 600))) return { values, error: 'Too many attempts. Wait ten minutes and try again.' };
   const user = await getUser();
   const [c] = await sql`select coupon_code from carts where id = ${id}`;
   const r = await checkout({ cartId: id, couponCode: c?.coupon_code ?? null, currency: await visitorCurrency(), email: p.data.email, name: p.data.name, country: await country(),
@@ -70,7 +71,8 @@ export async function subscribe(_: State, f: FormData): Promise<State> {
   if (f.get('website')) return { ok: 'Check your inbox to confirm.' };
   const e = email.safeParse(raw);
   if (!e.success) return { error: 'Enter a valid email address.', values: { email: raw } };
-  if (!(await allow('newsletter', await clientIp(), 5, 3600))) return { error: 'Too many attempts. Try again in an hour.' };
+  if (!(await allow('newsletter', await clientIp(), 40, 3600))) return { error: 'Too many attempts. Try again in an hour.' };
+  if (!(await allow('newsletter-to', e.data, 3, 3600))) return { ok: 'Check your inbox. You are on the list once you confirm.' }; // nobody can flood someone else's inbox
   const t = token(24), consent = 'I want to receive emails from The Digital Muse with new resources and offers.';
   const fresh = await asSystem((tx) => tx`insert into newsletter_subscribers (email, token, source, consent_text) values (${e.data}, ${t}, ${String(f.get('source') ?? 'site').slice(0, 60)}, ${consent})
     on conflict (email) do update set status = 'pending', token = excluded.token, consented_at = now(), consent_text = excluded.consent_text where newsletter_subscribers.status <> 'subscribed' returning email`);
@@ -94,7 +96,8 @@ export async function sendSupport(_: State, f: FormData): Promise<State> {
   const p = z.object({ name: z.string().trim().min(1, 'Enter your name.').max(120), email, topic: z.enum(['order', 'product', 'business', 'privacy', 'other'], 'Choose a topic.'),
     subject: z.string().trim().min(3, 'Enter a subject.').max(200), message: z.string().trim().min(10, 'Write at least a sentence so we can help.').max(5000) }).safeParse(values);
   if (!p.success) return { values, fields: Object.fromEntries(p.error.issues.map((i) => [String(i.path[0]), i.message])) };
-  if (!(await allow('support', await clientIp(), 5, 3600))) return { values, error: 'Too many messages from this connection. Try again in an hour, or email us.' };
+  if (!(await allow('support', await clientIp(), 30, 3600))) return { values, error: 'Too many messages from this connection. Try again in an hour, or email us.' };
+  if (!(await allow('support-to', p.data.email, 5, 3600))) return { values, error: 'You have sent several messages this hour. We will answer them, or you can email us.' };
   const u = await getUser();
   await asSystem((tx) => tx`insert into support_tickets (user_id, email, name, topic, subject, message) values (${u?.id ?? null}, ${p.data.email}, ${p.data.name}, ${p.data.topic}, ${p.data.subject}, ${p.data.message})`);
   await send('support_received', p.data.email, { name: p.data.name, subject: p.data.subject });

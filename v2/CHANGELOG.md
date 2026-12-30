@@ -13,3 +13,4 @@ First working build, not deployed.
 - Admin with sixteen sections, roles and an audit log
 - Design pass with the UI/UX Pro Max skill: flagship leads the shop, two-column phone grids, clearer progress bars, focus moves to errors and scores, phone tabs open on the current page, show password
 - Hero drawn in a web worker; phone layout shift on the homepage cut from 0.19 to 0.01
+- Fixed after an adversarial review: undeliverable products could be sold, repeat-purchase refunds removed valid access, limited codes could be overused, checkout limit was too tight for shared addresses

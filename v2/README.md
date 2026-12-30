@@ -10,7 +10,12 @@ It lives in `v2/` beside the current Astro site and does not change it. The live
 | [docs/DATABASE.md](docs/DATABASE.md) | Tables, access rules, money |
 | [docs/MIGRATION.md](docs/MIGRATION.md) | Moving from the live site, going live, going back |
 | [docs/LEGAL-CHANGES.md](docs/LEGAL-CHANGES.md) | Policy wording that needs the owner's approval |
-| [docs/TASKS.md](docs/TASKS.md) | Done, tested, remaining, limits |
+| [docs/API.md](docs/API.md) | Server endpoints |
+| [docs/DESIGN-SYSTEM.md](docs/DESIGN-SYSTEM.md) | Colours, type, components, motion |
+| [docs/TASKS.md](docs/TASKS.md) | Honest status of every feature |
+| [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) | Acceptance criteria and the test behind each |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Decisions, evidence, assumptions |
+| [docs/RISKS.md](docs/RISKS.md) | Risks and defects |
 | [CHANGELOG.md](CHANGELOG.md) | What changed |
 
 ## Run it
