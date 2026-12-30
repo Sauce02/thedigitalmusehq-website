@@ -1,0 +1,67 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ViewTransition } from 'react';
+import { Book } from '@/components/book';
+import { Buy, Save, type BuyMode } from '@/components/buy';
+import { Gallery } from '@/components/gallery';
+import { Icon } from '@/components/icons';
+import { Newsletter } from '@/components/newsletter';
+import { Price, ProductCard, stageFor } from '@/components/product';
+import { Crumbs, JsonLd } from '@/components/seo';
+import { bundleItems, product, productReviews, recommended } from '@/lib/catalog';
+import { getCart } from '@/lib/cart';
+import { env } from '@/lib/env';
+import { money, pick } from '@/lib/money';
+import { providersFor } from '@/lib/payments';
+import { visitorCurrency } from '@/lib/request';
+import { isSaved, owns } from '@/lib/viewer';
+import { date } from '@/lib/journal';
+
+type P = { params: Promise<{ slug: string }> };
+const get = async (p: P) => (await product((await p.params).slug)) ?? notFound();
+export async function generateMetadata(p: P): Promise<Metadata> {
+  const x = await get(p);
+  return { title: x.seoTitle || x.name, description: x.seoDescription || x.short, alternates: { canonical: `/products/${x.slug}/` }, openGraph: { title: x.name, description: x.short, url: `/products/${x.slug}/`, images: x.cover.src ? [{ url: x.cover.src, width: x.cover.width, height: x.cover.height, alt: x.cover.alt }] : undefined } };
+}
+const Stars = ({ n }: { n: number }) => <span className="inline-flex" role="img" aria-label={`${n} out of 5`}>{[1, 2, 3, 4, 5].map((i) => <Icon key={i} name="star" size={18} fill={i <= Math.round(n)} />)}</span>;
+export default async function ProductPage(props: P) {
+  const p = await get(props);
+  const [cur, cart, saved, mine, more, reviews, inside] = await Promise.all([visitorCurrency(), getCart(), isSaved('product', p.id), owns(p.id), recommended(p), productReviews(p.id), p.kind === 'bundle' ? bundleItems(p.id) : []]);
+  const price = pick(p.prices, cur), free = price?.amount === 0;
+  const mode: BuyMode = mine ? 'owned' : p.status !== 'live' ? 'soon' : !price ? 'closed' : free ? 'free' : providersFor(price.currency).length ? 'cart' : p.external.url ? 'external' : 'closed';
+  const buy = <Buy mode={mode} variant={p.variantId} inCart={cart.lines.some((l) => l.productId === p.id)} external={p.external} name={p.name} />;
+  const url = `${env.siteUrl}/products/${p.slug}/`, facts = [p.format.pages && [`${p.format.pages}`, 'pages'], p.format.files && [`${p.format.files}`, p.format.files === 1 ? 'editable file' : 'editable files']].filter(Boolean) as [string, string][];
+  return (
+    <>
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.seoDescription || p.short, url, image: p.cover.src ? env.siteUrl + p.cover.src : undefined, category: p.category, brand: { '@type': 'Brand', name: 'The Digital Muse' },
+        offers: p.status === 'live' && mode !== 'closed' ? Object.entries(p.prices).map(([c, a]) => ({ '@type': 'Offer', price: (a!.amount / 100).toFixed(2), priceCurrency: c, availability: 'https://schema.org/InStock', url })) : undefined,
+        aggregateRating: p.reviews ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews } : undefined }} />
+      <div className="wrap pt-6"><Crumbs items={[['Shop', '/shop/'], [p.category, `/shop/${p.categorySlug}/`], [p.name, `/products/${p.slug}/`]]} /></div>
+      <section className="wrap mt-6 grid gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className={`${stageFor(p.categorySlug)} grid place-items-center px-[16%] py-[12%] lg:py-20 overflow-clip rounded-[2px]`}><ViewTransition name={`cover-${p.slug}`}><div className="w-full max-w-96"><Book cover={p.cover} name={p.name} sizes="(min-width:64rem) 384px, 65vw" live priority /></div></ViewTransition></div>
+        <div className="self-center">
+          <h1 className="!text-[clamp(2.5rem,5vw,4.75rem)]">{p.name}</h1>
+          {p.reviews > 0 && <a href="#reviews" className="mt-4 inline-flex items-center gap-3"><Stars n={p.rating!} />{p.rating!.toFixed(1)} from {p.reviews} {p.reviews === 1 ? 'review' : 'reviews'}</a>}
+          <p className="mt-6 max-w-[52ch] text-lg">{p.short}</p>
+          <p className="mt-8 text-3xl"><Price p={p} currency={cur} className="font-medium" /></p>
+          {price && price.currency !== cur && <p className="mt-1 text-muted">Sold in {price.currency}. Your bank converts it.</p>}
+          <div id="buy" className="mt-6">{buy}</div>
+          <div className="mt-4"><Save kind="product" id={p.id} saved={saved} back={`/products/${p.slug}/`} /></div>
+          {p.format.summary && <div className="mt-6 border-t pt-6"><p>{p.format.summary}</p>{mode !== 'external' && <p className="mt-2 text-muted">Your files open straight after checkout, with a copy of the links by email.</p>}{!free && <p className="mt-2 text-muted">You can ask for a refund within 14 days. <Link href="/refund-policy/">Read the refund policy</Link></p>}</div>}
+        </div>
+      </section>
+      {inside.length > 0 && <section className="wrap pt-24"><h2>In this bundle</h2><ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">{inside.map((x) => <li key={x.id}><ProductCard p={x} currency={cur} /></li>)}</ul></section>}
+      {p.previews.length > 0 && <section className="pt-24"><div className="wrap flex flex-wrap items-end justify-between gap-6"><h2>Look inside</h2>{facts.length > 0 && <dl className="flex gap-10">{facts.map(([n, l]) => <div key={l} className="flex flex-col-reverse"><dt className="text-muted">{l}</dt><dd className="display text-5xl tnum">{n}</dd></div>)}</dl>}</div><Gallery items={p.previews} /></section>}
+      {p.overview.length > 0 && <section className="wrap grid gap-12 pt-24 lg:grid-cols-2 lg:gap-24"><div className="grid content-start gap-5 text-lg">{p.overview.map((t, i) => <p key={i} className={i ? '' : 'display text-[clamp(1.6rem,2.7vw,2.5rem)] !leading-[1.2]'}>{t}</p>)}</div>
+        {p.benefits.length > 0 && <div><h2 className="!text-4xl">What you will be able to do</h2><ul className="mt-6 grid gap-3">{p.benefits.map((b) => <li key={b} className="grid grid-cols-[1.75rem_1fr]"><Icon name="check" size={20} /><span>{b}</span></li>)}</ul></div>}</section>}
+      {p.included.length > 0 && <section className="wrap pt-24"><h2>What is in the download</h2><dl className="mt-10 grid gap-x-16 gap-y-8 sm:grid-cols-2">{p.included.map((x) => <div key={x.title}><dt className="text-xl font-[560]">{x.title}</dt><dd className="mt-1.5 max-w-[52ch] text-muted">{x.detail}</dd></div>)}</dl></section>}
+      {(p.forWho.length > 0 || p.notFor.length > 0) && <section className="wrap grid gap-6 pt-24 lg:grid-cols-[1.4fr_1fr]">{p.forWho.length > 0 && <div className="stage-2 p-7 sm:p-10"><h2 className="!text-4xl">Made for</h2><ul className="mt-6 grid gap-3">{p.forWho.map((x) => <li key={x}>{x}</li>)}</ul></div>}{p.notFor.length > 0 && <div className="bg-sunk p-7 sm:p-10"><h2 className="!text-4xl">Not for</h2><ul className="mt-6 grid gap-3">{p.notFor.map((x) => <li key={x}>{x}</li>)}</ul></div>}</section>}
+      <section id="reviews" className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]"><h2>Reviews</h2>{reviews.length ? <ul className="grid gap-10">{reviews.map((r, i) => <li key={i}><Stars n={r.rating} />{r.title && <h3 className="mt-2">{r.title}</h3>}<p className="mt-2 max-w-[60ch]">{r.body}</p><p className="mt-2 text-muted">{r.displayName}, verified buyer, {date(r.createdAt)}</p></li>)}</ul> : <p className="max-w-[52ch] text-lg text-muted">No reviews yet. Only people who have this product can write one, from their library.</p>}</section>
+      {p.faqs.length > 0 && <section className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]"><h2>Before you buy</h2><div>{p.faqs.map((f) => <details key={f.q} className="group border-b"><summary className="flex min-h-14 items-center justify-between gap-6 py-4 text-lg font-[560] list-none [&::-webkit-details-marker]:hidden">{f.q}<span aria-hidden="true" className="text-2xl font-light transition-transform duration-300 group-open:rotate-45">+</span></summary><p className="max-w-[62ch] pb-6 text-muted">{f.a}</p></details>)}</div></section>}
+      {mode === 'soon' || mode === 'closed' ? <section className="wrap pt-24"><div className="stage-1 grid gap-8 p-7 sm:p-12 lg:grid-cols-2"><h2>Hear when it opens</h2><Newsletter source={`product:${p.slug}`} /></div></section> : null}
+      <section className="wrap py-24 lg:py-32"><h2>Goes well with</h2><ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">{more.map((x) => <li key={x.id}><ProductCard p={x} currency={cur} /></li>)}</ul></section>
+      {(mode === 'cart' || mode === 'external' || mode === 'free') && price && <div className="sticky bottom-0 z-30 border-t bg-surface lg:hidden"><div className="wrap flex items-center justify-between gap-4 py-3"><span className="font-semibold tnum">{free ? 'Free' : money(price.amount, price.currency)}</span>{mode === 'external' ? <a href={p.external.url} className="btn btn-sm">Buy on {p.external.provider}</a> : <a href="#buy" className="btn btn-sm">{free ? 'Get it free' : 'Buy now'}</a>}</div></div>}
+    </>
+  );
+}

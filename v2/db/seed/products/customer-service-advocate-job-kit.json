@@ -1,0 +1,127 @@
+{
+  "name": "Customer Service Advocate Job Kit",
+  "collection": "career-remote-work",
+  "status": "live",
+  "featured": false,
+  "order": 2,
+  "buyLabel": "Buy the kit",
+  "tagline": "Stop searching. Start building.",
+  "short": "Write your CV, find real customer service roles (including remote) and prepare for every interview stage: a 31-page workbook, CV and cover letter templates and a job search tracker.",
+  "overview": [
+    "A focused kit for customer service, customer care, call centre and chat support job seekers, including first-time applicants. It follows the order of a job search: fix your CV, find genuine openings, apply carefully, then prepare for the tests and interviews.",
+    "It shows you how to read \"remote\" location limits, spot job scams, learn the help desk and CRM words employers use, and practise the role-plays and written tests that decide most customer service hires."
+  ],
+  "benefits": [
+    "Rewrite your CV with summary starters and before-and-after example lines",
+    "Search more than one job title and check which countries a remote role accepts",
+    "Spot the warning signs of a job scam",
+    "Know what interviewers score, with a model scoring sheet",
+    "Learn the ticket and CRM words, and practise in a free help desk account",
+    "Prepare for role-plays, written replies, chat tests, typing tests and video interviews",
+    "Practise 22 interview questions and 10 role-play scenarios with guidance",
+    "Track applications and follow-ups, and score your practice answers"
+  ],
+  "forWho": [
+    "First-time applicants looking for a customer service or call centre job",
+    "People with customer-facing experience moving into a support role",
+    "Customer service workers looking for a remote role",
+    "Anyone with a customer service interview coming up"
+  ],
+  "notFor": [
+    "Anyone looking for job listings or job placement. The kit prepares you; it does not supply jobs.",
+    "Anyone wanting a guaranteed interview or job. No kit can promise that, and this one does not."
+  ],
+  "included": [
+    {
+      "title": "The workbook (31 pages, PDF and Word)",
+      "detail": "15 sections from your CV to your first 30 days, with write-in boxes. Read the PDF, or type your answers in the Word file."
+    },
+    {
+      "title": "CV and cover letter templates (Word)",
+      "detail": "A CV for experienced applicants, a first-job CV, a cover letter and a short application message."
+    },
+    {
+      "title": "Job search and practice tracker (Excel)",
+      "detail": "Log applications with automatic follow-up dates, score your practice answers and see your progress on a dashboard."
+    },
+    {
+      "title": "Interview practice",
+      "detail": "22 interview questions, 3 worked answers, 10 role-play scenarios and a model scoring sheet."
+    },
+    {
+      "title": "Tools guide and practice lab",
+      "detail": "The help desk and CRM words you need, a guide to tools such as Zendesk, Freshdesk, Salesforce, HubSpot and Zoho Desk, and nine hands-on practice tasks."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the workbook as a PDF and Word file, the CV templates (Word) and the tracker (Excel).",
+    "pages": 31,
+    "files": 3,
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 3,
+    "ngn": 4000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": "https://selar.com/z7d7990670"
+  },
+  "cover": {
+    "src": "/images/products/csa-job-kit-cover-900.webp",
+    "small": "/images/products/csa-job-kit-cover-480.webp",
+    "alt": "Cover of the Customer Service Advocate Job Kit: white serif title on a navy background with gold outline speech bubbles",
+    "width": 900,
+    "height": 1273,
+    "back": "#14243a",
+    "stage": "#e9e1cf"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/csa-job-kit-p2.webp",
+      "alt": "Contents page listing the 15 sections of the kit",
+      "caption": "Contents"
+    },
+    {
+      "src": "/images/previews/csa-job-kit-p4.webp",
+      "alt": "Section 1 page with CV layout rules, summary starters and before-and-after experience lines",
+      "caption": "Section 1: Your CV"
+    },
+    {
+      "src": "/images/previews/csa-job-kit-p15.webp",
+      "alt": "Story bank page with write-in boxes for situation, task, action and result",
+      "caption": "Section 8: Your story bank"
+    },
+    {
+      "src": "/images/previews/csa-job-kit-p23.webp",
+      "alt": "Role-play scenarios page with an opening-words box, a strong first move and steps",
+      "caption": "Section 11: Role-play scenarios"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the kit?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file with the workbook, the templates and the tracker."
+    },
+    {
+      "q": "What do I need to open the files?",
+      "a": "A PDF reader for the workbook, and Microsoft Word and Excel, Google Docs and Sheets, or LibreOffice for the editable files."
+    },
+    {
+      "q": "Is this the same as the customer service guide in The Remote Work Playbook?",
+      "a": "No. The playbook covers twelve career paths. This kit goes deeper on customer service alone, with role-plays, a tools practice lab and a practice tracker. Some CV advice overlaps."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    },
+    {
+      "q": "Does it guarantee a job?",
+      "a": "No. It is preparation material. Results depend on your effort, experience and the roles you apply for."
+    }
+  ],
+  "seo": {
+    "title": "Customer Service Advocate Job Kit",
+    "description": "Write your CV, find customer service roles (including remote) and prepare for role-plays, tests and interviews. 31-page workbook, CV templates and a job tracker."
+  }
+}

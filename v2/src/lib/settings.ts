@@ -1,0 +1,26 @@
+import 'server-only';
+import { cache } from 'react';
+import { sql } from './db';
+export type Settings = {
+  announcement: { text: string; href: string };
+  social: { label: string; url: string }[];
+  founder: { show: boolean; name: string; role: string; intro: string };
+  supportEmail: string;
+  ai: { model: string; monthlyBudgetUsd: number };
+  communityOpen: boolean;
+  newsletter: boolean;
+};
+export const DEFAULTS: Settings = {
+  announcement: { text: '', href: '' }, social: [], founder: { show: false, name: '', role: '', intro: '' },
+  supportEmail: 'support@thedigitalmusehq.com',
+  ai: { model: 'claude-opus-5-6', monthlyBudgetUsd: 0 }, // 0 keeps Muse AI closed until the owner sets a budget
+  communityOpen: false, newsletter: true,
+};
+export const settings = cache(async (): Promise<Settings> => {
+  const rows = await sql`select key, value from settings`;
+  return { ...DEFAULTS, ...Object.fromEntries(rows.map((r) => [r.key, r.value])) } as Settings;
+});
+export async function saveSetting<K extends keyof Settings>(key: K, value: Settings[K]) {
+  await sql`insert into settings (key, value) values (${key}, ${sql.json(value as never)})
+    on conflict (key) do update set value = excluded.value, updated_at = now()`;
+}

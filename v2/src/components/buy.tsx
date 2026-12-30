@@ -1,0 +1,23 @@
+'use client';
+import Link from 'next/link';
+import { addToCart, toggleSave } from '@/app/actions/shop';
+import { ActionForm, Submit } from './form';
+import { Icon } from './icons';
+export type BuyMode = 'cart' | 'external' | 'closed' | 'soon' | 'owned' | 'free';
+export function Buy({ mode, variant, inCart, external, name }: { mode: BuyMode; variant: string | null; inCart: boolean; external?: { url?: string; provider?: string }; name: string }) {
+  if (mode === 'owned') return <div className="grid gap-2"><p>You own this.</p><Link href="/account/library/" className="btn">Open in your library</Link></div>;
+  if (mode === 'soon') return <p className="note">Not on sale yet. Save it, or join the email list below to hear when it opens.</p>;
+  if (mode === 'closed') return <p className="note">Checkout is not open yet. Join the email list below to hear when it is.</p>;
+  if (mode === 'external') return <div className="grid gap-2"><a href={external!.url} className="btn" rel="noopener">Buy on {external!.provider ?? 'our partner store'}</a><p className="text-muted">You pay on {external!.provider ?? 'their'} secure checkout, and the download link comes by email.</p></div>;
+  if (inCart) return <div className="flex flex-wrap items-center gap-4"><Link href="/checkout/" className="btn">Go to checkout</Link><Link href="/cart/" className="link">It is in your cart</Link></div>;
+  return (
+    <ActionForm action={addToCart} className="grid gap-3">
+      <input type="hidden" name="variant" value={variant ?? ''} />
+      <div className="flex flex-wrap gap-3"><Submit name="go" value="checkout" busy="One moment…">{mode === 'free' ? 'Get it free' : 'Buy now'}</Submit><Submit className="btn btn-ghost" busy="Adding…">Add to cart<span className="sr-only">: {name}</span></Submit></div>
+    </ActionForm>
+  );
+}
+export function Save({ kind, id, saved, back }: { kind: 'product' | 'article' | 'course'; id: string; saved: boolean; back: string }) {
+  return <ActionForm action={toggleSave} className="[&>.note-ok]:hidden"><input type="hidden" name="kind" value={kind} /><input type="hidden" name="id" value={id} /><input type="hidden" name="back" value={back} />
+    <Submit busy="Saving…" className="inline-flex min-h-11 items-center gap-2 font-medium"><Icon name="save" fill={saved} />{saved ? 'Saved' : 'Save for later'}</Submit></ActionForm>;
+}
