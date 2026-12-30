@@ -28,3 +28,10 @@ jobs:
       site: ${{ inputs.site || '2.0' }}
       branch: main
     secrets: inherit
+  check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node v2/scripts/check-live.cjs https://thedigitalmusehq.com ${{ inputs.site == 'old' && 'old' || 'new' }}

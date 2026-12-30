@@ -1,10 +1,8 @@
-# Checks the live site from outside, after each publish and on demand. It reads pages only; it changes nothing.
+# Checks the live site from outside, on demand. It reads pages only; it changes nothing. deploy.yml runs the same check
+# after each publish.
 name: Check the live site
 
 on:
-  workflow_run:
-    workflows: [Deploy to Cloudflare Pages]
-    types: [completed]
   workflow_dispatch:
   push:
     branches: [claude/project-thread-n3r419]
@@ -15,7 +13,6 @@ permissions:
 
 jobs:
   check:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -25,3 +22,5 @@ jobs:
         run: curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.thedigitalmusehq.com/
       - name: The editor page
         run: curl -sS https://thedigitalmusehq.com/admin/ | grep sveltia-cms
+      - name: What search engines and AI readers are told
+        run: curl -sS https://thedigitalmusehq.com/robots.txt
