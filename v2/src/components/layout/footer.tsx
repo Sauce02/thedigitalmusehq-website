@@ -16,7 +16,7 @@ export async function Footer() {
     <footer className="bg-[#19283d] text-ivory overflow-clip" data-theme="dark">
       <div className="wrap pt-14 pb-8 sm:pt-20">
         <div className="grid gap-10 lg:gap-14 lg:grid-cols-[1.25fr_1.75fr]">
-          <div className="foot-news">{s.newsletter && <><h2 className="!text-[clamp(2rem,3.4vw,3rem)]">New work, now and then.</h2><p className="mt-4 mb-6 max-w-[38ch] text-muted">Free resources, new products and the best of the Journal, by email. Leave whenever you like.</p><Newsletter source="footer" /></>}</div>
+          <div className="foot-news">{s.newsletter && <><h2 className="!text-lead">New work, now and then.</h2><p className="mt-4 mb-6 max-w-[38ch] text-muted">Free resources, new products and the best of the Journal, by email. Leave whenever you like.</p><Newsletter source="footer" /></>}</div>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3">{cols.map((c) => <div key={c.t}><h3 className="mb-3">{c.t}</h3><ul>{c.l.map(([h, t]) => <li key={h}><Link href={h} className="block py-1.5 text-muted no-underline hover:text-ivory hover:underline">{t}</Link></li>)}</ul></div>)}</nav>
         </div>
         <p className="display mt-12 sm:mt-20 flex select-none items-center gap-[.12em] text-[clamp(2.8rem,11.6vw,12rem)] !leading-none whitespace-nowrap" aria-hidden="true"><i>The</i> Digital Muse</p>

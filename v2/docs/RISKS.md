@@ -65,6 +65,7 @@
 | D7, D17 | Unopened sections and filters in the way | Changed: they appear when they have something in them |
 | D10, D11 | Buy button below the first phone screen; long phone footer; two email forms | Changed. Footer 1,573 to 1,339 px at 390 px wide |
 | D13, D14, D18, D19, D20, D21 | Wrapped menu, square shadows, empty search, sticky hover, small links, artwork colours | Changed |
-| D6, D8, D9, D12, D15, D22 | Pages that open alike, free downloads through checkout, account menu, number of type sizes, product comparison, course panel button | Open |
+| D6, D8, D9, D12 | Pages that open alike, free downloads through checkout, long account menu, too many type sizes | Changed after `28d4f0d` |
+| D15, D22 | Product comparison, course panel button | Open |
 
 If a phone and its recovery codes are lost, `npm run reset-two-step -- email` clears it.

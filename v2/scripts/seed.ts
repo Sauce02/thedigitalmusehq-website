@@ -55,7 +55,7 @@ await sql.begin(async (tx) => {
   }
   await addProduct('the-ai-advantage-prompt-vault', { name: 'The AI Advantage: Prompt Vault', collection: 'ai-productivity', status: 'coming_soon', featured: true, order: 2,
     short: 'A library of AI prompts from The Digital Muse. Details and price will be here when it opens.' });
-  const freeFmt = { summary: 'One Excel file. It also opens in Google Sheets.', files: 1, delivery: 'Download straight after checkout. No payment.' };
+  const freeFmt = { summary: 'One Excel file. It also opens in Google Sheets.', files: 1, delivery: 'No payment and no account.' };
   await addProduct('application-tracker-lite', { name: 'Application Tracker Lite', collection: 'templates-digital-tools', status: 'live', order: 20, published: '2026-12-10', price: Object.fromEntries(['NGN', 'USD', 'GBP', 'CAD', 'EUR'].map((c) => [c, 0])),
     short: 'A simple spreadsheet for every job or client you apply to, with follow-up dates that fill themselves in.',
     overview: ['Add each opportunity on one row. When you mark it as applied and enter the date, the follow-up date appears seven days later, and the sheet tells you when it is time to write.', 'A dashboard counts what you have saved, applied for and heard back from.'],

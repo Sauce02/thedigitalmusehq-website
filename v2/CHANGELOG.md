@@ -6,6 +6,7 @@
 - Journal: a short version at the top, bar charts written as text with a required source, linked sources. "Remote work in 2027" now also reports FlexJobs figures that point the other way from the older report.
 - Sharing: WhatsApp and copy link on articles, products and courses, and a preview picture for each, and for each shelf.
 - Security: first setup of two-step sign-in needs a link sent to the staff member's own address (E21).
+- Free files need one email field and no checkout. The account menu is shorter. Shop, Journal, Thinking Room and Community each open differently. One type scale.
 - Design review: see the table in docs/RISKS.md.
 - Database: migrations 0008 and 0009.
 

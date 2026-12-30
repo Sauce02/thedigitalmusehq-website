@@ -68,6 +68,21 @@ export async function startCheckout(_: State, f: FormData): Promise<State> {
   if ('error' in r) return { values, error: r.error };
   redirect(r.redirect);
 }
+/** A free file needs an address to send it to and nothing else. It leaves the visitor's own cart alone. */
+export async function getFree(_: State, f: FormData): Promise<State> {
+  const id = uuid.safeParse(f.get('variant')), user = await getUser(), raw = String(f.get('email') ?? user?.email ?? ''), values = { email: raw }, e = email.safeParse(raw);
+  if (!id.success) return { error: 'This product cannot be added.' };
+  if (!e.success) return { values, fields: { email: 'Enter a valid email address.' } };
+  if (!(await allow('free-ip', await clientIp(), 60, 600))) return { values, error: 'Too many attempts. Wait ten minutes and try again.' };
+  const [v] = await sql`select exists (select 1 from variant_prices where variant_id = v.id) and not exists (select 1 from variant_prices where variant_id = v.id and amount > 0) and can_deliver(p.id) as ok from product_variants v join products p on p.id = v.product_id where v.id = ${id.data} and v.active and p.status = 'live'`;
+  if (!v?.ok) return { values, error: 'This file is not free any more. Reload the page.' };
+  const [c] = await sql`insert into carts default values returning id`; await sql`insert into cart_items (cart_id, variant_id) values (${c.id}, ${id.data})`;
+  const mine = user && user.emailVerified && user.email === e.data ? user : null;
+  const r = await checkout({ cartId: c.id, couponCode: null, currency: await visitorCurrency(), email: e.data, name: mine?.name ?? '', country: await country(), userId: mine?.id ?? null, provider: null });
+  await sql`delete from carts where id = ${c.id}`;
+  if ('error' in r) return { values, error: r.error };
+  redirect(r.redirect);
+}
 export async function subscribe(_: State, f: FormData): Promise<State> {
   const raw = String(f.get('email') ?? '');
   if (f.get('website')) return { ok: 'Check your inbox to confirm.' };

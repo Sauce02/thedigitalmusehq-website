@@ -19,7 +19,7 @@ export function ProductCard({ p, currency, className = '', heading: H = 'h3', le
         <ViewTransition name={`cover-${p.slug}`}><div className={`w-full ${lead ? 'max-w-[26rem]' : 'max-w-60'}`}><Book cover={p.cover} name={p.name} sizes={lead ? '(min-width:64rem) 416px, 55vw' : '(min-width:64rem) 240px, 30vw'} priority={lead} live={lead} /></div></ViewTransition>
       </div>
       <div className={`mt-4 grid gap-x-4 gap-y-1 ${lead ? 'grid-cols-[1fr_auto] items-baseline' : 'sm:grid-cols-[1fr_auto]'}`}>
-        <H className={lead ? '!text-[clamp(1.9rem,3.4vw,3.1rem)]' : '!text-lg !font-[560] !leading-tight ![font-family:var(--font-ui)] !tracking-tight sm:!text-xl'}><Link href={`/products/${p.slug}/`} className="no-underline after:absolute after:inset-0 group-hover:underline">{p.name}</Link></H>
+        <H className={lead ? '!text-lead' : '!text-lg !font-[560] !leading-tight ![font-family:var(--font-ui)] !tracking-tight sm:!text-xl'}><Link href={`/products/${p.slug}/`} className="no-underline after:absolute after:inset-0 group-hover:underline">{p.name}</Link></H>
         <Price p={p} currency={currency} className={`font-semibold ${lead ? 'text-2xl' : 'text-lg'}`} />
         <p className={lead ? 'col-span-2 mt-1.5 max-w-[60ch] text-lg text-muted' : 'mt-0.5 max-w-[46ch] text-muted max-sm:hidden sm:col-span-2'}>{p.short}</p>
       </div>
@@ -29,5 +29,5 @@ export function ProductCard({ p, currency, className = '', heading: H = 'h3', le
 /** A wide band for something that cannot be bought yet. */
 export function ComingSoon({ p, heading: H = 'h3' }: { p: Product; heading?: 'h2' | 'h3' }) {
   return <article className={`${stageFor(p.categorySlug)} card group relative grid grid-cols-[4.5rem_1fr] items-center gap-6 rounded-[2px] px-6 py-7 sm:grid-cols-[7rem_1fr_auto] sm:gap-10 sm:px-10`}>
-    <Book cover={p.cover} name={p.name} sizes="112px" /><div><H className="display !text-[clamp(1.7rem,3.4vw,3.1rem)]"><Link href={`/products/${p.slug}/`} className="no-underline after:absolute after:inset-0 group-hover:italic">{p.name}</Link></H><p className="mt-2 max-w-[52ch]">{p.short}</p></div><span className="link justify-self-start max-sm:col-start-2">Follow its progress</span></article>;
+    <Book cover={p.cover} name={p.name} sizes="112px" /><div><H className="display !text-lead"><Link href={`/products/${p.slug}/`} className="no-underline after:absolute after:inset-0 group-hover:italic">{p.name}</Link></H><p className="mt-2 max-w-[52ch]">{p.short}</p></div><span className="link justify-self-start max-sm:col-start-2">Follow its progress</span></article>;
 }

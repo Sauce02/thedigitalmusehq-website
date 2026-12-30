@@ -12,6 +12,9 @@
   --color-sage: var(--sage); --color-ink: var(--ink); --color-ivory: var(--ivory); --color-danger: var(--danger); --color-ok: var(--ok);
   --font-display: var(--f-display), "Bodoni MT", Didot, Georgia, serif; --font-ui: var(--f-ui), var(--f-ext), system-ui, sans-serif;
   --breakpoint-sm: 40rem;
+  /* The type scale. Bodoni: 2, 2.5, 3 rem, then lead, title and h1. Commissioner: .9375, 1, 1.0625, 1.125, 1.25 and 1.5 rem. */
+  --text-sm: .9375rem; --text-sm--line-height: 1.5; --text-3xl: 2rem; --text-3xl--line-height: 1.12; --text-4xl: 2.5rem; --text-4xl--line-height: 1.06; --text-5xl: 3rem; --text-5xl--line-height: 1.04;
+  --text-lead: clamp(2rem,3vw,2.75rem); --text-lead--line-height: 1.08; --text-title: clamp(2.25rem,5vw,4.5rem); --text-title--line-height: 1.02;
 }
 @layer base {
   * { border-color: var(--line) }
@@ -60,7 +63,7 @@
   .stage-0 { background: var(--lavender) } .stage-1 { background: var(--champagne) } .stage-2 { background: var(--sage) } .stage-3 { background: var(--sunk) }
   .stage-0,.stage-1,.stage-2,.bg-sage,.bg-champagne,.bg-lavender { --muted: color-mix(in oklab, var(--text) 92%, var(--bg)) }
   .tnum { font-variant-numeric: tabular-nums }
-  .prose { max-width: 66ch } .prose > * + * { margin-top: 1.15em } .prose h2 { font-size: clamp(1.75rem,2.6vw,2.25rem); margin-top: 1.7em; line-height: 1.1 } .prose h3 { margin-top: 1.6em }
+  .prose { max-width: 66ch } .prose > * + * { margin-top: 1.15em } .prose h2 { font-size: 2rem; margin-top: 1.7em; line-height: 1.1 } .prose h3 { margin-top: 1.6em }
   .prose ul { list-style: disc; padding-left: 1.25em } .prose ol { list-style: decimal; padding-left: 1.4em } .prose li + li { margin-top: .5em } .prose li::marker { color: var(--muted) }
   .table { width: 100%; border-collapse: collapse; font-size: 1rem } .table th { text-align: left; font-weight: 560; color: var(--muted); padding: .6rem .8rem .6rem 0; white-space: nowrap } .table td { padding: .8rem .8rem .8rem 0; border-top: 1px solid var(--line); vertical-align: top }
   .status { display: inline-flex; align-items: center; gap: .45rem; white-space: nowrap } .status::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--muted) }
@@ -85,7 +88,7 @@
   @container (max-width: 8rem) { .cover-type b { font-size: 12.5cqi } .cover-type span { display: none } }
 
   .index-row { display: grid; grid-template-columns: minmax(0,1fr); gap: .25rem 2rem; align-items: baseline; padding-block: clamp(1rem,2vw,1.6rem); text-decoration: none; border-top: 1px solid var(--line); position: relative }
-  @media (min-width: 40rem) { .index-row { grid-template-columns: minmax(0,1fr) auto } .index-row > :last-child { grid-column: span 2 } }
+  @media (min-width: 40rem) { .index-row { grid-template-columns: minmax(0,1fr) auto } .index-row > :nth-child(3) { grid-column: span 2 } }
   .index-row .display { font-size: clamp(1.5rem, 1rem + 3.2vw, 4rem); overflow-wrap: anywhere; transition: translate .45s var(--ease) } @media (hover: hover) { .index-row:hover .display { translate: .35em 0; font-style: italic } }
   .rise { animation: rise .9s var(--ease) both; animation-delay: var(--d,0ms) } @keyframes rise { from { translate: 0 14px } }
   .line-mask { display: block; overflow: clip; overflow-clip-margin: .16em; padding-bottom: .08em } .line-mask > span { display: block; animation: line 1s var(--ease) both; animation-delay: var(--d,0ms) } @keyframes line { from { transform: translateY(60%) rotate(1.5deg) } }

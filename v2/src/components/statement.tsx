@@ -17,5 +17,5 @@ export function Statement({ text }: { text: string }) {
     io.observe(ref.current!);
     return () => { dead = true; io.disconnect(); kill(); };
   }, []);
-  return <p ref={ref} className="display max-w-[21ch] text-[clamp(2.1rem,5.4vw,5rem)] !leading-[1.08]">{text.split(' ').map((w, i) => <span key={i}>{w} </span>)}</p>;
+  return <p ref={ref} className="display max-w-[21ch] text-title !leading-[1.08]">{text.split(' ').map((w, i) => <span key={i}>{w} </span>)}</p>;
 }
