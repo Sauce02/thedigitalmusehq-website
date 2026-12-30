@@ -1,0 +1,5 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+const L = [['/account/', 'Dashboard'], ['/account/library/', 'Library'], ['/account/downloads/', 'Downloads'], ['/account/saved/', 'Saved'], ['/account/ai/', 'Muse AI'], ['/account/learning/', 'Learning'], ['/account/community/', 'Community'], ['/account/orders/', 'Orders'], ['/account/billing/', 'Billing'], ['/account/settings/', 'Settings']];
+export function AccountNav({ staff }: { staff: boolean }) { const p = usePathname(); return <nav aria-label="Account" className="no-bar -mx-[var(--gutter)] overflow-x-auto px-[var(--gutter)] lg:mx-0 lg:px-0"><ul className="flex gap-6 whitespace-nowrap lg:grid lg:gap-0">{[...L, ...(staff ? [['/admin/', 'Admin']] : [])].map(([h, t]) => <li key={h}><Link href={h} aria-current={(h === '/account/' ? p === h : p.startsWith(h)) ? 'page' : undefined} className="block py-2.5 text-muted no-underline hover:text-text aria-[current=page]:font-[560] aria-[current=page]:text-text aria-[current=page]:underline">{t}</Link></li>)}</ul></nav>; }
