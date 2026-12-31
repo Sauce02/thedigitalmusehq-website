@@ -619,12 +619,15 @@ test('accounts: sign up, verify, purchases join the library, isolation, reset, d
 });
 test('sign-in slows down guessing', async () => {
   const p = await page();
-  for (let i = 0; i < 9; i++) {
+  // Eight tries are allowed in each quarter hour of the clock. If the test crosses into a new one the count
+  // starts again, so allow for one restart: the block must still come by the 17th try.
+  for (let i = 0; i < 17; i++) {
     await p.goto(`${SITE}/sign-in/`);
     await p.locator('main').getByLabel('Email address').fill('guess@test.dev');
     await p.getByLabel('Password').fill(`guess ${i}`);
     await p.getByRole('button', { name: 'Sign in' }).click();
     await p.locator('main [role=alert]').waitFor();
+    if (i >= 8 && /Too many attempts/.test(await p.locator('main [role=alert]').innerText())) break;
   }
   assert.match(await p.locator('main [role=alert]').innerText(), /Too many attempts/);
   await p.context().close();

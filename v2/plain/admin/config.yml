@@ -52,11 +52,11 @@ collections:
         name: collection
         widget: select
         options:
-          - { label: 'Career and Remote Work', value: career-remote-work }
+          - { label: 'Work and Career', value: career-remote-work }
           - { label: 'AI and Productivity', value: ai-productivity }
           - { label: 'Business and Entrepreneurship', value: business-entrepreneurship }
           - { label: 'Templates and Digital Tools', value: templates-digital-tools }
-          - { label: 'Learning and Professional Development', value: learning-professional-development }
+          - { label: 'Learning and Growth', value: learning-professional-development }
       - label: Kind
         name: kind
         widget: select

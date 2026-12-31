@@ -4,7 +4,7 @@ export const SITE = {
   name: 'The Digital Muse',
   tagline: 'Think better. Work smarter. Build more.',
   description:
-    'Guides, templates, work kits and a free course for people building a career, a business or a better working week.',
+    'A growing library of practical guides, tools and ideas for work and life. Find something useful, learn how it works and put it into action.',
 };
 export type NavItem = { href: string; label: string };
 export const NAV: NavItem[] = [

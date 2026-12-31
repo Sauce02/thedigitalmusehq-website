@@ -16,9 +16,9 @@ await sql.begin(async (tx) => {
   const cats: [string, string, string, string][] = [
     [
       'career-remote-work',
-      'Career and Remote Work',
-      'Find work you can legally do from where you live, and get hired or paid for it.',
-      'Guides, CV templates, job-search trackers and client-finding scripts for remote employment and freelancing.',
+      'Work and Career',
+      'Write the CV, find the role or the client, and get paid for what you can do.',
+      'Guides, CV templates, job-search trackers and client-finding scripts for employment, remote work and freelancing.',
     ],
     [
       'ai-productivity',
@@ -40,8 +40,8 @@ await sql.begin(async (tx) => {
     ],
     [
       'learning-professional-development',
-      'Learning and Professional Development',
-      'Structured material for the skills employers and clients pay for.',
+      'Learning and Growth',
+      'Find out where you stand, then build the skill you want next.',
       'Courses, workbooks and learning plans you can follow at your own pace.',
     ],
   ];
