@@ -103,7 +103,7 @@ export default async function Home() {
             style={{ '--opsz': 28 } as React.CSSProperties}
             className="!text-[clamp(2.5rem,min(7vw,13svh),6rem)] !leading-[.96] !tracking-[-.035em]"
           >
-            {['A smarter way', 'to move'].map((l, i) => (
+            {['A smarter way ', 'to move'].map((l, i) => (
               <span key={l} className="line-mask">
                 <span style={{ '--d': `${i * 90}ms` } as React.CSSProperties}>
                   {l}
