@@ -1,0 +1,26 @@
+# Checks the live site from outside, on demand. It reads pages only; it changes nothing. deploy.yml runs the same check
+# after each publish.
+name: Check the live site
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-n3r419]
+    paths: [.github/workflows/check-live.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: node v2/scripts/check-live.cjs https://thedigitalmusehq.com new
+      - name: The www address
+        run: curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.thedigitalmusehq.com/
+      - name: The editor page
+        run: curl -sS https://thedigitalmusehq.com/admin/ | grep sveltia-cms
+      - name: What search engines and AI readers are told
+        run: curl -sS https://thedigitalmusehq.com/robots.txt

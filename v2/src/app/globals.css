@@ -147,7 +147,7 @@
     font-variation-settings: 'opsz' var(--opsz);
   }
   h1 {
-    font-size: clamp(min(2.75rem, 11.8vw), 7vw, 6rem);
+    font-size: clamp(min(2.75rem, 11vw), 7vw, 6rem);
     overflow-wrap: break-word;
   }
   h2 {
@@ -697,6 +697,101 @@
       font-style: italic;
     }
   }
+  /* The home page's fan of leaves. It opens once from a closed stack, like the book in the mark. */
+  .fan {
+    position: relative;
+    container-type: inline-size;
+    width: 100%;
+    aspect-ratio: 1.66;
+  }
+  .fan > li {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 22.6%;
+    height: 97%;
+    margin-left: -11.3%;
+    transform-origin: 50% 100%;
+    transform: rotate(calc(var(--i) * 22.5deg));
+    /* Only the cut shape takes a tap, not the box around it. */
+    pointer-events: none;
+    animation: fan-open 1.5s var(--ease) both;
+    filter: drop-shadow(0 0.5cqi 1cqi rgb(25 40 61/0.16));
+  }
+  /* The middle leaf counts as on top, so its tap area is never measured as covered. */
+  .fan > li:nth-child(3) {
+    z-index: 1;
+  }
+  .leaf {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    padding-top: 1.9cqi;
+    clip-path: polygon(0 0, 100% 0, 53% 100%, 47% 100%);
+    color: #19283d;
+    text-decoration: none;
+    transform-origin: 50% 100%;
+    transition: transform 0.45s var(--ease);
+  }
+  .leaf-ink {
+    background: #19283d;
+    color: #f7f5f0;
+  }
+  /* Leaves keep the paper colours in the dark too, because their words are navy. */
+  .leaf-sage {
+    background: #a7b8b0;
+  }
+  .leaf-lavender {
+    background: #b8a6d9;
+  }
+  .leaf-champagne {
+    background: #d7c6a6;
+  }
+  .leaf-paper {
+    background: #fffdf8;
+  }
+  .leaf-word {
+    font: italic 400 4.1cqi/1.05 var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  .leaf img {
+    width: 58%;
+    height: auto;
+    margin-top: 1.9cqi;
+  }
+  .leaf-mark {
+    display: grid;
+    justify-items: center;
+    margin-top: 3cqi;
+  }
+  .leaf-mark svg {
+    width: 9cqi;
+    height: 9cqi;
+  }
+  /* The cut shape hides an outline, so the ring is drawn around the shape itself. */
+  .fan > li:has(:focus-visible) {
+    z-index: 2;
+    filter: drop-shadow(2px 0 0 var(--text)) drop-shadow(-2px 0 0 var(--text))
+      drop-shadow(0 -2px 0 var(--text));
+  }
+  .leaf:focus-visible {
+    background: #56418f;
+    color: #fff;
+    outline: none;
+    transform: scale(1.06);
+  }
+  @media (hover: hover) {
+    .leaf:hover {
+      transform: scale(1.05);
+    }
+  }
+  @keyframes fan-open {
+    from {
+      transform: rotate(0deg);
+    }
+  }
   .rise {
     animation: rise 0.9s var(--ease) both;
     animation-delay: var(--d, 0ms);
@@ -711,6 +806,9 @@
     overflow: clip;
     overflow-clip-margin: 0.16em;
     padding-bottom: 0.08em;
+    /* Room for the tail of an italic f. */
+    padding-left: 0.2em;
+    margin-left: -0.2em;
   }
   .line-mask > span {
     display: block;

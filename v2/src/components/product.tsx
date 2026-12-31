@@ -103,7 +103,7 @@ export function ProductCard({
 export function ComingSoon({ p, heading: H = 'h3' }: { p: Product; heading?: 'h2' | 'h3' }) {
   return (
     <article
-      className={`${groundFor(p)} card group relative grid grid-cols-[4.5rem_1fr] items-center gap-6 rounded-[2px] px-6 py-7 sm:grid-cols-[7rem_1fr_auto] sm:gap-10 sm:px-10`}
+      className={`${groundFor(p)} card group relative grid grid-cols-[4.5rem_1fr] items-center gap-5 rounded-[2px] px-5 py-7 max-[350px]:grid-cols-[3.5rem_1fr] max-[350px]:gap-4 sm:grid-cols-[7rem_1fr_auto] sm:gap-10 sm:px-10`}
     >
       <Book cover={p.cover} name={p.name} sizes="112px" />
       <div>

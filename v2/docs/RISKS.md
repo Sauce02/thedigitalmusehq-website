@@ -75,3 +75,5 @@
 Second review, `e08fa8d`: 84 of 100, nothing that blocks. R1 to R11 changed in `b9d4f92`. R12 (the seed never updates rows that exist) stays; the live build always starts empty.
 
 If a phone and its recovery codes are lost, `npm run reset-two-step -- email` clears it.
+
+Low risk, for the full application only: sign-in and code limits count per quarter hour of the clock, so someone can make 8 guesses just before it turns and 8 just after. A sliding window would close this.
