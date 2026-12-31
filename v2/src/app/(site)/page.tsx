@@ -62,8 +62,7 @@ export default async function Home() {
         href: `/shop/${c.slug}/`,
         name: c.name,
         text: c.short,
-        note:
-          its.length > 1 ? `${its.length} products` : its[0]?.kind === 'free' ? 'Free download' : '1 product',
+        note: c.live > 1 ? `${c.live} products` : its[0]?.kind === 'free' ? 'Free download' : '1 product',
         cover,
       };
     })
@@ -107,7 +106,7 @@ export default async function Home() {
         <div>
           <h1
             style={{ '--opsz': 28 } as React.CSSProperties}
-            className="!text-[clamp(2.5rem,min(7vw,13svh),6rem)] !leading-[.96] !tracking-[-.035em]"
+            className="!text-[clamp(2.5rem,min(7vw,13svh),6rem)] lg:!text-[clamp(2.5rem,min(6.4vw,13svh),6rem)] !leading-[.96] !tracking-[-.035em]"
           >
             {['A smarter way ', 'to move'].map((l, i) => (
               <span key={l} className="line-mask">
@@ -147,13 +146,13 @@ export default async function Home() {
       </section>
 
       <section className="wrap pb-20 lg:pb-28">
-        <h2 className="max-w-[16ch]">What do you want to get better at?</h2>
+        <h2 className="max-w-[16ch]">Where would you like to start?</h2>
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:gap-6">
           {doors.map((d) => (
             <li key={d.href} className={`${d.tone} card group relative overflow-clip rounded-[2px]`}>
-              <div className="grid h-full grid-cols-[1fr_5.5rem] items-end gap-x-3 p-6 sm:grid-cols-[1fr_7rem] sm:p-8 lg:grid-cols-[1fr_11rem] lg:gap-8 lg:p-10">
+              <div className="grid h-full grid-cols-[1fr_5.5rem] items-end gap-x-3 p-6 md:grid-cols-[1fr_7rem] md:p-8 lg:grid-cols-[1fr_8rem] lg:gap-8 lg:p-10 xl:grid-cols-[1fr_11rem]">
                 <div className="self-start">
-                  <h3 className="display !text-[clamp(1.4rem,7.2vw,1.875rem)] !font-normal lg:!text-4xl">
+                  <h3 className="display !text-[clamp(1.4rem,7.2vw,1.875rem)] sm:!text-[clamp(1.4rem,3.3vw,1.875rem)] !font-normal xl:!text-4xl">
                     <Link
                       href={d.href}
                       className="no-underline after:absolute after:inset-0 group-hover:italic"

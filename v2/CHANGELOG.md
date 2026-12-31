@@ -5,7 +5,8 @@
 - Home page repositioned as a library for work and life. The first screen opens the mark into five leaves (Ideas, Templates, Guides, Prompts, Lessons), each a link. Subjects follow, built only from categories that hold something. One product no longer leads the page.
 - Two shelves have broader names, "Work and Career" and "Learning and Growth". Their addresses are unchanged.
 - The tail of the italic f in the headline is no longer cut off.
-- The sign-in guessing test no longer fails when it crosses a quarter hour.
+- The collections page no longer speaks of "working life" only, and shelf counts agree everywhere.
+- The sign-in guessing test checks the exact limit and no longer fails when it crosses a quarter hour.
 
 ## 2.0.0-static.1 (30 December 2026)
 

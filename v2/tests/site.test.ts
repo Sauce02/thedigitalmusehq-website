@@ -619,17 +619,20 @@ test('accounts: sign up, verify, purchases join the library, isolation, reset, d
 });
 test('sign-in slows down guessing', async () => {
   const p = await page();
-  // Eight tries are allowed in each quarter hour of the clock. If the test crosses into a new one the count
-  // starts again, so allow for one restart: the block must still come by the 17th try.
-  for (let i = 0; i < 17; i++) {
+  // Eight tries are allowed in each quarter hour of the clock. Close to its end, wait for the new one, so that
+  // the exact number can be checked.
+  const left = 900_000 - (Date.now() % 900_000);
+  if (left < 60_000) await new Promise((r) => setTimeout(r, left + 500));
+  for (let i = 1; i <= 9; i++) {
     await p.goto(`${SITE}/sign-in/`);
     await p.locator('main').getByLabel('Email address').fill('guess@test.dev');
     await p.getByLabel('Password').fill(`guess ${i}`);
     await p.getByRole('button', { name: 'Sign in' }).click();
     await p.locator('main [role=alert]').waitFor();
-    if (i >= 8 && /Too many attempts/.test(await p.locator('main [role=alert]').innerText())) break;
+    const said = await p.locator('main [role=alert]').innerText();
+    if (i <= 8) assert.match(said, /do not match/, `try ${i} is not blocked`);
+    else assert.match(said, /Too many attempts/, 'try 9 is blocked');
   }
-  assert.match(await p.locator('main [role=alert]').innerText(), /Too many attempts/);
   await p.context().close();
 });
 test('keyboard focus goes to what needs attention, and phone tabs open on the current page', async () => {

@@ -41,7 +41,7 @@ await sql.begin(async (tx) => {
     [
       'learning-professional-development',
       'Learning and Growth',
-      'Find out where you stand, then build the skill you want next.',
+      'Find out where you stand and what to work on first.',
       'Courses, workbooks and learning plans you can follow at your own pace.',
     ],
   ];

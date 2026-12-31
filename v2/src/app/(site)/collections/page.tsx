@@ -3,8 +3,7 @@ import { PageHead } from '@/components/seo';
 import { categories, products } from '@/lib/catalog';
 export const metadata = {
   title: 'Collections',
-  description:
-    'Five collections: careers and remote work, AI and productivity, business, templates and tools, and learning.',
+  description: 'Guides, templates, prompts and free tools from The Digital Muse, grouped by subject.',
   alternates: { canonical: '/collections/' },
 };
 export default async function Collections() {
@@ -12,7 +11,7 @@ export default async function Collections() {
   return (
     <>
       <PageHead title="Collections" crumbs={[['Collections', '/collections/']]}>
-        Pick the part of working life you want to change first.
+        Everything in the library, grouped by subject. Pick one and start there.
       </PageHead>
       <div className="wrap pb-28">
         <CategoryIndex

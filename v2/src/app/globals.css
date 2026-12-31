@@ -753,7 +753,7 @@
     background: #fffdf8;
   }
   .leaf-word {
-    font: italic 400 max(0.95rem, 4.3cqi)/1.05 var(--font-display);
+    font: italic 400 4.1cqi/1.05 var(--font-display);
     letter-spacing: -0.02em;
   }
   .leaf img {
@@ -761,8 +761,7 @@
     height: auto;
     margin-top: 1.9cqi;
   }
-  .leaf-mark,
-  .leaf-steps {
+  .leaf-mark {
     display: grid;
     justify-items: center;
     margin-top: 3cqi;
@@ -771,16 +770,17 @@
     width: 9cqi;
     height: 9cqi;
   }
-  .leaf-steps {
-    margin-top: 1.4cqi;
-  }
-  .leaf-steps i {
-    font: 400 6cqi/1.05 var(--font-display);
+  /* The cut shape hides an outline, so the ring is drawn around the shape itself. */
+  .fan > li:has(:focus-visible) {
+    z-index: 2;
+    filter: drop-shadow(2px 0 0 var(--text)) drop-shadow(-2px 0 0 var(--text))
+      drop-shadow(0 -2px 0 var(--text));
   }
   .leaf:focus-visible {
-    background: var(--focus, #56418f);
+    background: #56418f;
     color: #fff;
     outline: none;
+    transform: scale(1.06);
   }
   @media (hover: hover) {
     .leaf:hover {
