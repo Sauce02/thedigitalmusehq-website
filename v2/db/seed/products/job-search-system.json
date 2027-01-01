@@ -1,0 +1,151 @@
+{
+  "name": "Job Search System",
+  "kind": "download",
+  "collection": "career-remote-work",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 9,
+  "buyLabel": "Buy the system",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "CV templates, an advert-matching worksheet, a tracker that tells you what to do today, follow-up messages, an interview answer bank and an offer comparison. Pay once, no renewal.",
+  "overview": [
+    "Sending the same CV fifty times feels like work, and teaches you nothing. This system starts from one advert: what they ask for, what you can prove, and whether it is worth your hour.",
+    "Then it keeps score. The tracker shows who to follow up today, which CV version brings interviews, and when you have too few results to say. The filled example follows one person from the first saved advert to two offers."
+  ],
+  "benefits": [
+    "Decide in fifteen minutes whether a job is worth applying for",
+    "Change three things on your CV instead of writing a new one",
+    "See what to do today, oldest job first",
+    "Compare CV versions and job sources by interviews",
+    "Send a polite follow-up at the right time, once",
+    "Prepare five stories that answer most interview questions",
+    "Compare offers by what you keep for each hour",
+    "Check a remote job for warning signs before you apply"
+  ],
+  "forWho": [
+    "People applying for jobs at home or remote jobs abroad",
+    "Anyone who applies a lot and hears little",
+    "Career changers who need to show what carries over"
+  ],
+  "notFor": [
+    "Anyone who wants jobs found or applications sent for them.",
+    "People who only need a CV. The Professional CV Kit is included here, and costs less on its own."
+  ],
+  "included": [
+    {
+      "title": "The Professional CV Kit",
+      "detail": "Seventeen CV templates in A4 and US Letter, a cover letter, 13 filled examples, a bullet bank and its 14-page guide."
+    },
+    {
+      "title": "Job search tracker (Excel)",
+      "detail": "Seven tabs: Start, Applications, Today, Results, 30-day plan, Offers and Checks, with a filled copy beside it."
+    },
+    {
+      "title": "Match worksheet and cover letter builder (Word)",
+      "detail": "Turn an advert into three CV changes and a letter under 250 words."
+    },
+    {
+      "title": "Follow-up messages and offer replies (Word)",
+      "detail": "Thirteen short messages, from the first follow-up to asking for more pay."
+    },
+    {
+      "title": "Interview answer bank and day sheet (Word)",
+      "detail": "Five stories, five answers to prepare word for word, and questions to ask them."
+    },
+    {
+      "title": "Filled example (PDF, 18 pages)",
+      "detail": "The CV, worksheets, messages and tracker for one invented person."
+    },
+    {
+      "title": "Guide (7 pages, PDF) and video (1 min 39 s)",
+      "detail": "The daily routine, how to read the results and three AI prompts. The video has written captions and no sound."
+    },
+    {
+      "title": "Bonus: remote job safety check",
+      "detail": "One page based on US and UK government advice about job scams."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: Word, Excel and PDF files, and a walk-through video (MP4).",
+    "delivery": "Instant download link by email after payment.",
+    "video": {
+      "src": "/videos/job-search-walk-through.mp4",
+      "poster": "/images/previews/job-search-video.webp",
+      "length": "1 min 39 s",
+      "size": "3.8 MB"
+    }
+  },
+  "price": {
+    "usd": 15,
+    "ngn": 21000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/job-search-cover-900.webp",
+    "small": "/images/products/job-search-cover-480.webp",
+    "alt": "Cover of the Job Search System: a row of sage, lavender and gold pages growing taller, with one navy page at the end, on ivory",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/job-search-match.webp",
+      "alt": "Worksheet with six requirements from an advert, where each was done and the proof",
+      "caption": "Filled example: match one advert"
+    },
+    {
+      "src": "/images/previews/job-search-results.webp",
+      "alt": "Results tab comparing two CV versions and five job sources",
+      "caption": "Filled example: what is working"
+    },
+    {
+      "src": "/images/previews/job-search-answers.webp",
+      "alt": "Interview answer bank with stories written in four parts",
+      "caption": "Filled example: interview answer bank"
+    },
+    {
+      "src": "/images/previews/job-search-offers.webp",
+      "alt": "Two offers compared by pay, costs, hours and personal scores",
+      "caption": "Filled example: compare your offers"
+    },
+    {
+      "src": "/images/previews/job-search-guide.webp",
+      "alt": "Guide page listing the folders and when to open each one",
+      "caption": "Guide: what is in the system"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the system?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "I already have the Professional CV Kit. What is new?",
+      "a": "Everything except folder 1: the tracker, matching worksheet, letter builder, messages, answer bank, offer comparison and the filled example. Folder 1 is the same kit."
+    },
+    {
+      "q": "Will it get me a job?",
+      "a": "Nobody can promise that. It helps you choose better adverts, show true proof and follow up on time."
+    },
+    {
+      "q": "Will my CV pass application software?",
+      "a": "The templates use one column, plain text and real headings, which are easier for software to read. We have not tested them in a live applicant tracking system, and no template can promise a pass."
+    },
+    {
+      "q": "Does it work in Google Docs and Sheets?",
+      "a": "You can upload the files to Google Drive and open them there. Check the spacing afterwards. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Job Search System: CV Templates, Tracker and Interview Kit",
+    "description": "Match adverts, track applications, follow up, prepare interviews and compare offers. CV templates for 12 professions included. Pay once."
+  }
+}
