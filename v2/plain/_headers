@@ -12,6 +12,9 @@
 /images/*
   Cache-Control: public, max-age=86400
 
+/videos/*
+  Cache-Control: public, max-age=86400
+
 /files/*
   Content-Disposition: attachment
   X-Robots-Tag: noindex

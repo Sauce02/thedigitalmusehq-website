@@ -55,13 +55,23 @@
     {
       "title": "Difficult-client message bank",
       "detail": "Sixteen short replies for discounts, extra work, late feedback, mistakes and ending the work."
+    },
+    {
+      "title": "Walk-through video (1 min 54 s)",
+      "detail": "The filled example, step by step. Written captions, no sound."
     }
   ],
   "format": {
-    "summary": "One ZIP download: the guide and filled example (PDF), 17 Word files and two Excel files.",
+    "summary": "One ZIP download: the guide and filled example (PDF), 17 Word files, two Excel files and a walk-through video (MP4).",
     "pages": 11,
     "files": 19,
-    "delivery": "Instant download link by email after payment."
+    "delivery": "Instant download link by email after payment.",
+    "video": {
+      "src": "/videos/client-kit-walk-through.mp4",
+      "poster": "/images/previews/client-kit-video.webp",
+      "length": "1 min 55 s",
+      "size": "3.7 MB"
+    }
   },
   "price": {
     "usd": 24,

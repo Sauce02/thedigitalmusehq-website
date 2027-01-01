@@ -46,13 +46,23 @@
     {
       "title": "AI prompt for bank exports",
       "detail": "Sorts a bank list into your cost groups, with the checks to make before you paste."
+    },
+    {
+      "title": "Walk-through video (1 min 33 s)",
+      "detail": "The filled example, step by step. Written captions, no sound."
     }
   ],
   "format": {
-    "summary": "One ZIP download: the tracker and a filled example (Excel), and the guide (PDF).",
+    "summary": "One ZIP download: the tracker and a filled example (Excel), the guide (PDF) and a walk-through video (MP4).",
     "pages": 7,
     "files": 2,
-    "delivery": "Instant download link by email after payment."
+    "delivery": "Instant download link by email after payment.",
+    "video": {
+      "src": "/videos/profit-tracker-walk-through.mp4",
+      "poster": "/images/previews/profit-tracker-video.webp",
+      "length": "1 min 33 s",
+      "size": "3.1 MB"
+    }
   },
   "price": {
     "usd": 12,

@@ -233,6 +233,25 @@ export default async function ProductPage(props: P) {
           <Gallery items={p.previews} />
         </section>
       )}
+      {p.format.video && (
+        <section className="wrap pt-24">
+          <h2>Watch the walk-through</h2>
+          <p className="mt-4 text-muted">
+            {p.format.video.length}. Written captions, no sound. Plays only when you press it (
+            {p.format.video.size}).
+          </p>
+          <video
+            className="mt-8 aspect-video w-full max-w-4xl rounded-lg border border-line bg-white"
+            controls
+            playsInline
+            preload="none"
+            poster={p.format.video.poster}
+            aria-label={`Walk-through of the ${p.name}`}
+          >
+            <source src={p.format.video.src} type="video/mp4" />
+          </video>
+        </section>
+      )}
       {p.overview.length > 0 && (
         <section className="wrap grid gap-12 pt-24 lg:grid-cols-2 lg:gap-24">
           <div className="grid content-start gap-5 text-lg">
