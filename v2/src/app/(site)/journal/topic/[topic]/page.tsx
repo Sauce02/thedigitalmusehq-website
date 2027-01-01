@@ -12,7 +12,7 @@ export async function generateMetadata(p: P) {
   const t = await get(p);
   return {
     title: `${t.name}: Guides and Articles`,
-    description: `${t.intro} Practical articles from The Muse Journal, each with its sources and the date it was checked.`,
+    description: `${t.intro} Practical articles from The Muse Journal, dated, with sources for the figures.`,
     alternates: { canonical: `/journal/topic/${t.slug}/` },
     robots: t.n ? undefined : { index: false },
   };

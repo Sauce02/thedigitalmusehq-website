@@ -80,7 +80,7 @@ Give the skill five examples, and make them difficult:
 
 Write down what a good answer needs *before* you look at what you get. Fix the step that failed, then run all five again, because a fix for one can break another.
 
-We tested our own ten skills this way, ten cases each. Three of the 100 failed the first time, across two skills. After we changed those two, all 100 passed. That shows the skills can handle those cases. It does not show that they are always right.
+We tested our own ten skills this way on Claude, ten cases each. We wrote the cases and marked the answers ourselves. Three of the 100 failed the first time, across two skills. After we changed those two, all 100 passed. That shows the skills can handle those cases. It does not show that they are always right.
 
 ## When a prompt is still better
 

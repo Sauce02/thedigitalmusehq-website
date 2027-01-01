@@ -365,7 +365,14 @@ collections:
                   widget: string,
                   required: false,
                   pattern: ['^$|^G-[A-Z0-9]+$', 'It looks like G-ABC123DEF4'],
-                  hint: 'Adding it turns on a cookie question for visitors and new wording on the Cookies and Privacy pages. Read that wording first.',
+                  hint: 'Nothing happens until the next box is ticked as well.',
+                }
+              - {
+                  label: I have read and approve the new policy wording,
+                  name: wordingApproved,
+                  widget: boolean,
+                  default: false,
+                  hint: 'Ticking it with an ID above shows visitors a cookie question and changes the Cookies and Privacy pages. Ask Claude for the wording first.',
                 }
               - {
                   label: Google Search Console code,

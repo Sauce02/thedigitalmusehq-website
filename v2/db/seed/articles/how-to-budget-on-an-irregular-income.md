@@ -73,7 +73,7 @@ Do not change it after one good month. Look at it every three months and use thr
 
 - **Raise it** when the holding account covers your worst-months test and has kept growing for three months.
 - **Keep it** when the account is moving up and down around the same level.
-- **Lower it** as soon as the account covers less than one month of pay. Waiting makes the cut bigger.
+- **Lower it** if the account falls three months in a row, or if you have to top it up from other savings. Waiting makes the cut bigger.
 
 Write your low-month plan while you are calm: what you would pause, what you would make smaller and who you would call. It is easier to follow a list than to make one on a bad day.
 

@@ -8,20 +8,20 @@ export const SHELVES: Record<string, Shelf> = {
     description:
       'CV and resume templates, job application trackers and interview kits for office, remote and freelance work. Look inside each one before you buy.',
     heading: 'How to choose',
-    guide: `**If you need a CV this week,** start with the [Professional CV Kit](/products/professional-cv-kit/). It has a one-page Word template and a finished example for each of 12 professions, in A4 and US Letter.
+    guide: `**If you are applying for customer service jobs,** the [Customer Service Advocate Job Kit](/products/customer-service-advocate-job-kit/) covers that one role in depth, with CV templates, role-plays and tests.
 
-**If you already have a CV and hear nothing back,** the problem is usually the match or the follow-up. The [Job Search System](/products/job-search-system/) works from one advert at a time and shows which version of your CV brings interviews.
+**If you are still deciding between a job, freelancing and something of your own,** read the [Remote Work Playbook](/products/remote-work-playbook-2027-complete/), which compares five routes and includes four CV templates.
 
-**If you are applying for customer service jobs,** the [Customer Service Advocate Job Kit](/products/customer-service-advocate-job-kit/) covers that one role in depth, including role-plays and tests.
+**If you want a CV template for your profession,** the [Professional CV Kit](/products/professional-cv-kit/) has a one-page Word template and a finished example for each of 12 professions, in A4 and US Letter.
 
-**If you are still deciding between a job, freelancing and something of your own,** read the [Remote Work Playbook](/products/remote-work-playbook-2027-complete/), which compares five routes.
+**If you already have a CV and hear nothing back,** the problem is usually the match or the follow-up. Read [what recruiters say about CV software](/journal/does-an-ats-reject-your-cv/) first. The [Job Search System](/products/job-search-system/) works from one advert at a time and shows which version of your CV brings interviews.
 
 Not ready to pay for anything? The [Application Tracker](/products/application-tracker-lite/) and the [Career-Readiness Self-Check](/products/career-readiness-self-check/) are free and need no email address.`,
   },
   'ai-productivity': {
     title: 'AI Prompts and Skills for Everyday Office Work',
     description:
-      'Tested AI prompts, skills and work kits for inboxes, quotes, reports and client work, with the checks to make before you press send.',
+      'AI prompts, skills and work kits for inboxes, quotes, reports and client work, with example results and the checks to make before you press send.',
     heading: 'Prompts or skills?',
     guide: `**A prompt** is something you paste into a chat when you need it. It works in any assistant, and it suits a job you do now and then. The [AI Work Kit for Virtual Assistants](/products/ai-work-kit-virtual-assistants/) teaches twelve client jobs this way, with example results.
 
@@ -34,13 +34,15 @@ Our guide to [Claude skills and prompts](/journal/claude-skills-or-prompts/) exp
     description:
       'Contracts, proposals, invoices, profit trackers and budgets for freelancers and one-person businesses. Word and Excel files, each with a filled example.',
     heading: 'Which file answers which question',
-    guide: `**“What do I send this client?”** The [Freelance Client Kit](/products/freelance-client-kit/) has the proposal, agreement, welcome pack, invoice and late-payment messages in the order you need them.
+    guide: `Start with the method, which costs nothing. Read [how to budget on an irregular income](/journal/how-to-budget-on-an-irregular-income/), [what a freelance client really pays you](/journal/what-a-freelance-client-really-pays-per-hour/) and [late payment emails](/journal/late-payment-emails-for-freelancers/). The files below do the sums and the wording for you.
+
+**“What do I send this client?”** The [Freelance Client Kit](/products/freelance-client-kit/) has the proposal, agreement, welcome pack, invoice and late-payment messages in the order you need them.
 
 **“Did I make money this month?”** The [Freelance Profit Tracker](/products/freelance-profit-tracker/) takes off fees, costs and tax savings, and compares clients by what they pay you for each hour.
 
 **“What can I safely pay myself?”** The [Uneven Income Budget](/products/uneven-income-budget/) turns irregular income into one steady monthly amount and tests it against your worst months.
 
-The three do different jobs and share no data, so you can start with the one that is hurting now. For the method without the file, read [how to budget on an irregular income](/journal/how-to-budget-on-an-irregular-income/) and [what a freelance client really pays you](/journal/what-a-freelance-client-really-pays-per-hour/).`,
+The three do different jobs and share no data, so you can start with the one you need now.`,
   },
   'templates-digital-tools': {
     title: 'Excel Templates and Trackers',
