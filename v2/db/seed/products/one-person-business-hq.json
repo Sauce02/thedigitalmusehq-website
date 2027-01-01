@@ -1,0 +1,157 @@
+{
+  "name": "One-Person Business HQ",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 12,
+  "buyLabel": "Buy the HQ",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "One Excel workbook that tells you what to do today, who to write to and who owes you money, with twelve ready procedures, 18 client documents and a profit tracker.",
+  "overview": [
+    "Most business systems are built for a team and sold to people who work alone. You spend a weekend setting one up and a month avoiding it. This one opens with four screens, and the rest stays hidden until you want it.",
+    "Type a client, a task or an invoice once. The Today page puts it in the right list on the right day, and tells you when the week holds more hours than you do. Everything you send to clients, and every step of the work, is in the folders beside it."
+  ],
+  "benefits": [
+    "See today’s work, people and money on one page",
+    "Know on Monday if the week fits your hours",
+    "Follow up quotes before they go quiet",
+    "Chase late invoices from the first day",
+    "Spot jobs that take more hours than you planned",
+    "Close each month with one decision",
+    "Hand over a job later, because it is already written down"
+  ],
+  "forWho": [
+    "Freelancers, virtual assistants and consultants who work alone",
+    "People with five to thirty clients a year, and work in several places at once",
+    "Anyone who has left a big template half finished"
+  ],
+  "notFor": [
+    "Teams. There is one list of tasks and no way to assign them.",
+    "People who want to work in Notion. This is an Excel workbook with Word documents.",
+    "Owners of the Freelance Client Kit and the Freelance Profit Tracker, who would pay for both again."
+  ],
+  "included": [
+    {
+      "title": "Business HQ (Excel)",
+      "detail": "Start, Today, Clients, Tasks and Invoices, and four screens you can show later: Projects, Content, Month and For Profit Tracker."
+    },
+    {
+      "title": "Twelve procedures (Word)",
+      "detail": "From a new enquiry to closing the month. One page each, with steps, a clear end and one thing to watch. Plus a page to write your own."
+    },
+    {
+      "title": "One-hour set-up (Word)",
+      "detail": "Six steps with a time for each."
+    },
+    {
+      "title": "The complete Freelance Client Kit",
+      "detail": "18 documents from first reply to final invoice, with its own guide, example and video. $24 on its own."
+    },
+    {
+      "title": "The complete Freelance Profit Tracker",
+      "detail": "Income, costs, tax savings and profit by client in up to eight currencies. $12 on its own."
+    },
+    {
+      "title": "Filled example (Excel and PDF)",
+      "detail": "An invented admin studio on a Monday in March, with one late invoice and a job that is running over."
+    },
+    {
+      "title": "Guide (8 pages, PDF) and video (2 min 3 s)",
+      "detail": "The daily, weekly and monthly routine, and three AI prompts. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: an HQ workbook, a filled example, Word procedures, the complete Client Kit and Profit Tracker, guides and walk-through videos.",
+    "pages": 8,
+    "files": 25,
+    "video": {
+      "src": "/videos/business-hq-walk-through.mp4",
+      "poster": "/images/previews/business-hq-video.webp",
+      "length": "2 min 3 s",
+      "size": "3.5 MB"
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 59,
+    "ngn": 82600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/business-hq-cover-900.webp",
+    "small": "/images/products/business-hq-cover-480.webp",
+    "alt": "Cover of the One-Person Business HQ: four half circles of pages, one inside the other, on navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/business-hq-today.webp",
+      "alt": "Today page with five numbers and five short lists",
+      "caption": "Filled example: the Today page"
+    },
+    {
+      "src": "/images/previews/business-hq-procedure.webp",
+      "alt": "One-page procedure for a late invoice with seven steps",
+      "caption": "Procedure 9: get a late invoice paid"
+    },
+    {
+      "src": "/images/previews/business-hq-clients.webp",
+      "alt": "Client list with stages, next steps and money owed",
+      "caption": "Filled example: clients"
+    },
+    {
+      "src": "/images/previews/business-hq-month.webp",
+      "alt": "Month table with seven numbers and three written answers",
+      "caption": "Filled example: month by month"
+    },
+    {
+      "src": "/images/previews/business-hq-setup.webp",
+      "alt": "Set-up checklist with six timed steps",
+      "caption": "The one-hour set-up"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "How long does it take to set up?",
+      "a": "We planned the first set-up as one hour, with a time for each step. Nobody outside The Digital Muse has timed it yet."
+    },
+    {
+      "q": "I already own the Client Kit or the Profit Tracker. Should I buy this?",
+      "a": "You would pay for them again. Write to support@thedigitalmusehq.com before you buy, and ask about it."
+    },
+    {
+      "q": "Is there a Notion version?",
+      "a": "No. It is an Excel workbook."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "It uses ordinary formulas that Google Sheets also has. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "Can it send invoices or reminders?",
+      "a": "No. It shows you what to send and when. The invoice and the reminder messages are in the Client Kit."
+    },
+    {
+      "q": "Has it been tested?",
+      "a": "We compared 3,204 results from four random businesses with a separate program, and they all matched. No working business has used it for a full month yet."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "One-Person Business HQ: Excel System for Freelancers and Solo Businesses",
+    "description": "Clients, tasks, invoices, projects and content in one Excel workbook for a business of one, with 12 procedures, 18 client documents and a profit tracker."
+  }
+}
