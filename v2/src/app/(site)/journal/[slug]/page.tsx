@@ -6,7 +6,7 @@ import { Save } from '@/components/buy';
 import { Icon } from '@/components/icons';
 import { Newsletter } from '@/components/newsletter';
 import { ProductCard } from '@/components/product';
-import { Crumbs, JsonLd } from '@/components/seo';
+import { Crumbs, JsonLd, ORG } from '@/components/seo';
 import { products } from '@/lib/catalog';
 import { sql } from '@/lib/db';
 import { env } from '@/lib/env';
@@ -15,13 +15,14 @@ import { article, articles, date } from '@/lib/journal';
 import { markdown } from '@/lib/markdown';
 import { visitorCurrency } from '@/lib/request';
 import { isSaved } from '@/lib/viewer';
+import { docTitle } from '@/lib/seo';
 import { STILL } from '@/lib/still';
 type P = { params: Promise<{ slug: string }> };
 const get = async (p: P) => (await article((await p.params).slug)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> {
   const a = await get(p);
   return {
-    title: a.title,
+    title: docTitle(a.title),
     description: a.description,
     alternates: { canonical: `/journal/${a.slug}/` },
     authors: [{ name: a.author }],
@@ -31,7 +32,7 @@ export async function generateMetadata(p: P): Promise<Metadata> {
       description: a.description,
       url: `/journal/${a.slug}/`,
       publishedTime: a.publishedAt.toISOString(),
-      modifiedTime: (STILL ? a.publishedAt : a.updatedAt).toISOString(),
+      modifiedTime: a.updatedAt.toISOString(),
       images: [sharePicture('journal', a.slug, a.title)],
     },
   };
@@ -57,14 +58,19 @@ export default async function ArticlePage(p: P) {
           image: sharePicture('journal', a.slug, a.title).url,
           description: a.description,
           datePublished: a.publishedAt.toISOString(),
-          dateModified: (STILL ? a.publishedAt : a.updatedAt).toISOString(),
+          dateModified: a.updatedAt.toISOString(),
           mainEntityOfPage: `${env.siteUrl}/journal/${a.slug}/`,
           author: {
             '@type': 'Organization',
             name: a.author,
             url: `${env.siteUrl}/journal/author/${a.authorSlug}/`,
           },
-          publisher: { '@type': 'Organization', name: 'The Digital Muse', url: env.siteUrl },
+          publisher: {
+            '@type': 'Organization',
+            '@id': ORG,
+            name: 'The Digital Muse',
+            url: `${env.siteUrl}/`,
+          },
         }}
       />
       <header className="wrap pt-8">
@@ -79,7 +85,13 @@ export default async function ArticlePage(p: P) {
         <p className="lede mt-7 !max-w-[56ch]">{a.description}</p>
         <p className="mt-7 text-muted">
           By <Link href={`/journal/author/${a.authorSlug}/`}>{a.author}</Link>,{' '}
-          <time dateTime={a.publishedAt.toISOString()}>{date(a.publishedAt)}</time>. {a.minutes} minute read.
+          <time dateTime={a.publishedAt.toISOString()}>{date(a.publishedAt)}</time>
+          {date(a.updatedAt) !== date(a.publishedAt) && (
+            <>
+              , updated <time dateTime={a.updatedAt.toISOString()}>{date(a.updatedAt)}</time>
+            </>
+          )}
+          . {a.minutes} minute read.
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-x-6">
           {!STILL && <Save kind="article" id={a.id} saved={saved} back={`/journal/${a.slug}/`} />}

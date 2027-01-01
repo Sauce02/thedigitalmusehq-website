@@ -96,3 +96,23 @@ We do not use advertising cookies or tracking pixels. If that changes, we will a
 
 The checkout service we link to (Selar) may set cookies it needs to work. See the [privacy policy](/privacy/) for details.
 `;
+/* Wording for the day Google Analytics is switched on (Site settings, Google and Bing). Not shown until an ID is set.
+   DRAFT: the owner has not approved it yet, and the date on both pages must change on the day it goes live. */
+export const cookiesMeasured = `We count visits in two ways.
+
+- **Cloudflare Web Analytics** is always on. It does not use cookies or track you across websites.
+- **Google Analytics** is off until you say yes to the question at the bottom of the page. If you do, it sets cookies named _ga and _ga_ followed by letters and numbers, which last up to two years. They tell us which pages and articles lead people to a product. We do not use them for adverts.
+
+You can change your answer at any time with the button on this page. Saying no changes nothing else about the website.
+
+The checkout service we link to (Selar) may set cookies it needs to work. See the [privacy policy](/privacy/) for details.
+`;
+export const privacyMeasured = privacy
+  .replace(
+    'measured by Cloudflare Web Analytics without cookies. We do not use advertising cookies or tracking pixels.',
+    'measured by Cloudflare Web Analytics without cookies. If you agree, we also use Google Analytics, which sets cookies. We do not use advertising cookies or tracking pixels.',
+  )
+  .replace(
+    'Cloudflare (website hosting and visitor statistics);',
+    'Cloudflare (website hosting and visitor statistics); Google (visitor statistics, only if you agree);',
+  );

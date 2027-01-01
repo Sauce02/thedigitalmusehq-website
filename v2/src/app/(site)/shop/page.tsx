@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { ShopView, type Search } from '@/components/shop-view';
 export const metadata: Metadata = {
-  title: 'Shop',
-  description: 'Guides, kits, templates and tools for careers, remote work, AI and small business.',
+  title: 'Shop Digital Templates and Toolkits',
+  description:
+    'Downloadable templates, spreadsheets, AI work kits and guides for job seekers, freelancers and small businesses. Preview the real pages before you buy.',
   alternates: { canonical: '/shop/' },
 };
 export default function Shop({ searchParams }: { searchParams: Search }) {

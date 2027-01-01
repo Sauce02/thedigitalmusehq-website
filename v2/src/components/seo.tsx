@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { env } from '@/lib/env';
+/** Every page names the same publisher, described in full on the home page. */
+export const ORG = `${env.siteUrl}/#organization`;
 export const JsonLd = ({ data }: { data: object | object[] }) => (
   <script
     type="application/ld+json"

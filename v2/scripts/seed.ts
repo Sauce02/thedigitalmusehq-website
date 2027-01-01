@@ -62,6 +62,20 @@ await sql.begin(async (tx) => {
     'career-readiness-self-check':
       'remote-work-playbook-2027/working-files/RWP27_L4_Career-Readiness-Self-Check_v1.0.xlsx',
   };
+  /** The real size of a preview picture, so wide spreadsheet pictures get a wide frame. WebP only; others keep the usual page shape. */
+  const size = (src: string) => {
+    const f = `public${src}`;
+    if (!/\.webp$/.test(src) || !existsSync(f)) return {};
+    const b = readFileSync(f),
+      kind = b.toString('latin1', 12, 16);
+    if (kind === 'VP8X') return { width: 1 + b.readUIntLE(24, 3), height: 1 + b.readUIntLE(27, 3) };
+    if (kind === 'VP8 ') return { width: b.readUInt16LE(26) & 0x3fff, height: b.readUInt16LE(28) & 0x3fff };
+    if (kind === 'VP8L') {
+      const n = b.readUInt32LE(21);
+      return { width: 1 + (n & 0x3fff), height: 1 + ((n >> 14) & 0x3fff) };
+    }
+    return {};
+  };
   const addProduct = async (slug: string, p: any, kind = 'download') => {
     // A mistyped or foreign Buy link stops the build, so the live site keeps the last good version.
     const store: Store = p.checkout?.provider?.trim() || 'Selar',
@@ -73,7 +87,7 @@ await sql.begin(async (tx) => {
     const [row] =
       await tx`insert into products (slug, name, kind, category_id, status, featured, position, tagline, short, overview, benefits, for_who, not_for, included, faqs, previews, format, cover, external_checkout, seo_title, seo_description, published_at)
       values (${slug}, ${p.name}, ${kind}, ${cat[p.collection]}, ${p.status}, ${!!p.featured}, ${p.order}, ${p.tagline ?? ''}, ${p.short}, ${j(p.overview ?? [])}, ${j(p.benefits ?? [])}, ${j(p.forWho ?? [])}, ${j(p.notFor ?? [])},
-        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j(p.previews ?? [])}, ${j(p.format ?? {})}, ${j(p.cover ?? {})}, ${j(buy ? { [store]: buy } : {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
+        ${j(p.included ?? [])}, ${j(p.faqs ?? [])}, ${j((p.previews ?? []).map((x: { src: string }) => ({ ...x, ...size(x.src) })))}, ${j({ ...p.format, what: p.seo?.what || undefined })}, ${j(p.cover ?? {})}, ${j(buy ? { [store]: buy } : {})}, ${p.seo?.title ?? p.name}, ${p.seo?.description ?? p.short}, ${p.published ?? null})
       on conflict (slug) do nothing returning id`;
     if (!row) return;
     const [v] = await tx`insert into product_variants (product_id) values (${row.id}) returning id`;
@@ -133,8 +147,8 @@ await sql.begin(async (tx) => {
     const topic = topicOf[d.category];
     if (!topic) throw new Error(`${f}: there is no topic for the category "${d.category}"`);
     const [a] =
-      await tx`insert into articles (slug, title, description, body, key_points, category_id, author_id, status, featured, published_at)
-      select ${f.replace('.md', '')}, ${d.title}, ${d.description}, ${m[2].trim()}, ${d.keyPoints ?? []}, c.id, au.id, 'live', ${!!d.featured}, ${new Date(d.date)}
+      await tx`insert into articles (slug, title, description, body, key_points, category_id, author_id, status, featured, published_at, updated_at)
+      select ${f.replace('.md', '')}, ${d.title}, ${d.description}, ${m[2].trim()}, ${d.keyPoints ?? []}, c.id, au.id, 'live', ${!!d.featured}, ${new Date(d.date)}, ${new Date(d.updated ?? d.date)}
       from article_categories c, authors au where c.slug = ${topic} and au.slug = 'the-digital-muse' on conflict (slug) do nothing returning id`;
     if (a)
       await tx`insert into article_products select ${a.id}, id from products where slug = any(${d.relatedProducts ?? []})`;
@@ -142,7 +156,7 @@ await sql.begin(async (tx) => {
 
   const site = read('settings.json');
   site.social = site.social?.filter((x: { url: string }) => x.url);
-  for (const k of ['announcement', 'social', 'founder'])
+  for (const k of ['announcement', 'social', 'founder', 'analytics'])
     if (site[k])
       await tx`insert into settings (key, value) values (${k}, ${j(site[k])}) on conflict (key) do nothing`;
 

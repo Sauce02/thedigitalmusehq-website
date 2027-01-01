@@ -1,7 +1,9 @@
 'use client';
 import { useRef, useState } from 'react';
 import { Icon } from './icons';
-type Item = { src: string; alt: string; caption: string };
+type Item = { src: string; alt: string; caption: string; width?: number; height?: number };
+/** Spreadsheet pictures are wide and book pages are tall; each keeps its own shape. */
+const wide = (v: Item) => (v.width ?? 700) > (v.height ?? 990);
 /** Preview pages on a rail; each opens full size in a native dialog. */
 export function Gallery({ items }: { items: Item[] }) {
   const dlg = useRef<HTMLDialogElement>(null);
@@ -15,7 +17,10 @@ export function Gallery({ items }: { items: Item[] }) {
         aria-label="Preview pages"
       >
         {items.map((v, k) => (
-          <li key={v.src} className="w-[62vw] shrink-0 snap-start sm:w-72 lg:w-80">
+          <li
+            key={v.src}
+            className={`shrink-0 snap-start ${wide(v) ? 'w-[84vw] sm:w-[34rem] lg:w-[40rem]' : 'w-[62vw] sm:w-72 lg:w-80'}`}
+          >
             <button
               type="button"
               onClick={() => {
@@ -29,8 +34,8 @@ export function Gallery({ items }: { items: Item[] }) {
                 <img
                   src={v.src}
                   alt={v.alt}
-                  width={700}
-                  height={990}
+                  width={v.width ?? 700}
+                  height={v.height ?? 990}
                   loading="lazy"
                   className="w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                 />
@@ -42,7 +47,7 @@ export function Gallery({ items }: { items: Item[] }) {
       </ul>
       <dialog
         ref={dlg}
-        className="m-auto max-h-[96dvh] w-[min(96vw,46rem)] bg-surface p-4 text-text backdrop:bg-ink/80"
+        className="m-auto max-h-[96dvh] w-fit min-w-[min(96vw,24rem)] max-w-[min(96vw,76rem)] bg-surface p-4 text-text backdrop:bg-ink/80"
         onClick={(e) => e.target === dlg.current && dlg.current.close()}
         onKeyDown={(e) => {
           if (e.key === 'ArrowRight') go(1);
@@ -69,8 +74,8 @@ export function Gallery({ items }: { items: Item[] }) {
         <img
           src={items[i].src}
           alt={items[i].alt}
-          width={700}
-          height={990}
+          width={items[i].width ?? 700}
+          height={items[i].height ?? 990}
           className="mx-auto max-h-[76dvh] w-auto"
           loading="lazy"
         />

@@ -4,8 +4,9 @@ import { JournalView } from '@/components/journal-view';
 import type { Search } from '@/components/shop-view';
 import { articles } from '@/lib/journal';
 export const metadata: Metadata = {
-  title: 'The Muse Journal',
-  description: 'Checked, practical writing on remote work, careers, AI and building a business online.',
+  title: 'The Muse Journal: Work, Money and AI Guides',
+  description:
+    'Practical guides on remote jobs, CVs, freelance clients, uneven income and everyday AI. Every fact is dated and every source is listed.',
   alternates: { canonical: '/journal/' },
 };
 /** Opens like the front page of a paper: a small masthead, then the lead story with its main points. */

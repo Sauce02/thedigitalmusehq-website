@@ -17,7 +17,7 @@ export async function Footer() {
       t: 'Shop',
       l: [
         ['/shop/', 'Everything'],
-        ...cats.filter((c) => c.live).map((c) => [`/shop/${c.slug}/`, c.name]),
+        ...cats.filter((c) => c.live || c.soon).map((c) => [`/shop/${c.slug}/`, c.name]),
         ...(bundles.length ? [['/bundles/', 'Bundles']] : []),
         ['/free/', 'Free resources'],
       ],

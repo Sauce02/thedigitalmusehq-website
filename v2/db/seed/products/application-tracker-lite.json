@@ -43,5 +43,10 @@
     "summary": "One Excel file. It also opens in Google Sheets.",
     "files": 1,
     "delivery": "No payment and no account."
+  },
+  "seo": {
+    "title": "Free Job Application Tracker for Excel",
+    "description": "A free job application tracker for Excel with room for 200 jobs or clients, automatic follow-up dates and a weekly dashboard. No email address needed.",
+    "what": "Free job application tracker for Excel"
   }
 }

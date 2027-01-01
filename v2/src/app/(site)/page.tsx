@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Book } from '@/components/book';
 import { Fan } from '@/components/fan';
 import { Amount } from '@/components/amount';
-import { JsonLd } from '@/components/seo';
+import { JsonLd, ORG } from '@/components/seo';
 import { Newsletter } from '@/components/newsletter';
 import { ComingSoon, ProductCard, groundFor } from '@/components/product';
 import { Reveal } from '@/components/reveal';
@@ -19,7 +19,12 @@ import { settings } from '@/lib/settings';
 import { STILL } from '@/lib/still';
 import { AI, SITE } from '@/lib/site';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = {
+  title: { absolute: 'The Digital Muse: Practical Templates, Toolkits and Guides' },
+  description:
+    'Templates, spreadsheets, AI work kits and plain-English guides for your job, your clients and your money. Look inside before you buy, or start with a free tool.',
+  alternates: { canonical: '/' },
+};
 export default async function Home() {
   const [cur, all, best, posts, studio, ai, quotes, s, cats] = await Promise.all([
     visitorCurrency(),
@@ -78,23 +83,22 @@ export default async function Home() {
           {
             '@context': 'https://schema.org',
             '@type': 'Organization',
+            '@id': ORG,
             name: SITE.name,
-            url: env.siteUrl,
+            url: `${env.siteUrl}/`,
+            description: SITE.description,
             logo: `${env.siteUrl}/icon-512.png`,
             slogan: SITE.tagline,
             email: s.supportEmail,
-            sameAs: s.social.filter((x) => x.url).map((x) => x.url),
+            sameAs: s.social.some((x) => x.url) ? s.social.filter((x) => x.url).map((x) => x.url) : undefined,
           },
           {
             '@context': 'https://schema.org',
             '@type': 'WebSite',
             name: SITE.name,
-            url: env.siteUrl,
-            potentialAction: {
-              '@type': 'SearchAction',
-              target: `${env.siteUrl}/search/?q={q}`,
-              'query-input': 'required name=q',
-            },
+            url: `${env.siteUrl}/`,
+            inLanguage: 'en',
+            publisher: { '@id': ORG },
           },
         ]}
       />

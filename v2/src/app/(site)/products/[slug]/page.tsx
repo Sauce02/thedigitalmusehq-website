@@ -10,7 +10,7 @@ import { Gallery } from '@/components/gallery';
 import { Icon } from '@/components/icons';
 import { Amount } from '@/components/amount';
 import { Price, ProductCard, groundFor } from '@/components/product';
-import { Crumbs, JsonLd } from '@/components/seo';
+import { Crumbs, JsonLd, ORG } from '@/components/seo';
 import { bundleItems, canDeliver, product, productReviews, recommended } from '@/lib/catalog';
 import { getUser } from '@/lib/auth';
 import { getCart } from '@/lib/cart';
@@ -24,14 +24,16 @@ import { visitorCurrency } from '@/lib/request';
 import { isSaved, owns } from '@/lib/viewer';
 import { settings } from '@/lib/settings';
 import { FREE_FILES, STILL } from '@/lib/still';
-import { date } from '@/lib/journal';
+import { docTitle, thin } from '@/lib/seo';
+import { articles, date } from '@/lib/journal';
 
 type P = { params: Promise<{ slug: string }> };
 const get = async (p: P) => (await product((await p.params).slug)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> {
   const x = await get(p);
   return {
-    title: x.seoTitle || x.name,
+    title: docTitle(x.seoTitle || x.name),
+    robots: thin(x) ? { index: false, follow: true } : undefined,
     description: x.seoDescription || x.short,
     alternates: { canonical: `/products/${x.slug}/` },
     openGraph: {
@@ -42,6 +44,13 @@ export async function generateMetadata(p: P): Promise<Metadata> {
     },
   };
 }
+/** “1 min 57 s” as search engines read it: PT1M57S. */
+const isoLength = (t: string) => {
+  const n = (u: string) => t.match(new RegExp(`(\\d+)\\s*${u}`))?.[1];
+  const m = n('m'),
+    s = n('s');
+  return m || s ? `PT${m ? `${m}M` : ''}${s ? `${s}S` : ''}` : undefined;
+};
 const Stars = ({ n }: { n: number }) => (
   <span className="inline-flex" role="img" aria-label={`${n} out of 5`}>
     {[1, 2, 3, 4, 5].map((i) => (
@@ -51,7 +60,7 @@ const Stars = ({ n }: { n: number }) => (
 );
 export default async function ProductPage(props: P) {
   const p = await get(props);
-  const [user, cur, cart, saved, mine, more, reviews, inside, ready] = await Promise.all([
+  const [user, cur, cart, saved, mine, more, reviews, inside, ready, reads] = await Promise.all([
     getUser(),
     visitorCurrency(),
     getCart(),
@@ -61,6 +70,7 @@ export default async function ProductPage(props: P) {
     productReviews(p.id),
     p.kind === 'bundle' ? bundleItems(p.id) : [],
     canDeliver(p.id),
+    articles({ product: p.id, limit: 3 }),
   ]);
   const price = pick(p.prices, cur),
     free = price?.amount === 0;
@@ -110,20 +120,25 @@ export default async function ProductPage(props: P) {
       p.format.pages && [`${p.format.pages}`, 'pages'],
       p.format.files && [`${p.format.files}`, p.format.files === 1 ? 'editable file' : 'editable files'],
     ].filter(Boolean) as [string, string][];
+  const onSale = p.status === 'live' && !['closed', 'abroad'].includes(mode),
+    video = p.format.video;
   return (
     <>
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'Product',
-          name: p.name,
-          description: p.seoDescription || p.short,
-          url,
-          image: p.cover.src ? env.siteUrl + p.cover.src : undefined,
-          category: p.category,
-          brand: { '@type': 'Brand', name: 'The Digital Muse' },
-          offers:
-            p.status === 'live' && !['closed', 'abroad'].includes(mode)
+      {/* A product that cannot be bought yet has no offer, and search engines reject a product without one. */}
+      {(onSale || p.reviews > 0) && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            '@id': `${url}#product`,
+            sku: p.slug,
+            name: p.name,
+            description: p.seoDescription || p.short,
+            url,
+            image: [p.cover.src, ...p.previews.map((x) => x.src)].filter(Boolean).map((x) => env.siteUrl + x),
+            category: p.category,
+            brand: { '@type': 'Brand', name: 'The Digital Muse' },
+            offers: onSale
               ? Object.entries(p.prices)
                   // Selar works out its own dollar price, so only the exact one is stated to search engines.
                   .filter(([c]) => !STILL || c === 'NGN')
@@ -133,13 +148,31 @@ export default async function ProductPage(props: P) {
                     priceCurrency: c,
                     availability: 'https://schema.org/InStock',
                     url,
+                    seller: { '@type': 'Organization', '@id': ORG, name: 'The Digital Muse' },
                   }))
               : undefined,
-          aggregateRating: p.reviews
-            ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews }
-            : undefined,
-        }}
-      />
+            aggregateRating: p.reviews
+              ? { '@type': 'AggregateRating', ratingValue: p.rating!.toFixed(1), reviewCount: p.reviews }
+              : undefined,
+          }}
+        />
+      )}
+      {video?.uploaded && (
+        <JsonLd
+          data={{
+            '@context': 'https://schema.org',
+            '@type': 'VideoObject',
+            name: `${p.name}: walk-through`,
+            description: `A ${video.length} walk-through of the ${p.name}. ${p.short}`,
+            thumbnailUrl: [env.siteUrl + video.poster],
+            uploadDate: `${video.uploaded}T00:00:00+00:00`,
+            duration: isoLength(video.length),
+            contentUrl: env.siteUrl + video.src,
+            transcript: video.captions?.map((c) => `${c.title}. ${c.text}`).join(' '),
+            publisher: { '@type': 'Organization', '@id': ORG, name: 'The Digital Muse' },
+          }}
+        />
+      )}
       <div className="wrap pt-6">
         <Crumbs
           items={[
@@ -161,6 +194,7 @@ export default async function ProductPage(props: P) {
         </div>
         <div className="self-center">
           <h1 className="!text-title">{p.name}</h1>
+          {p.format.what && <p className="mt-3 text-lg font-[560]">{p.format.what}</p>}
           {p.reviews > 0 && (
             <a href="#reviews" className="mt-4 inline-flex items-center gap-3">
               <Stars n={p.rating!} />
@@ -250,6 +284,21 @@ export default async function ProductPage(props: P) {
           >
             <source src={p.format.video.src} type="video/mp4" />
           </video>
+          {!!p.format.video.captions?.length && (
+            <details className="mt-6 max-w-4xl border-b">
+              <summary className="min-h-14 cursor-pointer py-4 text-lg font-[560]">
+                Read what the video shows
+              </summary>
+              <ol className="grid gap-4 pb-6">
+                {p.format.video.captions.map((c) => (
+                  <li key={c.title} className="max-w-[62ch]">
+                    <b className="font-[560]">{c.title}</b>
+                    <p className="text-muted">{c.text}</p>
+                  </li>
+                ))}
+              </ol>
+            </details>
+          )}
         </section>
       )}
       {p.overview.length > 0 && (
@@ -355,6 +404,21 @@ export default async function ProductPage(props: P) {
               </details>
             ))}
           </div>
+        </section>
+      )}
+      {reads.length > 0 && (
+        <section className="wrap grid gap-10 pt-24 lg:grid-cols-[1fr_1.6fr]">
+          <h2>From the Journal</h2>
+          <ul className="grid gap-8">
+            {reads.map((a) => (
+              <li key={a.id}>
+                <h3>
+                  <Link href={`/journal/${a.slug}/`}>{a.title}</Link>
+                </h3>
+                <p className="mt-2 max-w-[62ch] text-muted">{a.description}</p>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
       <section className="wrap py-24 lg:py-32">

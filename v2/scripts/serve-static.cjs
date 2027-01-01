@@ -31,6 +31,7 @@ const redirects = lines('_redirects').map((l) => {
 });
 const rules = [];
 for (const l of lines('_headers'))
+  // a rule for another address matches nothing here
   if (/^\S/.test(l)) rules.push({ at: rx(l.trim()), set: [] });
   else rules.at(-1).set.push(l.trim());
 http

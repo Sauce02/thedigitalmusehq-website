@@ -11,8 +11,8 @@ const get = async (p: P) => {
 export async function generateMetadata(p: P) {
   const t = await get(p);
   return {
-    title: `${t.name} articles`,
-    description: t.intro,
+    title: `${t.name}: Guides and Articles`,
+    description: `${t.intro} Practical articles from The Muse Journal, each with its sources and the date it was checked.`,
     alternates: { canonical: `/journal/topic/${t.slug}/` },
     robots: t.n ? undefined : { index: false },
   };

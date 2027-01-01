@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { PageHead } from '@/components/seo';
 import { STILL } from '@/lib/still';
 export const metadata: Metadata = {
-  title: 'Help',
-  description: 'Find a download, sort out a payment, or get in touch with The Digital Muse.',
+  title: 'Help with Orders and Downloads',
+  description:
+    'Find a file you bought, sort out a payment, ask for a refund or write to The Digital Muse. We usually reply within two working days.',
   alternates: { canonical: '/help/' },
 };
 const GO = STILL

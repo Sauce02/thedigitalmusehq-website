@@ -6,8 +6,9 @@ import { courses } from '@/lib/learning';
 import { STILL } from '@/lib/still';
 import { visitorCurrency } from '@/lib/request';
 export const metadata = {
-  title: 'Free resources',
-  description: 'Free trackers, self-checks and a short course on remote work. No payment details needed.',
+  title: 'Free Job Tracker, Career Self-Check and Course',
+  description:
+    'Download a free job application tracker and career self-check for Excel, or take a short remote work course. No payment, account or email address.',
   alternates: { canonical: '/free/' },
 };
 export default async function Free() {
