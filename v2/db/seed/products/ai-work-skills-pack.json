@@ -1,0 +1,139 @@
+{
+  "name": "AI Work Skills Pack",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 8,
+  "buyLabel": "Buy the pack",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Ten small instruction files that teach your AI assistant to do office jobs the same way each time, with the results of 100 test cases, including the ones that failed first time.",
+  "overview": [
+    "A good prompt works once, then you have to find it again. A skill is a file your assistant keeps. You say \"sort these messages for me\" and it follows the same steps, in the same order, every time.",
+    "We tried each skill on ten practice cases with missing facts, wrong sums and planted instructions. First time, 97 of 100 passed. We fixed the two skills that failed, ran them again, and put every answer in the pack so you can judge for yourself."
+  ],
+  "benefits": [
+    "Sort an inbox into today, this week and ignore",
+    "Turn rough notes into a quote, with the sums checked",
+    "Write a payment reminder that fits how late it is",
+    "Turn meeting notes into tasks with owners and dates",
+    "Check a customer reply before you send it",
+    "Reuse one article for several channels",
+    "Compare your CV with a job advert, honestly",
+    "Know what to check before you press send"
+  ],
+  "forWho": [
+    "Virtual assistants, freelancers and small teams who use AI for office work",
+    "People who are tired of searching for the prompt that worked",
+    "Claude users on any plan, and adults with a personal Gemini account"
+  ],
+  "notFor": [
+    "ChatGPT Free, Go, Plus or Pro users who want installed skills. Those plans did not take them when we checked on 1 January 2027, so you would use the plain prompts.",
+    "Anyone who wants AI to send messages or make decisions without a person checking."
+  ],
+  "included": [
+    {
+      "title": "Ten skills",
+      "detail": "Inbox triage, quote writer, payment chaser, meeting notes to tasks, weekly client report, customer reply checker, content repurposer, document summariser, job post matcher and process writer."
+    },
+    {
+      "title": "Two sets of install files",
+      "detail": "ZIP files for Claude, and folders for Gemini and ChatGPT work or school plans."
+    },
+    {
+      "title": "The same ten jobs as plain prompts (Word)",
+      "detail": "For any assistant that does not take skills. Copy one section into a new chat."
+    },
+    {
+      "title": "Test results (Excel) and full answers (PDF, 58 pages)",
+      "detail": "What we typed, what a pass needed, what happened the first time and what we changed."
+    },
+    {
+      "title": "Human check card (Word)",
+      "detail": "One page to read before anything leaves your computer."
+    },
+    {
+      "title": "Guide (7 pages, PDF) and video (1 min 43 s)",
+      "detail": "How to install, what to say, what the tests do not prove and how to add your own rules. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: ten skills in two formats, Word and Excel files, two PDFs and a walk-through video (MP4).",
+    "pages": 65,
+    "delivery": "Instant download link by email after payment.",
+    "video": {
+      "src": "/videos/ai-skills-walk-through.mp4",
+      "poster": "/images/previews/ai-skills-video.webp",
+      "length": "1 min 43 s",
+      "size": "3.2 MB"
+    }
+  },
+  "price": {
+    "usd": 29,
+    "ngn": 40600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/ai-skills-cover-900.webp",
+    "small": "/images/products/ai-skills-cover-480.webp",
+    "alt": "Cover of the AI Work Skills Pack: a wide fan of ivory and gold pages with a navy group, on lavender",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/ai-skills-jobs.webp",
+      "alt": "Guide page listing ten skills, what to say and what to give",
+      "caption": "Guide: the ten skills"
+    },
+    {
+      "src": "/images/previews/ai-skills-answer.webp",
+      "alt": "Answers from the inbox triage skill, with four messages sorted by urgency",
+      "caption": "Full answers: inbox triage"
+    },
+    {
+      "src": "/images/previews/ai-skills-tests.webp",
+      "alt": "Test results table showing first runs and final versions for ten skills",
+      "caption": "Test results: 97 first time, then 100"
+    },
+    {
+      "src": "/images/previews/ai-skills-card.webp",
+      "alt": "One-page human check card with tick boxes",
+      "caption": "Human check card"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the pack?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file. Inside are smaller ZIP files for Claude, which you upload as they are."
+    },
+    {
+      "q": "Which AI assistants does it work with?",
+      "a": "The skills install in Claude on all plans, in Gemini for signed-in adults, and in ChatGPT on Business, Enterprise, Healthcare and Edu plans. We read those rules on 1 January 2027 and they change often. The plain prompts can be pasted into any assistant."
+    },
+    {
+      "q": "Did you test it on all of them?",
+      "a": "No. The 100 cases ran on one Claude model. We have not tested Gemini, ChatGPT or the plain prompts, so try three cases from the test file first."
+    },
+    {
+      "q": "Does 100 out of 100 mean it is always right?",
+      "a": "No. We wrote the cases and marked them ourselves, and each ran once per version. An assistant can answer differently tomorrow. Use the check card."
+    },
+    {
+      "q": "Do I need a paid AI plan?",
+      "a": "Not for Claude, where skills work on the free plan with code execution turned on. Free plans limit how much you can use in a day."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "AI Work Skills Pack: 10 Tested Skills for Claude and Gemini",
+    "description": "Ten AI skills for office work, from inbox triage to payment reminders, with plain prompts and the full results of 100 test cases."
+  }
+}

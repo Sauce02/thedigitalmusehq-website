@@ -107,7 +107,7 @@ async function save() {
       .replace(/<!--(\$[?!]?|\/\$|&|\/&| )-->/g, '')
       .replace('<head>', '<head><script src="/early.js"></script>')
       .replace('</body>', '<script src="/site.js" defer></script></body>');
-    for (const m of h.matchAll(/["' ,(](\/(?:_next\/static|images)\/[^"' ,)?&]+)/g)) assets.add(m[1]);
+    for (const m of h.matchAll(/["' ,(](\/(?:_next\/static|images|videos)\/[^"' ,)?&]+)/g)) assets.add(m[1]);
     for (const m of h.matchAll(/https:\/\/thedigitalmusehq\.com(\/share\/[^"?]+\.png)/g)) shares.add(m[1]);
     for (const m of h.matchAll(/https:\/\/thedigitalmusehq\.com(\/images\/[^"?]+)/g)) assets.add(m[1]);
     h = h.replace(/\/_next\/static\//g, '/app/');

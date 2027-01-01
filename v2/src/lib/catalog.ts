@@ -22,7 +22,14 @@ export type Product = {
   included: { title: string; detail: string }[];
   faqs: { q: string; a: string }[];
   previews: { src: string; small?: string; alt: string; caption: string }[];
-  format: { summary?: string; pages?: number; files?: number; delivery?: string };
+  format: {
+    summary?: string;
+    pages?: number;
+    files?: number;
+    delivery?: string;
+    /** A walk-through that exists as a file in public/, never a plan for one. */
+    video?: { src: string; poster: string; length: string; size: string };
+  };
   cover: { src?: string; small?: string; alt?: string; ground?: string; width?: number; height?: number };
   external: Links;
   seoTitle: string;

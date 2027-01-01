@@ -1,0 +1,136 @@
+{
+  "name": "Uneven Income Budget",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 7,
+  "buyLabel": "Buy the budget",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Turn income that changes every month into one steady pay. An Excel budget that holds the good months back for the bad ones, and shows how many weeks you are covered.",
+  "overview": [
+    "Most budgets ask what you earn a month. If you freelance, sell or work shifts, you have no honest answer. This one starts with your last few months, good and bad, and works out a pay you can give yourself every month.",
+    "Then it tests that pay. In the filled example the account looks healthy, yet three bad months in a row would leave it 890 short. Better to read that in a spreadsheet than at the bank."
+  ],
+  "benefits": [
+    "Work out a steady monthly pay from uneven income",
+    "See how many weeks your savings would cover",
+    "Test your plan against your three worst months",
+    "See bills in date order, and what is still to pay",
+    "Decide what to cut before a low month, while you are calm",
+    "Record income and spending in up to eight currencies",
+    "Plan debt payments, highest rate first",
+    "Catch wrong lines with a page of automatic checks"
+  ],
+  "forWho": [
+    "Freelancers, sellers and shift workers whose income changes each month",
+    "People paid in one currency who spend in another",
+    "Anyone who has had a great month followed by an empty one"
+  ],
+  "notFor": [
+    "Business accounts. The Freelance Profit Tracker does that job.",
+    "Anyone who needs financial, debt or tax advice. This is a planning tool."
+  ],
+  "included": [
+    {
+      "title": "Uneven Income Budget (Excel)",
+      "detail": "Nine tabs: Start, Month, Smoothing, Income, Bills, Spending, Low month, Checks and a hidden Debts tab you can turn on. Formulas are locked without a password."
+    },
+    {
+      "title": "Filled example (Excel)",
+      "detail": "An invented illustrator with one very low month, so you can see how the holding account works."
+    },
+    {
+      "title": "Guide (8 pages, PDF)",
+      "detail": "A twenty-minute setup, how to choose your steady pay, a ten-minute weekly routine and what to do when a low month starts."
+    },
+    {
+      "title": "Walk-through video (1 min 57 s)",
+      "detail": "The filled example, tab by tab. Written captions, no sound."
+    },
+    {
+      "title": "AI prompt for bank exports",
+      "detail": "Sorts a bank list into your spending groups, with the checks to make before you paste."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the budget and a filled example (Excel), the guide (PDF) and a walk-through video (MP4).",
+    "pages": 8,
+    "files": 2,
+    "delivery": "Instant download link by email after payment.",
+    "video": {
+      "src": "/videos/uneven-budget-walk-through.mp4",
+      "poster": "/images/previews/uneven-budget-video.webp",
+      "length": "1 min 57 s",
+      "size": "3.3 MB"
+    }
+  },
+  "price": {
+    "usd": 9,
+    "ngn": 12600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/uneven-budget-cover-900.webp",
+    "small": "/images/products/uneven-budget-cover-480.webp",
+    "alt": "Cover of the Uneven Income Budget: ivory pages of very different heights behind a level row of navy ones, on gold",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/uneven-budget-month.webp",
+      "alt": "Month tab showing the holding account, the spending account and bills in date order",
+      "caption": "Filled example: one month on one page"
+    },
+    {
+      "src": "/images/previews/uneven-budget-smoothing.webp",
+      "alt": "Smoothing tab with four months, a test of three bad months and a bar chart",
+      "caption": "Filled example: a test of three bad months"
+    },
+    {
+      "src": "/images/previews/uneven-budget-low.webp",
+      "alt": "Low-month tab listing what to keep, pause and make smaller",
+      "caption": "Filled example: what to cut first"
+    },
+    {
+      "src": "/images/previews/uneven-budget-guide.webp",
+      "alt": "Guide page about choosing a steady pay",
+      "caption": "Guide: choose your steady pay"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the budget?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "It uses ordinary formulas that Google Sheets also has, and you can upload the file to Google Drive and open it there. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "How many months of past income do I need?",
+      "a": "Six to twelve is best. With fewer, type your own steady pay, keep it low, and look at it again after three months."
+    },
+    {
+      "q": "Does it connect to my bank?",
+      "a": "No. You type or paste the lines yourself, and nothing leaves your computer."
+    },
+    {
+      "q": "How is it different from the Freelance Profit Tracker?",
+      "a": "The tracker shows what your business kept and which client pays best. This budget is for your own life: rent, food, savings and debt."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Uneven Income Budget: Excel Budget for Irregular Pay",
+    "description": "Turn irregular income into one steady monthly pay. Excel budget with a bad-month test, bills in date order, low-month plan and a filled example."
+  }
+}
