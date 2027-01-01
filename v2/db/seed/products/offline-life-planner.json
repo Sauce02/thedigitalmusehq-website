@@ -60,7 +60,66 @@
       "src": "/videos/life-planner-walk-through.mp4",
       "poster": "/images/previews/life-planner-video.webp",
       "length": "1 min 52 s",
-      "size": "2.2 MB"
+      "size": "2.2 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Offline Life Planner",
+          "text": "One file in your browser. Shown with the example that comes with it."
+        },
+        {
+          "title": "Open the file",
+          "text": "Double-click it. There is no account and nothing to install."
+        },
+        {
+          "title": "See a whole day",
+          "text": "Your top three, everything else, habits and a note."
+        },
+        {
+          "title": "Type it the way you say it",
+          "text": "The line under the box shows what the planner understood: day, time, length and area."
+        },
+        {
+          "title": "Tick it off",
+          "text": "Done things stay on the day you did them. Undo is always there."
+        },
+        {
+          "title": "Deal with yesterday",
+          "text": "Old tasks wait under From earlier, on gold. Today, some day, or delete."
+        },
+        {
+          "title": "Balance the week",
+          "text": "Drag tasks between days. Each day shows its hours."
+        },
+        {
+          "title": "Look at the month",
+          "text": "Click a day to open it."
+        },
+        {
+          "title": "Keep ideas out of the way",
+          "text": "Everything without a date waits under Some day."
+        },
+        {
+          "title": "Change anything",
+          "text": "Day, time, area, repeats and a note."
+        },
+        {
+          "title": "Count small habits",
+          "text": "By the week, without streaks. A missed day is only a missed day."
+        },
+        {
+          "title": "Review in ten minutes",
+          "text": "Three questions, next to what you finished."
+        },
+        {
+          "title": "Save a backup each week",
+          "text": "Your plans live only on your computer. This button is how you keep them."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the planner, and choose Show an example. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     },
     "delivery": "Instant download link by email after payment."
   },

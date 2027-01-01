@@ -69,7 +69,66 @@
       "src": "/videos/business-hq-walk-through.mp4",
       "poster": "/images/previews/business-hq-video.webp",
       "length": "2 min 3 s",
-      "size": "3.5 MB"
+      "size": "3.5 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "One-Person Business HQ",
+          "text": "Shown with an invented admin studio on Monday 15 March 2027."
+        },
+        {
+          "title": "Start with Today",
+          "text": "What to do, who to write to, and who owes you money. One page."
+        },
+        {
+          "title": "See if the week fits",
+          "text": "8.6 hours planned, 22 available. There is room to say yes."
+        },
+        {
+          "title": "Do the late things first",
+          "text": "Late dates are red. Do them, move them or delete them."
+        },
+        {
+          "title": "Ask for your money",
+          "text": "The oldest invoice comes first. This one was due on Friday."
+        },
+        {
+          "title": "Give every client a next step",
+          "text": "A name without a next step goes quiet. Type the step and the day."
+        },
+        {
+          "title": "Plan with minutes",
+          "text": "A task, a day and a number of minutes. Type the date when it is done."
+        },
+        {
+          "title": "Log an invoice once",
+          "text": "Status, days late and a suggested due date fill themselves in."
+        },
+        {
+          "title": "Open Projects when you need it",
+          "text": "It warns you when a job takes more hours than you planned."
+        },
+        {
+          "title": "Close the month in 45 minutes",
+          "text": "Seven numbers, three short answers and one change."
+        },
+        {
+          "title": "Hand the money to your Profit Tracker",
+          "text": "Paid invoices, already in the right column order."
+        },
+        {
+          "title": "Follow a ready procedure",
+          "text": "Twelve jobs, one page each, with a clear end and one warning."
+        },
+        {
+          "title": "Set it up in one hour",
+          "text": "Six steps with a time for each. Stop when the hour is over."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the one-hour set-up, and put a timer on. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     },
     "delivery": "Instant download link by email after payment."
   },

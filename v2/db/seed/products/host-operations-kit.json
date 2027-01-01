@@ -68,7 +68,66 @@
       "src": "/videos/host-kit-walk-through.mp4",
       "poster": "/images/previews/host-kit-video.webp",
       "length": "1 min 52 s",
-      "size": "3.7 MB"
+      "size": "3.7 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Host Operations Kit",
+          "text": "Guests, cleaning, stock and money, using an invented host with two flats."
+        },
+        {
+          "title": "Set up your places",
+          "text": "Names, arrival times and your currency. Up to three places."
+        },
+        {
+          "title": "Add each booking",
+          "text": "Type what the guest pays and what the site keeps. The last column warns you about a clash."
+        },
+        {
+          "title": "Save your messages",
+          "text": "Twenty messages, from the first question to come again."
+        },
+        {
+          "title": "Agree on the rules",
+          "text": "Ten rules on one page. Put the same words in your listing."
+        },
+        {
+          "title": "Answer the Wi-Fi question",
+          "text": "The welcome book puts it in the first line."
+        },
+        {
+          "title": "Put it on the wall too",
+          "text": "Four signs to print: Wi-Fi, welcome, leaving and rubbish."
+        },
+        {
+          "title": "Send the cleaner a list",
+          "text": "Same-day turnovers are marked, with the hours you have."
+        },
+        {
+          "title": "Clean the same way each time",
+          "text": "One checklist, five photos."
+        },
+        {
+          "title": "Know what to buy",
+          "text": "Count the shelf. The sheet tells you how many to buy."
+        },
+        {
+          "title": "Write down damage at once",
+          "text": "Photos, cost and what the guest says, on the same day."
+        },
+        {
+          "title": "See what each place earns",
+          "text": "Harbour Flat makes 64.28 a night, and Garden Studio 37.11."
+        },
+        {
+          "title": "Find your lowest price",
+          "text": "Check it before you agree to a discount."
+        },
+        {
+          "title": "Your turn",
+          "text": "Type your next two months of bookings. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     },
     "delivery": "Instant download link by email after payment."
   },

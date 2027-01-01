@@ -68,7 +68,66 @@
       "src": "/videos/report-dash-walk-through.mp4",
       "poster": "/images/previews/report-dash-video.webp",
       "length": "2 min 5 s",
-      "size": "4.9 MB"
+      "size": "4.9 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Monthly Report Dashboards",
+          "text": "Two workbooks, shown with an invented shop and an invented client."
+        },
+        {
+          "title": "Start with the finished page",
+          "text": "This is what your manager reads. One page, and the summary is already written."
+        },
+        {
+          "title": "Set up the support report",
+          "text": "Team, month, how fast a reply should be, and the targets you agreed on."
+        },
+        {
+          "title": "Paste your tickets",
+          "text": "One line for each ticket, straight from your help desk export. No customer names needed."
+        },
+        {
+          "title": "The sheet does the counting",
+          "text": "One line for each month: volume, speed, rating and what is still open."
+        },
+        {
+          "title": "It writes the first paragraph",
+          "text": "New tickets, the change from last month, and how far you are from the target."
+        },
+        {
+          "title": "See what missed its target",
+          "text": "Each line shows this month, the month before, the target and the result."
+        },
+        {
+          "title": "You explain why",
+          "text": "Three reasons and three next steps, each with a name and a date."
+        },
+        {
+          "title": "Know what a number can hide",
+          "text": "A page explains each number, and what can mislead you."
+        },
+        {
+          "title": "For a client: log your work",
+          "text": "Two minutes when you finish something. Mark the best ones with Yes."
+        },
+        {
+          "title": "Add the results they care about",
+          "text": "Up to eight numbers, with a target and a direction."
+        },
+        {
+          "title": "Send one page",
+          "text": "Hours, results, the best of the month, and what you still need from the client."
+        },
+        {
+          "title": "Check before you send",
+          "text": "Every count should be 0."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the filled example, then paste your own month. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     },
     "delivery": "Instant download link by email after payment."
   },
