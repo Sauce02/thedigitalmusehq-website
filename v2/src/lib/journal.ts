@@ -23,11 +23,19 @@ const base =
   au.name as author, au.slug as "authorSlug", au.bio as "authorBio", greatest(1, round(array_length(regexp_split_to_array(a.body, '\\s+'), 1) / 220.0))::int as minutes
   from articles a join article_categories c on c.id = a.category_id join authors au on au.id = a.author_id`;
 export async function articles(
-  f: { topic?: string; author?: string; q?: string; limit?: number; not?: string; ids?: string[] } = {},
+  f: {
+    topic?: string;
+    author?: string;
+    product?: string;
+    q?: string;
+    limit?: number;
+    not?: string;
+    ids?: string[];
+  } = {},
 ): Promise<Article[]> {
   const q = f.q?.trim().slice(0, 100);
   return (await sql`${base()} where a.status = 'live' and a.published_at <= now() ${f.topic ? sql`and c.slug = ${f.topic}` : sql``} ${f.author ? sql`and au.slug = ${f.author}` : sql``}
-    ${f.not ? sql`and a.id <> ${f.not}` : sql``} ${f.ids ? sql`and a.id = any(${f.ids}::uuid[])` : sql``} ${q ? sql`and (a.search @@ websearch_to_tsquery('english', ${q}) or a.title ilike ${'%' + q.replace(/[%_\\]/g, '\\$&') + '%'})` : sql``}
+    ${f.product ? sql`and a.id in (select article_id from article_products where product_id = ${f.product})` : sql``} ${f.not ? sql`and a.id <> ${f.not}` : sql``} ${f.ids ? sql`and a.id = any(${f.ids}::uuid[])` : sql``} ${q ? sql`and (a.search @@ websearch_to_tsquery('english', ${q}) or a.title ilike ${'%' + q.replace(/[%_\\]/g, '\\$&') + '%'})` : sql``}
     order by a.featured desc, a.published_at desc, a.title limit ${f.limit ?? 50}`) as unknown as Article[];
 }
 export const article = cache(

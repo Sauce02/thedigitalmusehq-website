@@ -27,6 +27,29 @@ const plain = (h) =>
     .trim();
 const attr = (h, re) => plain(h.match(re)?.[1] ?? '');
 
+/** What search engines read. Wrong structured data stops the build; a title or description that could be better is only reported. */
+function check(p, h, seen) {
+  for (const m of h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    try {
+      const d = JSON.parse(m[1]);
+      if (d['@type'] === 'Product' && !d.offers?.length && !d.aggregateRating)
+        bad.push(`${p} describes a product to search engines without a price or a rating`);
+    } catch {
+      bad.push(`${p} has structured data that cannot be read`);
+    }
+  }
+  if (p === '404' || /<meta name="robots" content="noindex/.test(h)) return;
+  const say = (t) => console.log(`::warning::${p} ${t}`),
+    title = attr(h, /<title>([^<]*)/),
+    about = attr(h, /<meta name="description" content="([^"]*)"/);
+  if (title.length > 65) say(`has a title of ${title.length} characters; about 60 show in search results`);
+  if (about.length > 165 || about.length < 70)
+    say(`has a description of ${about.length} characters; aim for 120 to 155`);
+  for (const t of [title, about]) {
+    if (seen[t]) say(`has the same title or description as ${seen[t]}`);
+    seen[t] = p;
+  }
+}
 async function main() {
   for (const k of ['MIGRATE_DATABASE_URL', 'DATABASE_URL'])
     if (!process.env[k]) throw new Error(`${k} is not set`);
@@ -96,7 +119,9 @@ async function save() {
   }
   const lost = await (await fetch(`${site}/this-page-is-not-here/`)).text();
   pages.set('404', lost);
-  const index = [];
+  const index = [],
+    seen = {};
+  let ga4;
   for (const [p, raw] of pages) {
     if (!raw) continue;
     let h = raw
@@ -121,6 +146,9 @@ async function save() {
       const m = h.match(w);
       if (m) bad.push(`${p} still has ${m[0].slice(0, 120)}`);
     }
+    if ((ga4 ??= h.match(/<meta name="muse-measure" content="(G-[A-Z0-9]+)"/)?.[1]))
+      h = h.replace('</body>', '<script src="/measure.js" defer></script></body>');
+    check(p, h, seen);
     write(p === '404' ? '404.html' : file(p), h);
     if (p === '404' || p === '/search/' || p === '/') continue;
     const kind = p.startsWith('/products/')
@@ -133,7 +161,8 @@ async function save() {
     index.push({
       url: p,
       kind,
-      title: attr(h, /<title>([^<]*)/).replace(/ \| The Digital Muse$/, ''),
+      // The name on the page, not the longer title written for search engines.
+      title: attr(h, /<h1[^>]*>([\s\S]*?)<\/h1>/) || attr(h, /<title>([^<]*)/),
       about: attr(h, /<meta name="description" content="([^"]*)"/),
       text: plain(h.match(/<main[\s\S]*<\/main>/)?.[0] ?? '').slice(0, 6000),
     });
@@ -176,6 +205,20 @@ async function save() {
   });
   for (const f of ['early.js', 'site.js', '_headers', '_redirects', 'admin'])
     fs.cpSync(path.join('plain', f), path.join(out, f), { recursive: true });
+  if (ga4) {
+    fs.cpSync('plain/measure.js', path.join(out, 'measure.js'));
+    const f = path.join(out, '_headers'),
+      g = 'https://www.googletagmanager.com',
+      a = 'https://*.google-analytics.com https://*.analytics.google.com';
+    fs.writeFileSync(
+      f,
+      fs
+        .readFileSync(f, 'utf8')
+        .replace(/(script-src [^;]*)/, `$1 ${g}`)
+        .replace(/(connect-src [^;]*)/, `$1 ${g} ${a}`)
+        .replace(/(img-src [^;]*)/, `$1 ${g} ${a}`),
+    );
+  }
   // Every redirect must end on a page that exists.
   for (const l of fs.readFileSync('plain/_redirects', 'utf8').split('\n')) {
     const [a, to] = l.split(' ');

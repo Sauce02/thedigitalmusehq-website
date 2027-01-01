@@ -3,8 +3,9 @@ import Link from 'next/link';
 import { PageHead } from '@/components/seo';
 import { courses, modules, roadmaps } from '@/lib/learning';
 export const metadata: Metadata = {
-  title: 'Learning Studio',
-  description: 'Short, practical courses with exercises, quizzes and roadmaps. Learn at your own pace.',
+  title: 'Free Courses on Remote Work and Careers',
+  description:
+    'Short, free lessons with an exercise and a quick check at the end of each. Learn how remote work really works and plan your first steps.',
   alternates: { canonical: '/learn/' },
 };
 export default async function Learn() {

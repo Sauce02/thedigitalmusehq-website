@@ -7,6 +7,7 @@ import { Prose } from '@/components/prose';
 import { Crumbs } from '@/components/seo';
 import { getUser } from '@/lib/auth';
 import { asUser } from '@/lib/db';
+import { docTitle, excerpt } from '@/lib/seo';
 import { STILL } from '@/lib/still';
 import { StillQuiz } from '@/components/still-quiz';
 import { canLearn, course, modules, progress } from '@/lib/learning';
@@ -23,10 +24,11 @@ const get = async (p: P) => {
 export async function generateMetadata(p: P): Promise<Metadata> {
   const { c, l } = await get(p);
   return {
-    title: `${l.title}, ${c.title}`,
-    description: `A ${l.minutes}-minute lesson from ${c.title}.`,
+    title: docTitle(`${l.title} (${c.productId ? 'lesson' : 'free lesson'})`),
+    description: excerpt(l.body),
     alternates: { canonical: `/learn/${c.slug}/${l.slug}/` },
-    robots: c.productId ? { index: false } : undefined,
+    // Lessons are short and repeat parts of the Journal, so search engines are sent to the course page and the articles.
+    robots: { index: false, follow: true },
   };
 }
 export default async function LessonPage(p: P) {

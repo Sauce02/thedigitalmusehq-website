@@ -475,6 +475,14 @@
     list-style: decimal;
     padding-left: 1.4em;
   }
+  .prose pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    padding: 1rem 1.25rem;
+    background: var(--color-sunk);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
   .prose li + li {
     margin-top: 0.5em;
   }

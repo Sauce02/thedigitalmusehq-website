@@ -133,8 +133,9 @@
     }
   ],
   "seo": {
-    "title": "AI Work Kit for Virtual Assistants",
-    "description": "Twelve everyday client jobs with AI prompts, example results and checks. 30-page workbook, beginner tool tasks, reply bank and work tracker."
+    "title": "AI Prompts for Virtual Assistants: 12-Job Work Kit",
+    "description": "Twelve everyday client jobs with AI prompts, example results and checks. 30-page workbook, reply bank, client work tracker and beginner tool tasks.",
+    "what": "AI prompts, workbook and client tracker for virtual assistants"
   },
   "published": "2026-12-22"
 }

@@ -3,17 +3,21 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHead } from '@/components/seo';
 import { ShopView, type Search } from '@/components/shop-view';
-import { categories } from '@/lib/catalog';
+import { SHELVES } from '@/content/shelves';
+import { categories, products } from '@/lib/catalog';
+import { markdown } from '@/lib/markdown';
+import { docTitle } from '@/lib/seo';
 type P = { params: Promise<{ category: string }>; searchParams: Search };
 const get = async (p: P) => {
   const { category } = await p.params;
   return (await categories()).find((c) => c.slug === category) ?? notFound();
 };
 export async function generateMetadata(p: P): Promise<Metadata> {
-  const c = await get(p);
+  const c = await get(p),
+    s = SHELVES[c.slug];
   return {
-    title: c.name,
-    description: c.description,
+    title: docTitle(s?.title ?? c.name),
+    description: s?.description ?? c.description,
     alternates: { canonical: `/shop/${c.slug}/` },
     openGraph: {
       title: c.name,
@@ -25,7 +29,15 @@ export async function generateMetadata(p: P): Promise<Metadata> {
   };
 }
 export default async function Category(p: P) {
-  const c = await get(p);
+  const c = await get(p),
+    s = SHELVES[c.slug];
+  // The guide names products by link, and says which of them cannot be bought yet. The note goes by itself when one goes on sale.
+  const closed = new Set(
+    (await products()).filter((x) => x.status !== 'live' || !Object.keys(x.prices).length).map((x) => x.slug),
+  );
+  const guide = s?.guide.replace(/\]\(\/products\/([^/]+)\/\)/g, (m, slug) =>
+    closed.has(slug) ? `${m} (coming soon)` : m,
+  );
   return (
     <>
       <PageHead
@@ -38,6 +50,12 @@ export default async function Category(p: P) {
         {c.description}
       </PageHead>
       <ShopView search={p.searchParams} category={c.slug} base={`/shop/${c.slug}/`} />
+      {guide && (
+        <section className="wrap -mt-8 grid gap-6 pb-28 lg:grid-cols-[1fr_1.8fr] lg:gap-20">
+          <h2 className="!text-4xl">{s.heading}</h2>
+          <div className="prose text-lg" dangerouslySetInnerHTML={{ __html: markdown(guide).html }} />
+        </section>
+      )}
     </>
   );
 }

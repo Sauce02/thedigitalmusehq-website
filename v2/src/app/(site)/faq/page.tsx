@@ -5,8 +5,9 @@ import { PageHead } from '@/components/seo';
 import { HELP, HELP_STILL } from '@/content/help';
 import { STILL } from '@/lib/still';
 export const metadata: Metadata = {
-  title: 'Common questions',
-  description: 'Answers about orders, downloads, payments, refunds and files at The Digital Muse.',
+  title: 'Questions About Orders, Files and Refunds',
+  description:
+    'How buying works at The Digital Muse: paying on Selar, getting your download, opening files in Word, Excel or Google, and asking for a refund.',
   alternates: { canonical: '/faq/' },
 };
 export default () => (

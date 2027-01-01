@@ -6,19 +6,20 @@ import { Save } from '@/components/buy';
 import { Icon } from '@/components/icons';
 import { Enrol } from '@/components/lesson';
 import { Newsletter } from '@/components/newsletter';
-import { Crumbs, JsonLd } from '@/components/seo';
+import { Crumbs, JsonLd, ORG } from '@/components/seo';
 import { getUser } from '@/lib/auth';
 import { env } from '@/lib/env';
 import { sharePicture } from '@/lib/share';
 import { canLearn, course, modules, progress } from '@/lib/learning';
 import { isSaved } from '@/lib/viewer';
+import { docTitle } from '@/lib/seo';
 import { STILL } from '@/lib/still';
 type P = { params: Promise<{ course: string }> };
 const get = async (p: P) => (await course((await p.params).course)) ?? notFound();
 export async function generateMetadata(p: P): Promise<Metadata> {
   const c = await get(p);
   return {
-    title: c.title,
+    title: docTitle(`${c.title}${c.productId ? '' : ' (free course)'}`),
     description: c.summary,
     alternates: { canonical: `/learn/${c.slug}/` },
     openGraph: {
@@ -50,7 +51,8 @@ export default async function CoursePage(p: P) {
           name: c.title,
           description: c.summary,
           url: `${env.siteUrl}/learn/${c.slug}/`,
-          provider: { '@type': 'Organization', name: 'The Digital Muse', url: env.siteUrl },
+          inLanguage: 'en',
+          provider: { '@type': 'Organization', '@id': ORG, name: 'The Digital Muse', url: `${env.siteUrl}/` },
         }}
       />
       <header className="stage-2">

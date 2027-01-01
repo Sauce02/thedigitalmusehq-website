@@ -3,9 +3,9 @@ import Link from 'next/link';
 import { PageHead } from '@/components/seo';
 import { settings } from '@/lib/settings';
 export const metadata: Metadata = {
-  title: 'About',
+  title: { absolute: 'About The Digital Muse: Who We Are and How We Work' },
   description:
-    'The Digital Muse makes useful knowledge, tools and templates for people building careers and income in the digital economy.',
+    'The Digital Muse makes practical guides, templates and tools for work, freelancing and everyday AI. Read how we check facts and what we will not promise.',
   alternates: { canonical: '/about/' },
 };
 const HOW = [
