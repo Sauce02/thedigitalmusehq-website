@@ -1,0 +1,139 @@
+{
+  "name": "Freelance Client Kit",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 5,
+  "buyLabel": "Buy the kit",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "The messages and documents a freelancer sends a client, from the first reply to the final invoice: 18 editable templates in six stages, each one shown filled in.",
+  "overview": [
+    "New clients bring the same questions every time: what to charge, what to send, what to say when the invoice is late. This kit answers them in order, so you open the folder for the stage you are in and send the next thing.",
+    "Every template comes with a finished version. They follow one invented freelancer and one client, with the same names, dates and prices from the first call to the handover."
+  ],
+  "benefits": [
+    "Reply to an enquiry the same day, even when the answer is no",
+    "Work out your lowest hourly rate, then price the job",
+    "Send a one-page proposal that says what is not included",
+    "Agree the scope, deposit and payment days in writing",
+    "Start with a welcome pack, an intake form and safe access",
+    "Charge for extra work without an argument",
+    "Follow up a late invoice on a fixed timetable",
+    "Finish with a handover, a testimonial and an introduction"
+  ],
+  "forWho": [
+    "Virtual assistants, designers, writers and other freelancers with their first few clients",
+    "Freelancers who have been paid late or asked for unpaid extras",
+    "People who work with clients in other countries"
+  ],
+  "notFor": [
+    "Anyone who needs legal advice. The agreement is a general template, and a local lawyer should check your version.",
+    "Work for private consumers, who have extra rights, or employed staff."
+  ],
+  "included": [
+    {
+      "title": "18 editable templates",
+      "detail": "Sixteen Word documents and two Excel files in six folders: Win, Agree, Start, Deliver, Get paid and Finish."
+    },
+    {
+      "title": "Price calculator and invoice (Excel)",
+      "detail": "One finds your lowest rate and prices a job. The other adds up the lines, takes off the deposit and works out the due date."
+    },
+    {
+      "title": "Plain-English service agreement",
+      "detail": "Two pages and a scope sheet, with notes on the blanks worth thinking about."
+    },
+    {
+      "title": "Filled example (PDF, 21 pages)",
+      "detail": "All 18 templates completed for an invented freelancer and client."
+    },
+    {
+      "title": "Guide (11 pages, PDF)",
+      "detail": "What to send at each stage, links on late-payment rules for the UK, EU and three US states, and five AI prompts for adapting the messages."
+    },
+    {
+      "title": "Difficult-client message bank",
+      "detail": "Sixteen short replies for discounts, extra work, late feedback, mistakes and ending the work."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the guide and filled example (PDF), 17 Word files and two Excel files.",
+    "pages": 11,
+    "files": 19,
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 24,
+    "ngn": 33500
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/client-kit-cover-900.webp",
+    "small": "/images/products/client-kit-cover-480.webp",
+    "alt": "Cover of the Freelance Client Kit: six small fans of pages, each taller than the last, on navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/client-kit-guide.webp",
+      "alt": "Guide page listing the six folders and when to use each one",
+      "caption": "Guide: what is in the kit"
+    },
+    {
+      "src": "/images/previews/client-kit-proposal.webp",
+      "alt": "One-page proposal filled in for an invented design studio",
+      "caption": "Filled example: one-page proposal"
+    },
+    {
+      "src": "/images/previews/client-kit-price.webp",
+      "alt": "Price calculator with an hourly rate, a job price and a deposit worked out",
+      "caption": "Filled example: price calculator"
+    },
+    {
+      "src": "/images/previews/client-kit-agreement.webp",
+      "alt": "First page of the service agreement template with lavender blanks",
+      "caption": "Template: service agreement"
+    },
+    {
+      "src": "/images/previews/client-kit-late.webp",
+      "alt": "Late-payment messages for two days before, one day, one week and two weeks late",
+      "caption": "Filled example: late-payment messages"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the kit?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "What do I need to open the files?",
+      "a": "A PDF reader, a word processor that opens Word files and a spreadsheet program that opens Excel files. You can also upload the files to Google Drive and open them there, and check the spacing afterwards."
+    },
+    {
+      "q": "Is the agreement legally checked?",
+      "a": "No lawyer has reviewed it. It is a general template in plain English, and law differs by country and state. Ask a local lawyer to check your version before you rely on it."
+    },
+    {
+      "q": "Is it only for virtual assistants?",
+      "a": "No. The example follows a virtual assistant, but the templates suit most freelancers who work for businesses."
+    },
+    {
+      "q": "How is it different from the AI Work Kit?",
+      "a": "The AI Work Kit helps you do the client’s work. This kit covers everything around it: the price, the agreement, the invoice and the goodbye."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Freelance Client Kit: 18 Templates from Enquiry to Invoice",
+    "description": "Proposal, agreement, welcome pack, invoice and late-payment messages for freelancers. 18 editable templates in six stages, all shown filled in."
+  }
+}
