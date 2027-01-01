@@ -1,0 +1,125 @@
+{
+  "name": "Freelance Profit Tracker",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 6,
+  "buyLabel": "Buy the tracker",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "See what you really kept this month, after fees, costs and tax savings, and which client pays you best for an hour of work. One Excel file for up to eight currencies.",
+  "overview": [
+    "Money arrives in different currencies, a platform takes its share, and the number in your bank tells you very little. This tracker turns ten minutes a week into one clear answer: how much of it was yours.",
+    "The client page is the one that changes decisions. In the filled example, the client who brings in the most money pays the least for each hour."
+  ],
+  "benefits": [
+    "See profit, tax savings and what you kept for each month",
+    "Compare clients and products by profit per hour",
+    "Use up to eight currencies, with an exact rate for any payment",
+    "See what platform fees cost you over a year",
+    "Find missing receipts before your accountant does",
+    "Work out the price to ask for from the amount you want to keep",
+    "Catch wrong lines with a page of automatic checks"
+  ],
+  "forWho": [
+    "Freelancers paid by several clients or through a platform",
+    "People who earn in one currency and spend in another",
+    "Small sellers of digital products who want simple numbers"
+  ],
+  "notFor": [
+    "Businesses that charge sales tax or VAT, hold stock or need to track unpaid invoices.",
+    "Anyone who wants their tax bill worked out. It saves the share you choose, and is not tax advice."
+  ],
+  "included": [
+    {
+      "title": "Freelance Profit Tracker (Excel)",
+      "detail": "Eight tabs: Start, Income, Costs, Month, Clients, Year page, Price check and Checks. Formulas are locked without a password."
+    },
+    {
+      "title": "Filled example (Excel)",
+      "detail": "Six months of an invented freelancer’s books in three currencies, so you can see every page working."
+    },
+    {
+      "title": "Guide (7 pages, PDF)",
+      "detail": "A ten-minute setup, a ten-minute weekly routine, how to read the example and how the formulas were tested."
+    },
+    {
+      "title": "AI prompt for bank exports",
+      "detail": "Sorts a bank list into your cost groups, with the checks to make before you paste."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the tracker and a filled example (Excel), and the guide (PDF).",
+    "pages": 7,
+    "files": 2,
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 12,
+    "ngn": 16800
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/profit-tracker-cover-900.webp",
+    "small": "/images/products/profit-tracker-cover-480.webp",
+    "alt": "Cover of the Freelance Profit Tracker: a ring of pages with just over half in navy, on sage",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/profit-tracker-month.webp",
+      "alt": "Month tab with a table of twelve months and a bar chart of what was kept",
+      "caption": "Filled example: month by month"
+    },
+    {
+      "src": "/images/previews/profit-tracker-clients.webp",
+      "alt": "Clients tab comparing four clients by profit, hours and profit per hour",
+      "caption": "Filled example: who you really earn from"
+    },
+    {
+      "src": "/images/previews/profit-tracker-year.webp",
+      "alt": "Year page with cost groups and the amount without a receipt",
+      "caption": "Filled example: year page for an accountant"
+    },
+    {
+      "src": "/images/previews/profit-tracker-guide.webp",
+      "alt": "Guide page explaining why the biggest client is the worst paid hour",
+      "caption": "Guide: read the filled example"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive the tracker?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "It uses ordinary formulas that Google Sheets also has, and you can upload the file to Google Drive and open it there. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "How much can it hold?",
+      "a": "500 income lines, 500 cost lines, 20 clients and eight currencies for one year. Start a fresh copy each year."
+    },
+    {
+      "q": "Does it connect to my bank?",
+      "a": "No. You type or paste the lines yourself, and nothing leaves your computer."
+    },
+    {
+      "q": "Will it work out my tax?",
+      "a": "No. You choose a share of profit to save, and it shows how much to move each month. Ask your tax office or an accountant for the right share."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Freelance Profit Tracker: Excel Sheet for Several Currencies",
+    "description": "See what you kept each month after fees, costs and tax savings, and compare clients by profit per hour. Excel tracker with a filled example."
+  }
+}
