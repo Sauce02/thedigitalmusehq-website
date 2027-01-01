@@ -65,7 +65,58 @@
       "src": "/videos/ai-skills-walk-through.mp4",
       "poster": "/images/previews/ai-skills-video.webp",
       "length": "1 min 43 s",
-      "size": "3.2 MB"
+      "size": "3.2 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "AI Work Skills Pack",
+          "text": "What is inside, how to install a skill, and what the tests found."
+        },
+        {
+          "title": "What a skill is",
+          "text": "A short instruction file. Your assistant reads it when the job comes up."
+        },
+        {
+          "title": "Find your folder",
+          "text": "Claude, Gemini and ChatGPT take different files. This table tells you which."
+        },
+        {
+          "title": "Install in Claude",
+          "text": "Turn on code execution, then upload one ZIP. Do not unzip it."
+        },
+        {
+          "title": "Install in Gemini",
+          "text": "Upload the inner folder, the one that holds SKILL.md."
+        },
+        {
+          "title": "No skills on your plan?",
+          "text": "Copy one section from the plain prompts into a new chat."
+        },
+        {
+          "title": "Ask in plain words",
+          "text": "Each skill has a job, a sentence to start it, and the facts it needs."
+        },
+        {
+          "title": "See one at work",
+          "text": "We asked it to sort four messages. Urgent work comes first, and adverts last."
+        },
+        {
+          "title": "See the test results",
+          "text": "97 of 100 cases passed first time. We fixed three faults and ran those skills again."
+        },
+        {
+          "title": "Know the limits",
+          "text": "We marked our own work, on one Claude model. Other assistants are not tested."
+        },
+        {
+          "title": "Always check",
+          "text": "Read this card before you press send."
+        },
+        {
+          "title": "Start with one skill",
+          "text": "Inbox triage is a good first choice. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     }
   },
   "price": {

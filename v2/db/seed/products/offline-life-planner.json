@@ -197,7 +197,8 @@
     }
   ],
   "seo": {
-    "title": "Offline Life Planner: Private Planner App in One File, No Subscription",
-    "description": "A daily, weekly and monthly planner with habits and review that opens in your browser. One file, no account, no subscription, works offline."
+    "title": "Offline Digital Planner: Daily, Weekly and Monthly, No Account",
+    "what": "Offline digital planner for your computer, with habits and a weekly review",
+    "description": "Offline digital planner in one HTML file: today, week, month, habits and weekly review. It opens in your browser, with no account and no subscription."
   }
 }

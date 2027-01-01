@@ -62,7 +62,62 @@
       "src": "/videos/uneven-budget-walk-through.mp4",
       "poster": "/images/previews/uneven-budget-video.webp",
       "length": "1 min 57 s",
-      "size": "3.3 MB"
+      "size": "3.3 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Uneven Income Budget",
+          "text": "A walk-through in about two minutes, using the filled example."
+        },
+        {
+          "title": "Start with your year",
+          "text": "Fill in the lavender cells: first day, currency and the share to save for tax."
+        },
+        {
+          "title": "Add your last months",
+          "text": "Type six to twelve months of past income. Include the bad ones."
+        },
+        {
+          "title": "Your steady pay",
+          "text": "The budget suggests your average month after tax, less 10%. Here it is 1,391."
+        },
+        {
+          "title": "Does the plan fit?",
+          "text": "This line should not be red. Here, 37 is left after bills, spending and debt."
+        },
+        {
+          "title": "List your bills",
+          "text": "Give each one a due day. Choose now what you would cut if money is short."
+        },
+        {
+          "title": "Record income",
+          "text": "One line each time money arrives, in any currency you listed on Start."
+        },
+        {
+          "title": "Look at one month",
+          "text": "April brought in only 190. Steady pay of 1,391 still went out."
+        },
+        {
+          "title": "Bills in date order",
+          "text": "The same page shows what is due, and what is still to pay."
+        },
+        {
+          "title": "Test a bad run",
+          "text": "After three very low months, this account would be 890 short. Now you know before it happens."
+        },
+        {
+          "title": "Plan the low month",
+          "text": "See your bare minimum and how much each cut frees up."
+        },
+        {
+          "title": "Check before you trust it",
+          "text": "If this page does not say 0, it tells you which line to fix."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open Uneven-Income-Budget.xlsx and fill in step 1. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     }
   },
   "price": {
