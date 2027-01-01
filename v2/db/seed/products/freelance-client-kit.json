@@ -70,7 +70,66 @@
       "src": "/videos/client-kit-walk-through.mp4",
       "poster": "/images/previews/client-kit-video.webp",
       "length": "1 min 55 s",
-      "size": "3.7 MB"
+      "size": "3.7 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Freelance Client Kit",
+          "text": "One job from first reply to final goodbye, using the filled example."
+        },
+        {
+          "title": "Six folders, in order",
+          "text": "Win, Agree, Start, Deliver, Get paid, Finish. Open the one for the stage you are in."
+        },
+        {
+          "title": "Reply the same day",
+          "text": "Pick one of six messages and change the lavender words."
+        },
+        {
+          "title": "Work out your price",
+          "text": "The calculator finds your lowest hourly rate, then prices the job."
+        },
+        {
+          "title": "Send one page",
+          "text": "The proposal repeats what the client told you, and says what is not included."
+        },
+        {
+          "title": "Agree the terms",
+          "text": "A plain-English agreement. Ask a local lawyer to check your version first."
+        },
+        {
+          "title": "Fix the scope",
+          "text": "If it is not on this page, it is extra work."
+        },
+        {
+          "title": "Start well",
+          "text": "The welcome pack tells the client what happens in the first week."
+        },
+        {
+          "title": "Update every week",
+          "text": "Four short parts. It takes ten minutes to write and one to read."
+        },
+        {
+          "title": "Price the extras",
+          "text": "Agree a change request before you start the extra work."
+        },
+        {
+          "title": "Send the invoice",
+          "text": "It adds the lines, takes off the deposit and works out the due date."
+        },
+        {
+          "title": "If it is late",
+          "text": "Three messages and a call, in order. Start friendly."
+        },
+        {
+          "title": "Finish properly",
+          "text": "Hand everything over, then ask for a testimonial."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open folder 1_Win and fill in the price calculator. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     }
   },
   "price": {

@@ -61,7 +61,54 @@
       "src": "/videos/profit-tracker-walk-through.mp4",
       "poster": "/images/previews/profit-tracker-video.webp",
       "length": "1 min 33 s",
-      "size": "3.1 MB"
+      "size": "3.1 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Freelance Profit Tracker",
+          "text": "A walk-through in about two minutes, using the filled example."
+        },
+        {
+          "title": "Set your year",
+          "text": "Fill in the lavender cells: first day, your currency and the share to save for tax."
+        },
+        {
+          "title": "Add clients and rates",
+          "text": "Name each client once. Add the currencies you are paid in."
+        },
+        {
+          "title": "Record income",
+          "text": "Type the full amount before fees, and the fee beside it."
+        },
+        {
+          "title": "Record costs",
+          "text": "One line for each thing you buy. Choose a client only if it was for them."
+        },
+        {
+          "title": "See what you kept",
+          "text": "In March, 990.96 came in and 663.25 was left after fees, costs and tax savings."
+        },
+        {
+          "title": "Compare your clients",
+          "text": "Oakline brings in the most money and pays the least for each hour."
+        },
+        {
+          "title": "Help your accountant",
+          "text": "Totals by cost group, and the amount without a receipt."
+        },
+        {
+          "title": "Set a better price",
+          "text": "Type what you want to keep. It works backwards to the price."
+        },
+        {
+          "title": "Check for mistakes",
+          "text": "Every count should be 0. If not, it tells you what to fix."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open Freelance-Profit-Tracker.xlsx and fill in step 1. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     }
   },
   "price": {

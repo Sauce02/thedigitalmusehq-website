@@ -1,0 +1,222 @@
+{
+  "name": "Automation Blueprints",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 14,
+  "buyLabel": "Buy the workflows",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Nine n8n workflow templates for a small service business: enquiries, follow-ups, late invoices, welcome emails, feedback, website checks and backups.",
+  "overview": [
+    "Big packs give you hundreds of workflow files and no idea which ones work. This is nine, made to work together around one set of tables. You import them, fill in one form, and try everything with practice rows that carry your own email address.",
+    "Nothing goes to a client about money until you press Send them. When something stops, an alarm tells you which step and why, and the guide lists the words n8n shows, the cause and the repair."
+  ],
+  "benefits": [
+    "Answer each enquiry at once, and never lose one when your mailbox is down",
+    "Start the day with one list of people to write to",
+    "Chase late invoices politely, after you approve the list",
+    "Welcome a new client with one form",
+    "Ask for feedback once, with permission to quote",
+    "Hear about a broken web page before your clients do",
+    "Find out what went wrong without reading code"
+  ],
+  "forWho": [
+    "Freelancers and small studios who already use n8n, or want to start",
+    "People who sell a service and do their office work alone",
+    "Virtual assistants who set up systems for clients in the client’s own n8n"
+  ],
+  "notFor": [
+    "People who do not want to run n8n. It costs from €20 a month in the cloud, or needs your own server.",
+    "Shops with many orders. These workflows are for enquiries, projects and invoices.",
+    "Microsoft 365 mailboxes. Microsoft is switching off the sign-in that these workflows use."
+  ],
+  "included": [
+    {
+      "title": "Nine workflows (JSON files)",
+      "detail": "Set-up, enquiry desk, morning list, late invoices, new client, feedback, website watcher, weekly backup and alarm. Each has its own instructions inside."
+    },
+    {
+      "title": "Seven ready tables",
+      "detail": "The set-up makes them in your n8n, with practice rows that you can remove again."
+    },
+    {
+      "title": "Guide (12 pages, PDF)",
+      "detail": "Set-up with the words on the screen, how to change texts and times, what it costs to run, and how to bring a table back from a backup."
+    },
+    {
+      "title": "What breaks, and how to mend it",
+      "detail": "Twelve faults with the message, the cause and the repair. We caused them on purpose to write this."
+    },
+    {
+      "title": "Every email, word for word (12 pages, PDF)",
+      "detail": "Read what your clients will read before you switch anything on."
+    },
+    {
+      "title": "Walk-through video (2 min 6 s)",
+      "detail": "The whole set with practice data, with written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: nine n8n workflow files (JSON), two PDF documents and a walk-through video (MP4).",
+    "pages": 24,
+    "files": 9,
+    "video": {
+      "src": "/videos/automation-blueprints-walk-through.mp4",
+      "poster": "/images/previews/automation-blueprints-video.webp",
+      "length": "2 min 6 s",
+      "size": "2.2 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Automation Blueprints",
+          "text": "Nine workflows for a small service business, in n8n. Shown with practice data."
+        },
+        {
+          "title": "Fill in one form",
+          "text": "The set-up makes your tables, saves your settings and adds practice rows with your own email address."
+        },
+        {
+          "title": "Your tables",
+          "text": "Everything is kept in your own n8n. No Google project and no API key."
+        },
+        {
+          "title": "Put the enquiry form on your website",
+          "text": "The visitor gets an answer, and you get a message."
+        },
+        {
+          "title": "1 Enquiry desk",
+          "text": "It saves first and sends second, so a broken mailbox never loses an enquiry."
+        },
+        {
+          "title": "2 Morning list",
+          "text": "At eight o’clock: who to write to today. On a day with nothing to do, no email."
+        },
+        {
+          "title": "3 Late invoices",
+          "text": "You get the list first. Your clients get a reminder only after you press Send them."
+        },
+        {
+          "title": "It looks twice",
+          "text": "After your yes it reads the table again. Who paid in the meantime is skipped."
+        },
+        {
+          "title": "4 New client",
+          "text": "One form, and the client has a welcome with the next steps."
+        },
+        {
+          "title": "5 Feedback",
+          "text": "A week after the end, once. The client chooses whether you may quote them."
+        },
+        {
+          "title": "6 Website watcher",
+          "text": "One email when a page stops working, and one when it is back."
+        },
+        {
+          "title": "7 Weekly backup",
+          "text": "Every Monday your tables arrive as files that open in Excel."
+        },
+        {
+          "title": "8 Alarm",
+          "text": "When a workflow stops, you hear which step and why. The guide explains the words."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the guide, connect your mailbox, and import workflow 0. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 19,
+    "ngn": 26600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/automation-blueprints-cover-900.webp",
+    "small": "/images/products/automation-blueprints-cover-480.webp",
+    "alt": "Cover of Automation Blueprints: paper leaves folded into a wave on gold, with one in navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/automation-blueprints-late-invoices.webp",
+      "alt": "The late invoices workflow in n8n: schedule, settings, invoices, a question to the owner, then the reminders",
+      "caption": "Late invoices: it asks you first"
+    },
+    {
+      "src": "/images/previews/automation-blueprints-ask-first.webp",
+      "alt": "Email with two reminders listed and the buttons Not today and Send them",
+      "caption": "The question you get"
+    },
+    {
+      "src": "/images/previews/automation-blueprints-enquiry-desk.webp",
+      "alt": "The enquiry desk workflow in n8n: form, settings, earlier enquiries, save, write and send",
+      "caption": "Enquiry desk: it saves before it sends"
+    },
+    {
+      "src": "/images/previews/automation-blueprints-enquiry-form.webp",
+      "alt": "Enquiry form with name, email, subject and message",
+      "caption": "The form on your website"
+    },
+    {
+      "src": "/images/previews/automation-blueprints-what-breaks.webp",
+      "alt": "Guide page with a table of error messages, causes and repairs",
+      "caption": "What breaks, and how to mend it"
+    },
+    {
+      "src": "/images/previews/automation-blueprints-emails.webp",
+      "alt": "Page with the texts of three payment emails",
+      "caption": "Every email, word for word"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "What do I need?",
+      "a": "n8n (in the cloud or on your own server) and a mailbox that lets other programs send email, such as Gmail with an app password or a mailbox on your own domain. You do not need a Google Cloud project or an API key."
+    },
+    {
+      "q": "What does n8n cost?",
+      "a": "On 1 January 2027 the Starter plan was €20 a month, paid by the year, with 2,500 runs a month. The Community Edition is free on your own server. With all nine switched on, the timed workflows use about 800 runs a month."
+    },
+    {
+      "q": "Do I need to write code?",
+      "a": "No. You fill in a form and edit sentences. Some steps contain code, which is already written and has comments, so you can change it if you want to."
+    },
+    {
+      "q": "Can it send something to my clients by mistake?",
+      "a": "The practice rows use your own address. Payment reminders go out only after you press a button in an email. The enquiry reply, the welcome and the feedback question go out on their own, and you can read each one first."
+    },
+    {
+      "q": "Did you test it?",
+      "a": "Yes, in n8n 2.50.24 with a test mailbox: 49 checks, all passed. We have not tested n8n Cloud, Gmail itself or other versions of n8n."
+    },
+    {
+      "q": "May I set it up for my clients?",
+      "a": "Yes, as part of your paid work, in the client’s own n8n. You may not sell or share the files themselves. Please read n8n’s licence too."
+    },
+    {
+      "q": "Does it work with Make or Zapier?",
+      "a": "No. The files are for n8n only."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "n8n Workflow Templates for Freelancers and Small Business",
+    "what": "n8n workflow templates for a service business",
+    "description": "Nine n8n workflow templates (JSON): enquiry form, follow-up list, late invoice reminders, client welcome, feedback, backup and error alarm, with a guide."
+  }
+}

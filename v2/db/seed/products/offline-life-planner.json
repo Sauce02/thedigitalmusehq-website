@@ -1,0 +1,204 @@
+{
+  "name": "Offline Life Planner",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 13,
+  "buyLabel": "Buy the planner",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A planner that is one file. Open it in your browser: today, week, month, habits and a weekly review, with no account, no monthly fee and no internet.",
+  "overview": [
+    "Planner apps want an account, a subscription and your whole life on their computer. This one is a file. You double-click it, and it opens in the browser you already have. It works on a plane, and we never see a word you write.",
+    "Type “Call the dentist tomorrow 10:00” and it finds the day and the time. Old tasks wait politely under From earlier. Habits are counted by week, so one missed day does not wipe out anything."
+  ],
+  "benefits": [
+    "Plan a day around three things that matter",
+    "See when a week holds more hours than you have",
+    "Move tasks between days by dragging them",
+    "Keep ideas without a date out of the way",
+    "Count small habits without streaks to lose",
+    "Look back once a week in ten minutes",
+    "Keep your plans on your own computer"
+  ],
+  "forWho": [
+    "People who plan on a computer and want it private",
+    "Anyone tired of paying each month for a to-do list",
+    "People who like paper planners, and forget where they left them"
+  ],
+  "notFor": [
+    "People who plan on a phone. Most phones do not keep the plans of a file like this. You can copy your dates to your phone calendar.",
+    "Teams, and anyone who needs the same planner on two devices at once."
+  ],
+  "included": [
+    {
+      "title": "The planner (one HTML file)",
+      "detail": "Today, Week, Month, Some day, Habits, Review and Search, in light and dark colours."
+    },
+    {
+      "title": "An example week inside",
+      "detail": "Look at it first, and remove it with one click."
+    },
+    {
+      "title": "Backup and export",
+      "detail": "Save and open a backup, all tasks as a table for Excel (CSV), and your dates for a calendar app (ICS)."
+    },
+    {
+      "title": "Guide (7 pages, PDF)",
+      "detail": "First steps, a five-minute morning, a ten-minute Sunday, and how not to lose your plans."
+    },
+    {
+      "title": "Walk-through video (1 min 52 s)",
+      "detail": "Every screen, with written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the planner (HTML, 0.2 MB), a PDF guide, a walk-through video (MP4) and font licences.",
+    "pages": 7,
+    "files": 1,
+    "video": {
+      "src": "/videos/life-planner-walk-through.mp4",
+      "poster": "/images/previews/life-planner-video.webp",
+      "length": "1 min 52 s",
+      "size": "2.2 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Offline Life Planner",
+          "text": "One file in your browser. Shown with the example that comes with it."
+        },
+        {
+          "title": "Open the file",
+          "text": "Double-click it. There is no account and nothing to install."
+        },
+        {
+          "title": "See a whole day",
+          "text": "Your top three, everything else, habits and a note."
+        },
+        {
+          "title": "Type it the way you say it",
+          "text": "The line under the box shows what the planner understood: day, time, length and area."
+        },
+        {
+          "title": "Tick it off",
+          "text": "Done things stay on the day you did them. Undo is always there."
+        },
+        {
+          "title": "Deal with yesterday",
+          "text": "Old tasks wait under From earlier, on gold. Today, some day, or delete."
+        },
+        {
+          "title": "Balance the week",
+          "text": "Drag tasks between days. Each day shows its hours."
+        },
+        {
+          "title": "Look at the month",
+          "text": "Click a day to open it."
+        },
+        {
+          "title": "Keep ideas out of the way",
+          "text": "Everything without a date waits under Some day."
+        },
+        {
+          "title": "Change anything",
+          "text": "Day, time, area, repeats and a note."
+        },
+        {
+          "title": "Count small habits",
+          "text": "By the week, without streaks. A missed day is only a missed day."
+        },
+        {
+          "title": "Review in ten minutes",
+          "text": "Three questions, next to what you finished."
+        },
+        {
+          "title": "Save a backup each week",
+          "text": "Your plans live only on your computer. This button is how you keep them."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the planner, and choose Show an example. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 15,
+    "ngn": 21000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/life-planner-cover-900.webp",
+    "small": "/images/products/life-planner-cover-480.webp",
+    "alt": "Cover of the Offline Life Planner: a month of small paper fans on sage, with today in navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/life-planner-today.webp",
+      "alt": "Today screen with a top three, and the week side by side",
+      "caption": "Today, and the week"
+    },
+    {
+      "src": "/images/previews/life-planner-type.webp",
+      "alt": "Typing a task with a day and time, and the month calendar",
+      "caption": "Type it the way you say it, and the month"
+    },
+    {
+      "src": "/images/previews/life-planner-review.webp",
+      "alt": "Weekly review with three questions, and a habit table",
+      "caption": "Weekly review, and habits"
+    },
+    {
+      "src": "/images/previews/life-planner-edit.webp",
+      "alt": "Window to change a task, and the Some day list",
+      "caption": "Change a task, and Some day"
+    },
+    {
+      "src": "/images/previews/life-planner-dark.webp",
+      "alt": "Today in dark colours, and the backup screen",
+      "caption": "Dark colours, and backup"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Where are my plans kept?",
+      "a": "In your browser, on your computer. They are not sent anywhere, so nobody can restore them for you. Save a backup once a week. The planner reminds you."
+    },
+    {
+      "q": "Which browsers does it work in?",
+      "a": "We tested it in Chromium, the browser inside Chrome and Edge. It is written for Firefox and Safari as well, but we have not tested it there."
+    },
+    {
+      "q": "Does it work on a phone?",
+      "a": "The screens fit a phone, but most phones do not keep the plans of a file you open from storage. We recommend it for computers only."
+    },
+    {
+      "q": "Does it remind me?",
+      "a": "No. It has no sounds or messages. You can copy your dates to your phone calendar, which can."
+    },
+    {
+      "q": "Will it stop working when I stop paying?",
+      "a": "There is nothing to keep paying. The file is yours, and it does not check with us."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Offline Digital Planner: Daily, Weekly and Monthly, No Account",
+    "what": "Offline digital planner for your computer, with habits and a weekly review",
+    "description": "Offline digital planner in one HTML file: today, week, month, habits and weekly review. It opens in your browser, with no account and no subscription."
+  }
+}

@@ -72,7 +72,62 @@
       "src": "/videos/job-search-walk-through.mp4",
       "poster": "/images/previews/job-search-video.webp",
       "length": "1 min 39 s",
-      "size": "3.8 MB"
+      "size": "3.8 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Job Search System",
+          "text": "One month of searching in two minutes, using the filled example."
+        },
+        {
+          "title": "Six folders, in order",
+          "text": "CV, tailor, track, follow up, interview, offer. Start with the one you need now."
+        },
+        {
+          "title": "Set up your search",
+          "text": "First day, weekly aim, your CV versions and where you look for jobs."
+        },
+        {
+          "title": "Check that it is safe",
+          "text": "Two minutes before every application."
+        },
+        {
+          "title": "Match the advert",
+          "text": "Write where you have done each thing: Work, Project or Not yet."
+        },
+        {
+          "title": "Write a short letter",
+          "text": "Collect four facts, and the letter almost writes itself."
+        },
+        {
+          "title": "See what is due",
+          "text": "Open Today and do what it shows, oldest first."
+        },
+        {
+          "title": "Follow up politely",
+          "text": "Eight messages. Send each one once."
+        },
+        {
+          "title": "Learn what works",
+          "text": "The second CV version brought more interviews. The page says how far to trust that."
+        },
+        {
+          "title": "Prepare five stories",
+          "text": "They answer most interview questions."
+        },
+        {
+          "title": "Compare offers",
+          "text": "Brandvold pays more in a year. Larkfield pays more for each hour."
+        },
+        {
+          "title": "Follow the 30-day plan",
+          "text": "About an hour a day, with rest days."
+        },
+        {
+          "title": "Your turn",
+          "text": "Choose one advert and match it today. Questions? support@thedigitalmusehq.com"
+        }
+      ]
     }
   },
   "price": {

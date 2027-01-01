@@ -1,0 +1,212 @@
+{
+  "name": "Host Operations Kit",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 10,
+  "buyLabel": "Buy the kit",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "The running side of a short-stay home: 20 guest messages, house rules, a welcome book, signs, a cleaning checklist, and one sheet for bookings, turnovers, stock, damage and profit.",
+  "overview": [
+    "Most host kits sell a pretty welcome book. Guests like those, and they still ask for the Wi-Fi. This kit puts the answer on the wall, the rules in the listing and the week on one page.",
+    "Type a booking once. The sheet warns you about a clash, writes the cleaning list for the next 14 days, and shows what each place earned for each night."
+  ],
+  "benefits": [
+    "Answer common guest questions before they are asked",
+    "Spot two bookings for the same night",
+    "Send your cleaner a clear list, with same-day turnovers marked",
+    "Know what to buy before you run out",
+    "Write down damage while you can still claim",
+    "Compare your places by profit for each night",
+    "Work out your lowest price before you agree to a discount"
+  ],
+  "forWho": [
+    "Hosts with one to three short-stay homes",
+    "Co-hosts who look after a place for somebody else",
+    "People who are preparing for their first guest"
+  ],
+  "notFor": [
+    "Hosts who need a booking calendar that connects to Airbnb or Booking.com. This is a set of files.",
+    "Anyone who needs legal or tax advice. Rules for short stays are local."
+  ],
+  "included": [
+    {
+      "title": "Twenty guest messages (Word)",
+      "detail": "From the first question to come again, in the order you need them."
+    },
+    {
+      "title": "Welcome book, house rules and four signs (Word)",
+      "detail": "Fill in the lavender words and print."
+    },
+    {
+      "title": "Cleaning checklist and damage note (Word)",
+      "detail": "One page each, for your cleaner and for the day something breaks."
+    },
+    {
+      "title": "Host operations sheet (Excel)",
+      "detail": "Nine tabs: Start, Bookings, Turnovers, Costs, Profit, Price check, Stock, Damage log and Checks. Formulas are locked without a password."
+    },
+    {
+      "title": "Filled example (Excel and PDF)",
+      "detail": "An invented host with two flats in Porto, every page filled in."
+    },
+    {
+      "title": "Guide (8 pages, PDF) and video (1 min 52 s)",
+      "detail": "The weekly routine, how to read your profit, questions to ask your city and three AI prompts. The video has written captions and no sound."
+    },
+    {
+      "title": "Bonus: review reply bank",
+      "detail": "Nine calm replies for good, unfair and silent reviews."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: seven Word files, two Excel files, two PDFs and a walk-through video (MP4).",
+    "pages": 8,
+    "files": 9,
+    "video": {
+      "src": "/videos/host-kit-walk-through.mp4",
+      "poster": "/images/previews/host-kit-video.webp",
+      "length": "1 min 52 s",
+      "size": "3.7 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Host Operations Kit",
+          "text": "Guests, cleaning, stock and money, using an invented host with two flats."
+        },
+        {
+          "title": "Set up your places",
+          "text": "Names, arrival times and your currency. Up to three places."
+        },
+        {
+          "title": "Add each booking",
+          "text": "Type what the guest pays and what the site keeps. The last column warns you about a clash."
+        },
+        {
+          "title": "Save your messages",
+          "text": "Twenty messages, from the first question to come again."
+        },
+        {
+          "title": "Agree on the rules",
+          "text": "Ten rules on one page. Put the same words in your listing."
+        },
+        {
+          "title": "Answer the Wi-Fi question",
+          "text": "The welcome book puts it in the first line."
+        },
+        {
+          "title": "Put it on the wall too",
+          "text": "Four signs to print: Wi-Fi, welcome, leaving and rubbish."
+        },
+        {
+          "title": "Send the cleaner a list",
+          "text": "Same-day turnovers are marked, with the hours you have."
+        },
+        {
+          "title": "Clean the same way each time",
+          "text": "One checklist, five photos."
+        },
+        {
+          "title": "Know what to buy",
+          "text": "Count the shelf. The sheet tells you how many to buy."
+        },
+        {
+          "title": "Write down damage at once",
+          "text": "Photos, cost and what the guest says, on the same day."
+        },
+        {
+          "title": "See what each place earns",
+          "text": "Harbour Flat makes 64.28 a night, and Garden Studio 37.11."
+        },
+        {
+          "title": "Find your lowest price",
+          "text": "Check it before you agree to a discount."
+        },
+        {
+          "title": "Your turn",
+          "text": "Type your next two months of bookings. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 12,
+    "ngn": 16800
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/host-kit-cover-900.webp",
+    "small": "/images/products/host-kit-cover-480.webp",
+    "alt": "Cover of the Host Operations Kit: five narrow houses with roofs made of pages, one in navy with a light on, on lavender",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/host-kit-turnovers.webp",
+      "alt": "Turnover list with a same-day clean marked in gold",
+      "caption": "Filled example: turnovers for your cleaner"
+    },
+    {
+      "src": "/images/previews/host-kit-profit.webp",
+      "alt": "Profit tab comparing two flats, with a month table and a bar chart",
+      "caption": "Filled example: profit for each place"
+    },
+    {
+      "src": "/images/previews/host-kit-welcome.webp",
+      "alt": "Welcome book with Wi-Fi, appliances, emergency contacts and five local places",
+      "caption": "Filled example: welcome book"
+    },
+    {
+      "src": "/images/previews/host-kit-messages.webp",
+      "alt": "First nine guest messages, from enquiry to late arrival",
+      "caption": "Filled example: guest messages"
+    },
+    {
+      "src": "/images/previews/host-kit-cleaning.webp",
+      "alt": "One-page cleaning checklist with tick boxes",
+      "caption": "Filled example: cleaning checklist"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Does it work with Airbnb, Booking.com and Vrbo?",
+      "a": "The messages and sheet suit any site, and you type the bookings yourself. The kit does not connect to booking sites, and The Digital Muse has no link with them."
+    },
+    {
+      "q": "How many places can I add?",
+      "a": "Three, with up to 300 bookings and 300 costs for one year in one currency."
+    },
+    {
+      "q": "Can I edit the welcome book?",
+      "a": "Yes. It is a Word file. You can also open it in Google Docs, and check the spacing afterwards."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "It uses ordinary formulas that Google Sheets also has. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "Has a host tested it?",
+      "a": "Not yet. We checked every formula against a separate program, but no working host has used the kit for a season."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Airbnb Cleaning Checklist and Host Templates Kit",
+    "what": "Airbnb cleaning checklist, welcome book, guest messages and a booking and profit spreadsheet",
+    "description": "Airbnb cleaning checklist, guest messages, house rules, welcome book and signs in Word, plus one Excel sheet for bookings, turnovers, stock and profit."
+  }
+}
