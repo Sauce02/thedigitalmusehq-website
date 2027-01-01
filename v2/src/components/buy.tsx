@@ -60,13 +60,16 @@ export function Buy({
         <Newsletter source={source} />
       </div>
     ) : (
-      <p className="note">
-        Not on sale yet. Questions about it? Write to{' '}
-        <a href={`mailto:${ask}?subject=${encodeURIComponent(name)}`} className="break-words">
-          {ask}
+      <div className="note grid justify-items-start gap-3">
+        <p>Not on sale yet. Write to us and we will tell you when it is.</p>
+        <a
+          href={`mailto:${ask}?subject=${encodeURIComponent(`Tell me when the ${name} is on sale`)}`}
+          className="btn btn-ghost btn-sm"
+        >
+          Ask to be told
         </a>
-        .
-      </p>
+        <p className="break-words text-muted">{ask}</p>
+      </div>
     );
   if (mode === 'abroad')
     return (

@@ -4,8 +4,9 @@ import { JournalView } from '@/components/journal-view';
 import type { Search } from '@/components/shop-view';
 import { articles } from '@/lib/journal';
 export const metadata: Metadata = {
-  title: 'The Muse Journal',
-  description: 'Checked, practical writing on remote work, careers, AI and building a business online.',
+  title: 'The Muse Journal: Work, Money and AI Guides',
+  description:
+    'Practical guides on remote jobs, CVs, freelance clients, uneven income and everyday AI. Articles that quote figures name their sources.',
   alternates: { canonical: '/journal/' },
 };
 /** Opens like the front page of a paper: a small masthead, then the lead story with its main points. */
@@ -19,7 +20,7 @@ export default async function Journal({ searchParams }: { searchParams: Search }
           The Muse <em>Journal</em>
         </h1>
         <p className="text-muted">
-          Practical writing on work, AI and building something of your own, with its sources.
+          Practical writing on work, AI and building something of your own, with sources for the figures.
         </p>
       </header>
       {lead && (

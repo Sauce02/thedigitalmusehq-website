@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { cookies } from 'next/headers';
 import { env } from '@/lib/env';
+import { measuring, settings } from '@/lib/settings';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -32,6 +33,7 @@ const ext = localFont({
 
 export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
+  const { ga4, google, bing } = (await settings()).analytics;
   return {
     metadataBase: new URL(env.siteUrl),
     title: { default: `${SITE.name}: ${SITE.tagline}`, template: `%s | ${SITE.name}` },
@@ -39,6 +41,9 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { siteName: SITE.name, type: 'website', locale: 'en_GB', images: ['/images/og-3.jpg'] },
     twitter: { card: 'summary_large_image' },
     icons: { icon: [{ url: '/icon.svg', type: 'image/svg+xml' }], apple: '/apple-touch-icon.png' },
+    verification: { google: google || undefined, other: bing ? { 'msvalidate.01': bing } : undefined },
+    // make-static.cjs reads this and adds the counting script, which asks before it sets anything.
+    other: (await measuring()) ? { 'muse-measure': ga4 } : undefined,
     robots:
       env.siteUrl.includes('thedigitalmusehq.com') && !env.siteUrl.includes('preview')
         ? undefined

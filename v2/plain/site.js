@@ -75,6 +75,8 @@
       const big = $('img', dlg);
       big.src = items[i].img.src;
       big.alt = items[i].img.alt;
+      big.width = items[i].img.getAttribute('width');
+      big.height = items[i].img.getAttribute('height');
       const count = document.createElement('span');
       count.className = 'text-muted';
       count.textContent = `(${i + 1} of ${items.length})`;

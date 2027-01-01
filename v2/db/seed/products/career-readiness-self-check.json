@@ -39,5 +39,10 @@
     "summary": "One Excel file. It also opens in Google Sheets.",
     "files": 1,
     "delivery": "No payment and no account."
+  },
+  "seo": {
+    "title": "Career Readiness Checklist: Free Self-Check for Excel",
+    "description": "Score yourself on twenty statements about skills, profile, proof of work and safety, and see what to fix first. Free Excel file, no email address needed.",
+    "what": "Free career readiness checklist for Excel"
   }
 }

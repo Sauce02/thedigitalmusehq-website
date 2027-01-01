@@ -11,7 +11,7 @@ const TOPICS = [
   ['Collaboration idea', 'Working together, guest content or affiliate questions.'],
 ];
 export const metadata: Metadata = {
-  title: 'Contact',
+  title: 'Contact Us',
   description:
     'Ask about an order, a product or working together. We reply by email, usually within two working days.',
   alternates: { canonical: '/contact/' },

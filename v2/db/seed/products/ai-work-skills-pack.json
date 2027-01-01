@@ -133,7 +133,8 @@
     }
   ],
   "seo": {
-    "title": "AI Work Skills Pack: 10 Tested Skills for Claude and Gemini",
-    "description": "Ten AI skills for office work, from inbox triage to payment reminders, with plain prompts and the full results of 100 test cases."
+    "title": "Claude Skills for Office Work: 10 Skills and Prompts",
+    "description": "Ten Claude skills for office work, with the results of 100 test cases on Claude. Plain prompts and Gemini files are included but were not tested.",
+    "what": "Ten Claude skills for office work, with matching prompts"
   }
 }

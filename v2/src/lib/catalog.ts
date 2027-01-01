@@ -21,14 +21,23 @@ export type Product = {
   notFor: string[];
   included: { title: string; detail: string }[];
   faqs: { q: string; a: string }[];
-  previews: { src: string; small?: string; alt: string; caption: string }[];
+  previews: { src: string; small?: string; alt: string; caption: string; width?: number; height?: number }[];
   format: {
+    /** What it is in the words people search with, shown above the short description: “Budget spreadsheet for irregular income (Excel)”. */
+    what?: string;
     summary?: string;
     pages?: number;
     files?: number;
     delivery?: string;
     /** A walk-through that exists as a file in public/, never a plan for one. */
-    video?: { src: string; poster: string; length: string; size: string };
+    video?: {
+      src: string;
+      poster: string;
+      length: string;
+      size: string;
+      /** The day it went online, YYYY-MM-DD. Search engines need it. */ uploaded?: string;
+      /** What the captions on screen say, in order. */ captions?: { title: string; text: string }[];
+    };
   };
   cover: { src?: string; small?: string; alt?: string; ground?: string; width?: number; height?: number };
   external: Links;
