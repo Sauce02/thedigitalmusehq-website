@@ -4,7 +4,7 @@ description: "Twelve steps for taking on a new freelance client, in order, with 
 category: "Freelancing"
 date: 2027-01-01
 featured: false
-relatedProducts: ["freelance-client-kit", "ai-work-kit-virtual-assistants"]
+relatedProducts: ["freelance-client-kit", "one-person-business-hq", "ai-work-kit-virtual-assistants"]
 keyPoints: ["Ask about the goal, the decision maker, the deadline and the budget before you give a price.", "Start work only after you have a signed agreement and, for new clients, a deposit.", "Send one welcome message that says what you need, when you reply and what happens next.", "Agree what 'finished' means before you begin, so the last invoice is not an argument."]
 ---
 

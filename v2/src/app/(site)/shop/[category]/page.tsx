@@ -35,9 +35,15 @@ export default async function Category(p: P) {
   const closed = new Set(
     (await products()).filter((x) => x.status !== 'live' || !Object.keys(x.prices).length).map((x) => x.slug),
   );
-  const guide = s?.guide.replace(/\]\(\/products\/([^/]+)\/\)/g, (m, slug) =>
-    closed.has(slug) ? `${m} (coming soon)` : m,
-  );
+  const named = [...(s?.guide.matchAll(/\]\(\/products\/([^/]+)\/\)/g) ?? [])].map((m) => m[1]),
+    none = named.length > 1 && named.every((x) => closed.has(x));
+  const guide =
+    s &&
+    (none
+      ? `${s.guide}\n\nThe products on this shelf are not on sale yet. Each page shows what is inside.`
+      : s.guide.replace(/\]\(\/products\/([^/]+)\/\)/g, (m, slug) =>
+          closed.has(slug) ? `${m} (coming soon)` : m,
+        ));
   return (
     <>
       <PageHead

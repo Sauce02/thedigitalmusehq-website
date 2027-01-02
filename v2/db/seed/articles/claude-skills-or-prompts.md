@@ -4,7 +4,7 @@ description: "A prompt is something you paste. A skill is a file your assistant 
 category: "AI tools"
 date: 2027-01-01
 featured: false
-relatedProducts: ["ai-work-skills-pack", "ai-work-kit-virtual-assistants"]
+relatedProducts: ["ai-work-skills-pack", "ai-work-kit-virtual-assistants", "stand-in"]
 keyPoints: ["Use a prompt for a job you do now and then, or when you change tools often.", "Use a skill for a job you repeat every week and want done the same way.", "A skill is a folder with one instruction file. You can write one without code.", "Test it on difficult examples before you trust it, and only install skills from people you trust."]
 ---
 
