@@ -81,5 +81,6 @@ When you miss one, don't learn the answer by heart. Write one sentence about the
 
 - [Microsoft Learn, Study guide for Exam AB-730](https://learn.microsoft.com/credentials/certifications/resources/study-guides/ab-730), read in December 2026.
 - [Microsoft Learn, Exam AB-730](https://learn.microsoft.com/en-us/credentials/certifications/exams/ab-730), read in January 2027.
+- [Microsoft Learn, Exam and assessment lab security policies](https://learn.microsoft.com/en-us/credentials/support/exam-and-assessment-lab-security-policies), read in January 2027.
 
 The plan is our suggestion. We have no link with Microsoft, and we can't promise that you will pass. We make a set of practice questions for this exam, and nothing in this article needs it.

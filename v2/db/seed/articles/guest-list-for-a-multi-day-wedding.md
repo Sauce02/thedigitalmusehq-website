@@ -65,7 +65,7 @@ Don't explain the number of chairs. One reason is enough.
 
 Ask this first, because the answer can change the order of the days. In many countries a traditional or symbolic ceremony doesn't make you legally married, and a religious one does only under certain conditions.
 
-In England and Wales, for example, a religious wedding must be in a registered building, and an authorised person or a registrar has to be there. A civil ceremony needs a registrar, two witnesses and an approved place, and it can't contain anything religious. Each country has its own rules, and papers from abroad can take months. Ask the registry office of the place where you marry.
+In England and Wales, for example, a religious wedding usually takes place in a registered religious building, with an authorised person or a registrar there. Anglican, Jewish and Quaker weddings have rules of their own. A civil ceremony needs a registrar, two witnesses and an approved place, and it can't contain anything religious. Each country has its own rules, and papers from abroad can take months. Ask the registry office of the place where you marry.
 
 ## A page for each day
 
@@ -77,7 +77,7 @@ In the last week you don't need the big list. You need one page for each day:
 - what is still to be paid, and who has the money
 - one person who decides when your phone is off
 
-Give the page to that person as well. It should be somebody who stays calm and isn't the mother of either of you.
+Give the page to that person as well. It should be somebody who stays calm and isn't a close relative.
 
 ## Start here
 
@@ -87,8 +87,9 @@ Give the page to that person as well. It should be somebody who stays calm and i
 4. Make the list with one line for each person.
 5. Book the place for the largest event.
 
-## Source
+## Sources
 
 - [GOV.UK, Marriages and civil partnerships in England and Wales: plan your ceremony](https://www.gov.uk/marriages-civil-partnerships/plan-your-ceremony), read in January 2027.
+- [Marriage Act 1949, section 26](https://www.legislation.gov.uk/ukpga/Geo6/12-13-14/76/section/26), read in January 2027.
 
 The names and numbers are invented, and the rest is our own advice. It is not legal advice. We make a planner for weddings with several events, and nothing in this article needs it. Any spreadsheet can hold this list.
