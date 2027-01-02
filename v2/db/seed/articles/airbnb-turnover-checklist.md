@@ -81,4 +81,4 @@ Then write down the time. After ten turnovers you know how long the home really 
 - [Airbnb Help Center, rules for home hosts](https://www.airbnb.com/help/article/2895) and [Ground rules for home guests](https://www.airbnb.com/help/article/2894), read in January 2027.
 - [Centers for Disease Control and Prevention, When and How to Clean and Disinfect Your Home](https://www.cdc.gov/hygiene/about/when-and-how-to-clean-and-disinfect-your-home.html), last reviewed on 31 January 2025.
 
-The order, the table and the timetable are our suggestions. No host has timed them for us. We have no link with Airbnb. We sell a kit for hosts, and nothing in this article needs it.
+The order, the table and the timetable are our suggestions. No host has timed them for us. We have no link with Airbnb. We make a kit for hosts, and nothing in this article needs it.

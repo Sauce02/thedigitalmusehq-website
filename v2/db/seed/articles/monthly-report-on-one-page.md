@@ -84,4 +84,4 @@ If you work for clients, agree at the start what the report will show and when i
 
 - [Zendesk, Understanding ticket reply time](https://support.zendesk.com/hc/en-us/articles/4408821871642-Understanding-ticket-reply-time), read in December 2026.
 
-All numbers in this article are invented examples. The five parts are our own advice. We sell report workbooks and Excel training, and nothing in this article needs them.
+All numbers in this article are invented examples. The five parts are our own advice. We make report workbooks and Excel training, and nothing in this article needs them.

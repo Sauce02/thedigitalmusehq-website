@@ -48,7 +48,7 @@ In the US, self-employment tax alone is 15.3%, and income tax may come on top. I
 
 Price of the visit: $106.67 + $21 = $127.67, so about **$128**. That is close to $43 for each hour of cleaning. It sounds high next to $20, and it is the same money.
 
-For the car, your tax office may publish a rate per mile that covers fuel, repairs and wear. In the UK, the simplified rate for a self-employed person's car is 55p for the first 10,000 business miles, since 6 April 2026.
+For the car, your tax office may publish a rate per mile that covers fuel, repairs and wear. In the UK, the simplified rate for a self-employed person's car is 55p a mile for the first 10,000 business miles in the tax year 2026 to 2027, and 25p after that.
 
 ## Step 5: would it still work with a helper?
 
@@ -96,6 +96,6 @@ There is no need to apologise or to give a long list of reasons. The article on 
 
 - [O\*NET OnLine, National wages for maids and housekeeping cleaners](https://www.onetonline.org/link/localwages/37-2012.00), with 2025 data from the US Bureau of Labor Statistics.
 - [IRS, Self-employment tax](https://www.irs.gov/businesses/small-businesses-self-employed/self-employment-tax-social-security-and-medicare-taxes), read in January 2027.
-- [GOV.UK, Increasing mileage rates](https://www.gov.uk/government/publications/increase-to-approved-mileage-allowance-payments-amaps-and-self-employed-simplified-mileage-rates/increasing-mileage-rates), read in January 2027.
+- [HM Revenue & Customs, Business Income Manual BIM75005](https://www.gov.uk/hmrc-internal-manuals/business-income-manual/bim75005), simplified mileage rates, read in January 2027.
 
-All numbers in the example are invented. They are not a recommended price. This is general education, not tax advice. We sell templates for cleaning businesses, and nothing in this article needs them.
+All numbers in the example are invented. They are not a recommended price. This is general education, not tax advice. We make templates for cleaning businesses, and nothing in this article needs them.

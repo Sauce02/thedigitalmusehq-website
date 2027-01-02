@@ -93,4 +93,4 @@ Whichever you use, read the result before it leaves your computer. Check names, 
 - [Claude Help Center, What are skills?](https://support.claude.com/en/articles/12512176-what-are-skills)
 - [Claude Help Center, Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), read on 1 January 2027.
 
-AI products change quickly. If a menu looks different, the help pages above are the place to check. We sell a pack of skills, and nothing in this article needs it.
+AI products change quickly. If a menu looks different, the help pages above are the place to check. We make a pack of skills, and nothing in this article needs it.

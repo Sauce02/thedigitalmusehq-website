@@ -76,4 +76,4 @@ Leave it if it changes every time, if the personal touch is the point, or if it 
 - [n8n documentation, Schedule Trigger: common issues](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.scheduletrigger/common-issues/), read in January 2027.
 - [n8n documentation, Error Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.errortrigger/) and [Handle errors gracefully](https://docs.n8n.io/build/flow-logic/handle-errors-gracefully), read in January 2027.
 
-The test and the five jobs are our own advice. We have no link with n8n. We sell a course and a set of workflows for it, and nothing in this article needs them.
+The test and the five jobs are our own advice. We have no link with n8n. We make a course and a set of workflows for it, and nothing in this article needs them.

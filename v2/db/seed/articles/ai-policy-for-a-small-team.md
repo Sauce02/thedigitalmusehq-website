@@ -88,4 +88,4 @@ Agreed on the rules? Then decide [which jobs deserve a written AI skill](/journa
 - [European Commission, AI literacy: questions and answers](https://digital-strategy.ec.europa.eu/en/faqs/ai-literacy-questions-answers), last updated on 26 November 2026.
 - [Information Commissioner's Office, Internal AI use policy](https://cy.ico.org.uk/media2/4ojobuwe/internal-ai-use-policy.pdf), version 1.1, in use since August 2025.
 
-The seven points and the example wording are ours, and no lawyer has checked them. This is general education, not legal advice. We sell a kit for AI rules and a tool that hides names, and nothing in this article needs them.
+The seven points and the example wording are ours, and no lawyer has checked them. This is general education, not legal advice. We make a kit for AI rules and a tool that hides names, and nothing in this article needs them.

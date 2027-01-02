@@ -82,4 +82,4 @@ It is a good minimum against common attacks. It doesn't make you compliant with 
 - [IASME, Changes to Cyber Essentials for April 2026](https://iasme.co.uk/articles/important-update-changes-to-cyber-essentials-for-april-2026/), read in January 2027.
 - [IASME, Frequently asked questions](https://iasme.co.uk/cyber-essentials/faq-cyber-essentials), prices and retake rules, read in January 2027.
 
-This is a summary in simple words, and no assessor has checked it. The official requirements decide. We have no link with the NCSC or IASME. We sell a toolkit for the lists and forms, and nothing in this article needs it.
+This is a summary in simple words, and no assessor has checked it. The official requirements decide. We have no link with the NCSC or IASME. We make a toolkit for the lists and forms, and nothing in this article needs it.
