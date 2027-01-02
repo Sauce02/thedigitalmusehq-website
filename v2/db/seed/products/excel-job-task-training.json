@@ -16,7 +16,7 @@
     "Practise lookups, SUMIFS, dates, IF and pivot tables on office work",
     "See at once which cell is wrong, and try again",
     "Get hints one line at a time",
-    "Watch each task being solved, formula by formula",
+    "Watch each task being solved, step by step",
     "Find mistakes in somebody else’s file",
     "Know what to practise before an Excel test"
   ],
@@ -36,11 +36,11 @@
     },
     {
       "title": "Twelve solution files (Excel)",
-      "detail": "The same files, solved with formulas that work in old and new versions."
+      "detail": "The same files, solved with formulas that work in old and new versions. One more file holds the six pivot tables of task 8."
     },
     {
       "title": "Twelve tutorial videos",
-      "detail": "About one to two minutes each. Every formula on the screen, written captions, no sound."
+      "detail": "About one to two and a half minutes each. The formulas and the pivot steps in written captions, no sound."
     },
     {
       "title": "Two tests with solutions (Excel)",
@@ -58,12 +58,12 @@
   "format": {
     "summary": "One ZIP download: 28 Excel files, 13 videos (MP4) and two PDFs.",
     "pages": 19,
-    "files": 28,
+    "files": 29,
     "video": {
       "src": "/videos/excel-tasks-walk-through.mp4",
       "poster": "/images/previews/excel-tasks-video.webp",
-      "length": "1 min 39 s",
-      "size": "2.7 MB",
+      "length": "1 min 40 s",
+      "size": "2.8 MB",
       "uploaded": "2027-01-01",
       "captions": [
         {
@@ -104,7 +104,7 @@
         },
         {
           "title": "Watch it being solved",
-          "text": "A short video for each task shows each formula."
+          "text": "A short video for each task, with the formulas on the screen."
         },
         {
           "title": "Then take a test",
