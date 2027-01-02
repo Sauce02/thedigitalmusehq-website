@@ -68,7 +68,7 @@
       "src": "/videos/client-agreements-walk-through.mp4",
       "poster": "/images/previews/client-agreements-video.webp",
       "length": "1 min 4 s",
-      "size": "2.3 MB",
+      "size": "2.4 MB",
       "uploaded": "2027-01-02",
       "captions": [
         {
@@ -196,6 +196,6 @@
   "seo": {
     "title": "Client Agreement Templates for England and Wales",
     "what": "Five client agreements for small businesses, with letters for late payment.",
-    "description": "Client agreement templates for England and Wales: coaching, design, website, retainer and consulting, with a guide to every clause and a late payment calculator."
+    "description": "Client agreement templates for England and Wales: coaching, design, web, retainer, consulting, a guide to every clause and a late payment calculator."
   }
 }
