@@ -7,16 +7,16 @@
   "order": 19,
   "buyLabel": "Buy Stand-In",
   "tagline": "Think better. Work smarter. Build more.",
-  "short": "A small tool that hides names and numbers in your text before you give it to an AI, and puts them back into the answer. It works without the internet. You pay once.",
+  "short": "A small tool that hides names and numbers in your text before you give it to an AI, and puts them back into the answer. It can miss some, so you look through the text before you copy it. It works without the internet. You pay once.",
   "overview": [
     "You want help with a difficult letter. The letter is full of names, addresses and account numbers. So you blacken them by hand, and afterwards the answer says “Dear XXX”.",
     "Stand-In does that in one step. Each name gets a label, and the same name always gets the same one, so the AI still understands who did what. Paste the answer back, and the real names return."
   ],
   "benefits": [
-    "Keep personal details out of a chatbot",
+    "Send fewer personal details to a chatbot",
     "Get an answer that still makes sense",
     "Put all names back with one paste",
-    "Use whole Word, Excel and PowerPoint files",
+    "Use Word, Excel and PowerPoint files",
     "See every hidden word in a list, and decide yourself",
     "Check that nothing is sent: it works with the internet switched off"
   ],
@@ -150,7 +150,7 @@
       "a": "After payment you get an email with your download link. The download is one ZIP file."
     },
     {
-      "q": "How do I anonymize text before using ChatGPT?",
+      "q": "How do I hide names before using ChatGPT?",
       "a": "Paste it into Stand-In, look through the list, and copy the safe text. Names have become labels such as [Person 1]. Paste the answer back afterwards, and the real names return."
     },
     {
@@ -160,6 +160,10 @@
     {
       "q": "Does it find every name?",
       "a": "No tool does. In 55 test texts of our own with 127 personal details it hid 123 and pointed at the other 4. We improved the rules with these texts, so expect less with yours, and read the safe text before you copy it."
+    },
+    {
+      "q": "What does it not hide in files?",
+      "a": "Pictures, scans, the names of sheets, words typed inside a formula, and files inside a file, such as the table behind a chart in Word. In Excel, shorter numbers such as a staff number stay too, and numbers with seven digits are only shown to you. After you save, the tool warns you if a hidden word still stands in the name of a sheet or in a formula."
     },
     {
       "q": "Is the text then anonymous under GDPR?",
@@ -183,8 +187,8 @@
     }
   ],
   "seo": {
-    "title": "Hide Names Before You Ask an AI: Offline Anonymizer",
-    "what": "An offline tool to anonymize text and documents before using ChatGPT or another AI.",
-    "description": "Anonymize text, Word and Excel files before using ChatGPT, then put the real names back into the answer. Works offline in your browser. Pay once."
+    "title": "Hide Names Before You Ask an AI: Offline Tool",
+    "what": "An offline tool to hide names and numbers in text and documents before you use ChatGPT or another AI.",
+    "description": "Hide names and numbers in text, Word and Excel files before you use ChatGPT, then put them back into the answer. Works offline in your browser."
   }
 }
