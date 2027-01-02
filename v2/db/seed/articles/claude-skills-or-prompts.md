@@ -86,7 +86,7 @@ We tested our own ten skills this way on Claude, ten cases each. We wrote the ca
 
 Keep a prompt when you move between assistants, when a client uses a different tool or when the job changes each time. A good set of prompts in one document is easier to share with a colleague than a folder of files, and it takes a minute to change.
 
-Whichever you use, read the result before it leaves your computer. Check names, dates and sums yourself.
+Whichever you use, read the result before it leaves your computer. Check names, dates and sums yourself. If you work with other people, agree first on [what may go into an AI tool](/journal/ai-policy-for-a-small-team/).
 
 ## Sources
 

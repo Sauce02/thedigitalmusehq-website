@@ -4,7 +4,7 @@ description: "Applicant tracking systems rarely throw out a CV on their own. Wha
 category: "Career advice"
 date: 2027-01-01
 featured: false
-relatedProducts: ["professional-cv-kit", "job-search-system", "application-tracker-lite"]
+relatedProducts: ["professional-cv-kit", "job-search-system", "application-tracker-lite", "career-readiness-self-check"]
 keyPoints: ["In one small 2025 study, 92% of recruiters said their system does not reject CVs for format or content.", "Screening questions are different. A wrong answer on work permit or location can end an application.", "Volume is the bigger problem. Some recruiters stop reading once they have enough good people.", "So apply early, use a simple layout and put the proof they asked for near the top."]
 ---
 
@@ -71,6 +71,8 @@ To test it, copy all the text from your CV into an empty note. If it comes out i
 ## What to do with this
 
 Spend less time trying to beat the software and more time on three things: applying in the first days, proving the main points of the advert, and following up. Keep a list of what you sent and when. After 20 or 30 applications, it will show you more about your CV than any scoring tool.
+
+When the first invitation comes, prepare [four true stories for the interview](/journal/customer-service-interview-questions/). That article is about customer service, and the method fits most jobs.
 
 ## Sources
 

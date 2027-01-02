@@ -85,6 +85,8 @@ If the due date passes, our guide to [late payment emails](/journal/late-payment
 
 Not every job needs every step. For a two-hour task, one clear email with the price, the date and the limits can do the work of steps 4 to 8.
 
+If the work continues every month, agree on a short report as well. Here is how to write [a monthly report on one page](/journal/monthly-report-on-one-page/).
+
 ## Sources
 
 - [New York City Department of Consumer and Worker Protection, Freelance Worker Rights](https://www.nyc.gov/site/dca/workers/workersrights/freelancer-workers.page), read in January 2027.

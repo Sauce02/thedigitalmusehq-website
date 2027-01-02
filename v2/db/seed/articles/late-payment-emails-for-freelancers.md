@@ -68,7 +68,7 @@ This depends on where you and the client are, and on your contract.
 - Put your late-payment terms and your right to pause in the agreement.
 - Send a short reminder three days *before* the due date on large invoices.
 
-The [onboarding checklist](/journal/freelance-client-onboarding-checklist/) covers how to set this up at the start.
+The [onboarding checklist](/journal/freelance-client-onboarding-checklist/) covers how to set this up at the start. Once the messages work, you can let a computer prepare them: see [what to automate first](/journal/what-should-a-small-business-automate-first/).
 
 ## Sources
 
