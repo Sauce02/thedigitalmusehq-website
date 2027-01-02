@@ -1,0 +1,199 @@
+{
+  "name": "Excel Through Job Tasks",
+  "kind": "download",
+  "collection": "learning-professional-development",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 9,
+  "buyLabel": "Buy the training",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Excel practice exercises that feel like work: twelve emails from an office manager, twelve messy files, and a tab that tells you which cell is not right yet.",
+  "overview": [
+    "Watching an Excel course feels like learning. Then somebody sends you a list with 30 names in capitals, and the cursor blinks. This training begins with the list.",
+    "You solve twelve office jobs, from a timesheet with a night shift to a quote with seven hidden mistakes. Each file checks your answers while you work. Two tests show you what to practise again."
+  ],
+  "benefits": [
+    "Practise lookups, SUMIFS, dates, IF and pivot tables on office work",
+    "See at once which cell is wrong, and try again",
+    "Get hints one line at a time",
+    "Watch each task being solved, formula by formula",
+    "Find mistakes in somebody else’s file",
+    "Know what to practise before an Excel test"
+  ],
+  "forWho": [
+    "People who have an Excel test or an office interview coming up",
+    "People who watched a course and cannot do it alone yet",
+    "Teams who want new colleagues to practise on safe files"
+  ],
+  "notFor": [
+    "People who need VBA, Power Query or Power Pivot. None of them are in here.",
+    "Anyone who needs a certificate. There is none."
+  ],
+  "included": [
+    {
+      "title": "Twelve practice files with a self-check (Excel)",
+      "detail": "Tidy a list, timesheet, expenses, order with a price list, late invoices, stock, comparing two lists, pivot table, chart, rota, budget, and finding mistakes."
+    },
+    {
+      "title": "Twelve solution files (Excel)",
+      "detail": "The same files, solved with formulas that work in old and new versions."
+    },
+    {
+      "title": "Twelve tutorial videos",
+      "detail": "About one to two minutes each. Every formula on the screen, written captions, no sound."
+    },
+    {
+      "title": "Two tests with solutions (Excel)",
+      "detail": "45 minutes and 20 points each. The result names the tasks to repeat."
+    },
+    {
+      "title": "Guide (19 pages, PDF)",
+      "detail": "One page for each task: how it works, what goes wrong, and what to say in an interview."
+    },
+    {
+      "title": "Formula card (1 page, PDF)",
+      "detail": "The formulas, keys and error messages of all twelve tasks."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: 28 Excel files, 13 videos (MP4) and two PDFs.",
+    "pages": 19,
+    "files": 28,
+    "video": {
+      "src": "/videos/excel-tasks-walk-through.mp4",
+      "poster": "/images/previews/excel-tasks-video.webp",
+      "length": "1 min 39 s",
+      "size": "2.7 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Excel Through Job Tasks",
+          "text": "Twelve emails, twelve files, and a tab that tells you what is not right yet."
+        },
+        {
+          "title": "It starts with an email",
+          "text": "Each task is something an office manager could ask you this morning."
+        },
+        {
+          "title": "The data is messy",
+          "text": "Names in capitals, extra spaces, people who are there twice."
+        },
+        {
+          "title": "You work in the lavender cells",
+          "text": "Type a formula once, and copy it down."
+        },
+        {
+          "title": "Check looks with you",
+          "text": "It counts right answers, and names the first cell to look at."
+        },
+        {
+          "title": "Stuck? Take one hint",
+          "text": "One line at a time, from a nudge to the name of the function."
+        },
+        {
+          "title": "Find other people’s mistakes",
+          "text": "This quote has seven. Can you see one from here?"
+        },
+        {
+          "title": "Show it in a chart",
+          "text": "And ask five questions about it."
+        },
+        {
+          "title": "Read how it works",
+          "text": "One page for each task, with what goes wrong."
+        },
+        {
+          "title": "Watch it being solved",
+          "text": "A short video for each task shows each formula."
+        },
+        {
+          "title": "Then take a test",
+          "text": "Two tests of 45 minutes. The result names the tasks to practise again."
+        },
+        {
+          "title": "Your turn",
+          "text": "Begin with Test A, or with task 1. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 19,
+    "ngn": 26600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/excel-tasks-cover-900.webp",
+    "small": "/images/products/excel-tasks-cover-480.webp",
+    "alt": "Cover of Excel Through Job Tasks: rows of small paper leaves like cells, with one navy column, on sage",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/excel-tasks-check.webp",
+      "alt": "Self-check tab that counts right answers and names the first wrong cell",
+      "caption": "The Check tab, halfway through task 5"
+    },
+    {
+      "src": "/images/previews/excel-tasks-invoices.webp",
+      "alt": "Excel exercise with a list of invoices, due dates and days late",
+      "caption": "Task 5: find the late invoices"
+    },
+    {
+      "src": "/images/previews/excel-tasks-quote.webp",
+      "alt": "Quote in Excel with seven hidden mistakes to find",
+      "caption": "Task 12: find the mistakes"
+    },
+    {
+      "src": "/images/previews/excel-tasks-lesson.webp",
+      "alt": "Guide page that explains how to compare two lists with MATCH and INDEX",
+      "caption": "Guide: one page for each task"
+    },
+    {
+      "src": "/images/previews/excel-tasks-card.webp",
+      "alt": "One-page Excel formula card with lookups, SUMIFS, dates and error messages",
+      "caption": "Formula card"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "How much Excel do I need to know?",
+      "a": "You should be able to open a file, type in a cell and copy a formula down. The first tasks build on that."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "The formulas exist there under the same names. Our own tests ran in LibreOffice, so write to us if a file looks wrong."
+    },
+    {
+      "q": "Will I pass the Excel test at my interview?",
+      "a": "We cannot promise that. Employers use many different tests, and no employer has reviewed ours. You will have practised common office jobs."
+    },
+    {
+      "q": "How does the self-check work?",
+      "a": "A tab compares your results with the right ones, and names the first cell to look at. It also tells you if you typed a result and did not use a formula. It cannot judge charts."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "We guess about six hours for all twelve tasks the first time, and less the second time."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Excel Practice Exercises with Answers, Built from Office Jobs",
+    "what": "Excel practice exercises with answers: twelve office jobs as files that check themselves, twelve short videos and two tests.",
+    "description": "Practise Excel on twelve office jobs: messy lists, late invoices, lookups and pivot tables. Each file checks your answers. Videos and two tests."
+  }
+}

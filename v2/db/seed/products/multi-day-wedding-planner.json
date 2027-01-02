@@ -1,0 +1,213 @@
+{
+  "name": "Multi-Day Wedding Planner",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 15,
+  "buyLabel": "Buy the planner",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "An Excel planner for weddings with several events and more than one family paying: guests for each event, budget, payments, seating and a printed sheet for each day.",
+  "overview": [
+    "Most wedding spreadsheets plan one day and one budget. If you have a welcome dinner, a traditional wedding, a church and a brunch, you end up with four lists that disagree.",
+    "Here each guest has one line, and each event has its own answer. The costs know which family pays, which ones you share, and which were paid in another currency."
+  ],
+  "benefits": [
+    "See who is coming to which event",
+    "Give each caterer a number, with children and food needs",
+    "Know what each family has paid, and what it still owes",
+    "Add costs in two currencies",
+    "Never miss a deposit that is due",
+    "Seat guests for up to two meals",
+    "Print one page for each day, with names and phone numbers"
+  ],
+  "forWho": [
+    "Couples with two to six wedding events",
+    "Two or more families who share the costs",
+    "Weddings with guests, or vendors, from another country",
+    "Friends and planners who keep the list for somebody else"
+  ],
+  "notFor": [
+    "Couples who want guests to answer online. You type the answers in.",
+    "Anyone who needs legal, visa or tax advice."
+  ],
+  "included": [
+    {
+      "title": "Wedding planner (Excel)",
+      "detail": "Fourteen tabs, from guests and budget to seating, travel, gifts and a start list of tasks. Formulas are locked without a password."
+    },
+    {
+      "title": "Who pays for what, and the first family meeting (Word)",
+      "detail": "One page each, for the talks that are hardest to start."
+    },
+    {
+      "title": "Fourteen guest messages (Word)",
+      "detail": "From keep the date to thank you, with words for guests who are not invited to everything."
+    },
+    {
+      "title": "Programme and ceremony page (Word)",
+      "detail": "For guests who travel, and for those who have never been to such a ceremony."
+    },
+    {
+      "title": "Vendor questions, bag and phone card (Word)",
+      "detail": "What to ask before you pay a deposit, and who decides while your phone is off."
+    },
+    {
+      "title": "Filled example (Excel and PDF)",
+      "detail": "An invented couple with four events in Portugal and family in Lagos."
+    },
+    {
+      "title": "Guide (9 pages, PDF) and video (1 min 56 s)",
+      "detail": "How to use it week by week, questions for the registry office and three AI prompts. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: seven Word files, two Excel files, two PDFs and a walk-through video (MP4).",
+    "pages": 9,
+    "files": 9,
+    "video": {
+      "src": "/videos/wedding-planner-walk-through.mp4",
+      "poster": "/images/previews/wedding-planner-video.webp",
+      "length": "1 min 56 s",
+      "size": "3.9 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Multi-Day Wedding Planner",
+          "text": "Four events, two families and two currencies, with an invented couple."
+        },
+        {
+          "title": "Start with your events",
+          "text": "Up to six, each with its own place, clothes and number of guests."
+        },
+        {
+          "title": "Say who pays",
+          "text": "Families can have their own costs and share the rest."
+        },
+        {
+          "title": "One line for each guest",
+          "text": "Each event has its own answer: Waiting, Coming or Not coming."
+        },
+        {
+          "title": "Tell each kitchen the number",
+          "text": "Coming, not answered, children and food, for each event."
+        },
+        {
+          "title": "Guess first, then add the price",
+          "text": "The planner uses the agreed price as soon as it is there."
+        },
+        {
+          "title": "See who still owes what",
+          "text": "Own costs, a part of the shared ones, and what was paid."
+        },
+        {
+          "title": "Agree on it in writing",
+          "text": "One page for everybody who pays."
+        },
+        {
+          "title": "Invite people kindly",
+          "text": "Fourteen messages, also for guests who are not invited to everything."
+        },
+        {
+          "title": "Explain the ceremony",
+          "text": "For guests who have never been to one."
+        },
+        {
+          "title": "Know who sits where",
+          "text": "Type a table number for each guest. The names appear here."
+        },
+        {
+          "title": "Print one page for the day",
+          "text": "Every step in order, with the name of the person who makes sure."
+        },
+        {
+          "title": "Look at Checks each week",
+          "text": "Here, one guest who is coming has no table yet."
+        },
+        {
+          "title": "Your turn",
+          "text": "Type your events first. Then ask each family for a number. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 15,
+    "ngn": 21000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/wedding-planner-cover-900.webp",
+    "small": "/images/products/wedding-planner-cover-480.webp",
+    "alt": "Cover of the Multi-Day Wedding Planner: four fans of paper leaves that overlap, two navy leaves among them, on lavender",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/wedding-planner-numbers.webp",
+      "alt": "Guest numbers for four wedding events, with coming, not answered, children and food needs",
+      "caption": "Filled example: numbers for each event"
+    },
+    {
+      "src": "/images/previews/wedding-planner-money.webp",
+      "alt": "Table of what each family has paid and still owes for the wedding",
+      "caption": "Filled example: who still owes what"
+    },
+    {
+      "src": "/images/previews/wedding-planner-guests.webp",
+      "alt": "Guest list with a separate answer for each of four wedding events",
+      "caption": "Filled example: one line for each guest"
+    },
+    {
+      "src": "/images/previews/wedding-planner-day.webp",
+      "alt": "Day sheet for a traditional wedding with times, names and vendor phone numbers",
+      "caption": "Filled example: day sheet"
+    },
+    {
+      "src": "/images/previews/wedding-planner-messages.webp",
+      "alt": "Wedding guest messages, from keep the date to who is invited to the dinner",
+      "caption": "Filled example: guest messages"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Which traditions is it made for?",
+      "a": "Any. You name the events yourself. The example shows a Nigerian and Portuguese couple, and the planner does not tell you how a ceremony should go."
+    },
+    {
+      "q": "How many guests and events can it hold?",
+      "a": "400 guests, six events, four families or people who pay, and two currencies."
+    },
+    {
+      "q": "Can guests answer by themselves?",
+      "a": "No. The planner has no website and no online form. You type in each answer as Coming or Not coming."
+    },
+    {
+      "q": "Does it work in Google Sheets?",
+      "a": "It uses ordinary formulas that Google Sheets also has. Our own tests ran in LibreOffice, so write to us if anything looks wrong."
+    },
+    {
+      "q": "Has a couple used it?",
+      "a": "Not yet. We checked 3,479 results against a separate program, but nobody has planned a real wedding with it so far."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Multi-Day Wedding Planning Spreadsheet for Several Events",
+    "what": "A multi-day wedding planning spreadsheet for Excel, with guest lists for each event, a shared family budget and a sheet for each day.",
+    "description": "Plan a wedding of several days in one Excel file: a guest list for each event, family budget, payments, seating and day sheets."
+  }
+}

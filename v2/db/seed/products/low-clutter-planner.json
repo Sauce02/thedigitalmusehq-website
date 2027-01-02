@@ -1,0 +1,186 @@
+{
+  "name": "Low-Clutter Planner",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 18,
+  "buyLabel": "Buy the planner",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A simple daily planner with twelve calm pages instead of two hundred. Find the sentence that sounds like today, take that page, and leave the rest.",
+  "overview": [
+    "Big planner bundles give you hundreds of pages and one more decision. This one begins with a question: what is wrong today? Too much to do, no energy, always late, or a gap of three weeks. Each answer leads to one page.",
+    "Every page has few boxes, large lines and no quotes. When you stop using it for a while, the page called Start again asks you to throw the old ones away."
+  ],
+  "benefits": [
+    "Choose one thing, and write down what is not for today",
+    "Turn a task you avoid into a first step of five minutes",
+    "Learn how long things really take you",
+    "Write the day to begin next to each date",
+    "Have a plan ready for low days",
+    "Start again without catching up"
+  ],
+  "forWho": [
+    "People who have bought planners and stopped after a week",
+    "Anyone who finds full pages tiring, including many people with ADHD",
+    "People who want to print one page, and not a book"
+  ],
+  "notFor": [
+    "Anyone looking for a dated diary, hourly schedules or trackers for everything.",
+    "Anyone looking for medical help. This is a planner, it is not a treatment, and no doctor has checked it."
+  ],
+  "included": [
+    {
+      "title": "Twelve pages and a page chooser (PDF, A4 and Letter)",
+      "detail": "One thing today, three parts of a day, low day, empty my head, make it smaller, how long it takes, my week, dates, routine, by the door, reset and start again."
+    },
+    {
+      "title": "The same pages with little ink (PDF, A4 and Letter)",
+      "detail": "White backgrounds for home printers."
+    },
+    {
+      "title": "My Week, to fill in on a screen (PDF)",
+      "detail": "19 linked pages with 500 fields: one for each day of the week, and every other page once."
+    },
+    {
+      "title": "Filled example (PDF)",
+      "detail": "All twelve pages, filled in by an invented person with a tax form to send."
+    },
+    {
+      "title": "Short guide (5 pages, PDF) and video (1 min 23 s)",
+      "detail": "Which page to start with, and what to do when you stop. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: seven PDFs and a walk-through video (MP4).",
+    "pages": 12,
+    "video": {
+      "src": "/videos/low-clutter-walk-through.mp4",
+      "poster": "/images/previews/low-clutter-video.webp",
+      "length": "1 min 23 s",
+      "size": "1.6 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Low-Clutter Planner",
+          "text": "Twelve pages. You take one."
+        },
+        {
+          "title": "Start with a sentence",
+          "text": "Find the line that sounds like today, and take that page."
+        },
+        {
+          "title": "One thing",
+          "text": "If only this gets done, today was a good day."
+        },
+        {
+          "title": "And what is not for today",
+          "text": "Writing it down is easier than keeping it in mind."
+        },
+        {
+          "title": "Make it smaller",
+          "text": "For the one thing you keep walking past."
+        },
+        {
+          "title": "Guess, then look at the clock",
+          "text": "After ten lines, you will know your own number."
+        },
+        {
+          "title": "Begin before the date",
+          "text": "Each date has a second one: the day you start."
+        },
+        {
+          "title": "Low day",
+          "text": "Written while you are well, for the days when you are not."
+        },
+        {
+          "title": "Start again",
+          "text": "Nothing to catch up on. Throw the old pages away."
+        },
+        {
+          "title": "Type instead of print",
+          "text": "One file for a week, with a page for each day."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the first page, and take one. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 9,
+    "ngn": 12600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/low-clutter-cover-900.webp",
+    "small": "/images/products/low-clutter-cover-480.webp",
+    "alt": "Cover of the Low-Clutter Planner: twelve paper leaves in a fan on ivory, one of them large and navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/low-clutter-one.webp",
+      "alt": "Simple daily planner page with one large box for the one thing today",
+      "caption": "Filled example: one thing today"
+    },
+    {
+      "src": "/images/previews/low-clutter-choose.webp",
+      "alt": "List of twelve sentences, each leading to one planner page",
+      "caption": "The page chooser"
+    },
+    {
+      "src": "/images/previews/low-clutter-small.webp",
+      "alt": "Planner page that breaks a tax form into a five-minute first step",
+      "caption": "Filled example: make it smaller"
+    },
+    {
+      "src": "/images/previews/low-clutter-low.webp",
+      "alt": "Low day page with five small things that are enough",
+      "caption": "Filled example: low day"
+    },
+    {
+      "src": "/images/previews/low-clutter-again.webp",
+      "alt": "Start again page for a planner that was not used for a while",
+      "caption": "Filled example: start again"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Is this an ADHD planner?",
+      "a": "It is made for anyone who finds full planners tiring, and many people with ADHD say they do. It makes no medical promise, and no doctor has checked it."
+    },
+    {
+      "q": "Can I fill it in on a tablet or phone?",
+      "a": "The fill-in file works in PDF readers that support forms. We have not tested phones or tablets, and apps differ. You can also write on the pages with a stylus."
+    },
+    {
+      "q": "Is it dated?",
+      "a": "No. Start on any day, and print pages again as often as you like."
+    },
+    {
+      "q": "Why only twelve pages?",
+      "a": "Choosing between two hundred pages is work too. Each page here answers one sentence, such as “I have too much for one day”."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Simple Daily Planner, Low Clutter and ADHD Friendly (PDF)",
+    "what": "A simple daily planner in PDF with twelve calm pages, for people who find full planners tiring, including many with ADHD.",
+    "description": "A simple daily planner with twelve calm, undated pages. Pick the one that fits today. Print it or fill it in on screen. A4 and Letter PDF."
+  }
+}
