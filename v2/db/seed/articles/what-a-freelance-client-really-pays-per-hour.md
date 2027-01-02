@@ -4,7 +4,7 @@ description: "Your biggest client may be your worst paid. Work out the real hour
 category: "Freelancing"
 date: 2027-01-01
 featured: false
-relatedProducts: ["freelance-profit-tracker", "freelance-client-kit"]
+relatedProducts: ["freelance-profit-tracker", "raise-your-prices", "freelance-client-kit"]
 keyPoints: ["Real rate = (what they paid, minus fees and costs) divided by every hour you gave them.", "Count calls, messages, revisions and chasing payment, not only billable work.", "Compare clients by real rate, then by total. A large client can hide a low rate.", "Before you drop a client, work out the price that would fix it and ask for that."]
 ---
 

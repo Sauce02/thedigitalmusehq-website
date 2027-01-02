@@ -32,12 +32,24 @@ export default async function Category(p: P) {
   const c = await get(p),
     s = SHELVES[c.slug];
   // The guide names products by link, and says which of them cannot be bought yet. The note goes by itself when one goes on sale.
-  const closed = new Set(
-    (await products()).filter((x) => x.status !== 'live' || !Object.keys(x.prices).length).map((x) => x.slug),
-  );
-  const guide = s?.guide.replace(/\]\(\/products\/([^/]+)\/\)/g, (m, slug) =>
-    closed.has(slug) ? `${m} (coming soon)` : m,
-  );
+  // One line covers them all only when nothing on the whole shelf, named or not, can be bought.
+  const all = await products(),
+    closed = new Set(
+      all.filter((x) => x.status !== 'live' || !Object.keys(x.prices).length).map((x) => x.slug),
+    );
+  const named = [...(s?.guide.matchAll(/\]\(\/products\/([^/]+)\/\)/g) ?? [])].map((m) => m[1]),
+    none =
+      named.length > 1 &&
+      [...named, ...all.filter((x) => x.categorySlug === c.slug).map((x) => x.slug)].every((x) =>
+        closed.has(x),
+      );
+  const guide =
+    s &&
+    (none
+      ? `${s.guide}\n\nThe products on this shelf are not on sale yet. Each page shows what is inside.`
+      : s.guide.replace(/\]\(\/products\/([^/]+)\/\)/g, (m, slug) =>
+          closed.has(slug) ? `${m} (coming soon)` : m,
+        ));
   return (
     <>
       <PageHead

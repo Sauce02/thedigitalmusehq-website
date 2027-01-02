@@ -4,7 +4,7 @@ description: "What to send when a client pays late, from a friendly reminder to 
 category: "Freelancing"
 date: 2027-01-01
 featured: false
-relatedProducts: ["freelance-client-kit", "ai-work-skills-pack"]
+relatedProducts: ["freelance-client-kit", "client-agreements-england-wales", "automation-blueprints"]
 keyPoints: ["Send the first reminder the day after the due date, and assume it is a mistake.", "Every message needs the invoice number, the amount, the due date and how to pay.", "Say what happens next only if you will do it.", "In the UK and the EU, businesses can usually charge interest on late business payments."]
 ---
 
