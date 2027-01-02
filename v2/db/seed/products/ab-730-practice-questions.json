@@ -1,0 +1,183 @@
+{
+  "name": "AB-730 Practice Questions",
+  "kind": "download",
+  "collection": "learning-professional-development",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 2,
+  "buyLabel": "Buy the questions",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A hundred practice questions for Microsoft’s AI Business Professional exam, written for the January 2027 outline. Every answer is explained.",
+  "overview": [
+    "AB-730 asks office workers how they would use Microsoft Copilot: for prompts, for files and meetings, with agents, and with Cowork, which carries out tasks. Microsoft changes the outline of this exam on 11 January 2027. These questions follow the new one.",
+    "You answer on a practice page that works without internet. After each question you read why the right answer is right, why the other three are not, and on which Microsoft page you can look it up. A book with the same questions, a plan for fourteen days and forty words to know comes with it."
+  ],
+  "benefits": [
+    "Find out in an evening which of the four areas you know",
+    "Learn from wrong answers too: each one has its own reason",
+    "Practise with a clock: 40 questions in 45 minutes",
+    "Get a list of the topics to read about next",
+    "Repeat only what you got wrong or marked",
+    "Follow a plan for fourteen days, half an hour a day"
+  ],
+  "forWho": [
+    "People who want to take exam AB-730, Microsoft Certified: AI Business Professional",
+    "Office workers who use Copilot and want to check what they know",
+    "Teams that prepare for the exam together"
+  ],
+  "notFor": [
+    "Anyone who is looking for real exam questions. These are our own, and we do not sell others.",
+    "Developers and administrators. Microsoft has other exams for them."
+  ],
+  "included": [
+    {
+      "title": "Practice page (HTML)",
+      "detail": "100 questions in four areas, a mixed run with a clock, and a second look at what was wrong. Opens in the browser."
+    },
+    {
+      "title": "The book (33 pages, PDF)",
+      "detail": "Plan for fourteen days, all topics with links to Microsoft’s pages, the questions on paper, the answers and forty words to know."
+    },
+    {
+      "title": "Walk-through video (1 min 3 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 34,
+    "summary": "One ZIP download: a practice page (HTML), a book (PDF) and a walk-through video (MP4).",
+    "video": {
+      "src": "/videos/ab-730-walk-through.mp4",
+      "poster": "/images/previews/ab-730-video.webp",
+      "length": "1 min 3 s",
+      "size": "1.5 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "AB-730 Practice Questions",
+          "text": "A hundred questions for Microsoft's AI Business Professional exam."
+        },
+        {
+          "title": "Choose an area",
+          "text": "Four areas, with the same weight as in the official outline."
+        },
+        {
+          "title": "Answer first",
+          "text": "One right answer, or two if the question says so."
+        },
+        {
+          "title": "Then see why",
+          "text": "A short reason for each answer, also for the wrong ones, and the page to read."
+        },
+        {
+          "title": "A mixed run",
+          "text": "40 questions in 45 minutes. The answers come at the end."
+        },
+        {
+          "title": "See what to read next",
+          "text": "The result for each area, and the questions to look at again."
+        },
+        {
+          "title": "On the phone too",
+          "text": "It works without internet. Your answers stay in your browser."
+        },
+        {
+          "title": "Fourteen days",
+          "text": "The book has the plan. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 19,
+    "ngn": 26600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/ab-730-cover-900.webp",
+    "small": "/images/products/ab-730-cover-480.webp",
+    "alt": "Cover of AB-730 Practice Questions: a hundred small pages in ten rows, most of them turned to the dark side",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/ab-730-answer.webp",
+      "alt": "Practice page with a wrong answer in red, the right one in green and a reason for each",
+      "caption": "A reason for every answer"
+    },
+    {
+      "src": "/images/previews/ab-730-start.webp",
+      "alt": "Start of the practice page with four areas, a mixed run and a second look",
+      "caption": "Choose an area, or a mixed run"
+    },
+    {
+      "src": "/images/previews/ab-730-result.webp",
+      "alt": "Result of a mixed run with the share of right answers for each of four areas",
+      "caption": "See what to read next"
+    },
+    {
+      "src": "/images/previews/ab-730-exam.webp",
+      "alt": "Question four of forty with a clock and no answers shown",
+      "caption": "40 questions in 45 minutes"
+    },
+    {
+      "src": "/images/previews/ab-730-plan.webp",
+      "alt": "Book page with a plan for fourteen days of preparation",
+      "caption": "The plan"
+    },
+    {
+      "src": "/images/previews/ab-730-topics.webp",
+      "alt": "Book page that links each exam topic to questions and to Microsoft pages",
+      "caption": "Every topic, with its source"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Are these real AB-730 exam questions?",
+      "a": "No. We wrote them from Microsoft’s public study guide and help pages. Sharing real exam questions is against Microsoft’s rules, and we do not do it."
+    },
+    {
+      "q": "Do they fit the new outline from 11 January 2027?",
+      "a": "Yes. Each line of the new outline has at least one question, and the four areas have about the same weight as in the exam."
+    },
+    {
+      "q": "Will I pass if I get them all right?",
+      "a": "Nobody can promise that. A good result shows that you know the topics. It is not a score in the exam."
+    },
+    {
+      "q": "How many questions does the real exam have?",
+      "a": "Microsoft does not say on its public pages. You get 45 minutes, and you need 700 points. Our mixed run uses 40 questions in 45 minutes."
+    },
+    {
+      "q": "Do I need Microsoft Copilot to prepare?",
+      "a": "It helps a lot, because the exam asks what you would do. The plan has small tasks to try, and says what to read if you have no licence."
+    },
+    {
+      "q": "Are you connected with Microsoft?",
+      "a": "No. This is an independent product. Microsoft, Copilot and Teams are names of Microsoft."
+    },
+    {
+      "q": "Does the practice page work on a phone?",
+      "a": "It fits small screens. Save the file and open it with your browser. We tested it in Chromium, and not in Safari or Firefox."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "AB-730 Practice Questions: AI Business Professional Exam",
+    "what": "AB-730 practice questions for the Microsoft AI Business Professional exam.",
+    "description": "100 AB-730 practice questions for the January 2027 outline of Microsoft’s AI Business Professional exam. Every answer explained, with sources and a plan."
+  }
+}
