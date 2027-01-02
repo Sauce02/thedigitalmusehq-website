@@ -2,7 +2,7 @@
   "name": "Freelance Client Kit",
   "kind": "download",
   "collection": "business-entrepreneurship",
-  "status": "coming-soon",
+  "status": "live",
   "featured": false,
   "order": 5,
   "buyLabel": "Buy the kit",
@@ -133,12 +133,12 @@
     }
   },
   "price": {
-    "usd": 24,
-    "ngn": 33500
+    "usd": 15,
+    "ngn": 20000
   },
   "checkout": {
     "provider": "Selar",
-    "url": ""
+    "url": "https://selar.com/a343u61036"
   },
   "cover": {
     "src": "/images/products/client-kit-cover-900.webp",
