@@ -1,0 +1,203 @@
+{
+  "name": "Digital Planner 2027",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 29,
+  "buyLabel": "Buy the planner",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A 2027 planner for your tablet with a page for every day, and a tap to get there. Light and dark pages, Monday or Sunday first.",
+  "overview": [
+    "Write by hand on your tablet, and still find everything. Tap a date in any small calendar, and its page opens. Months stand at the right edge, and any day of the year is at most two taps away.",
+    "There are 53 weeks, 365 days, twelve monthly reviews with habits, twelve projects and 96 note pages with their own lists. Four editions come in one download, so you choose light or dark, and how your week begins."
+  ],
+  "benefits": [
+    "Open any day of 2027 in two taps, from any page",
+    "See the month, decide in the week, act in the day",
+    "Keep what can wait in one box, and out of your head",
+    "Track eight habits, and ask three questions each month",
+    "Give twelve projects a clear end and next steps",
+    "Find a note again through its list"
+  ],
+  "forWho": [
+    "People who write on a tablet with a stylus",
+    "Anyone with a paper diary who wants it searchable by date, and always there",
+    "People who plan work and life in one place"
+  ],
+  "notFor": [
+    "Anyone who needs reminders or a planner that syncs with a calendar. A PDF cannot do that.",
+    "Anyone who wants to type. These pages are made for handwriting."
+  ],
+  "included": [
+    {
+      "title": "Four planners (PDF, 562 linked pages each)",
+      "detail": "Monday first with week numbers, or Sunday first with am and pm. Each in light and dark."
+    },
+    {
+      "title": "Sixty stickers (PNG)",
+      "detail": "Words, small pictures, notes, flags and strips with a clear background."
+    },
+    {
+      "title": "Filled example (7 pages, PDF)",
+      "detail": "A quarter, a month, a week, a day, a review, a project and a list of notes in use."
+    },
+    {
+      "title": "Short guide (7 pages, PDF)",
+      "detail": "How to open the planner in your app, and what to do when a tap draws a dot."
+    },
+    {
+      "title": "Walk-through video (1 min 46 s)",
+      "detail": "Every kind of page, with written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: six PDFs, 60 PNG stickers and a walk-through video (MP4).",
+    "pages": 562,
+    "video": {
+      "src": "/videos/digital-planner-walk-through.mp4",
+      "poster": "/images/previews/digital-planner-video.webp",
+      "length": "1 min 46 s",
+      "size": "2.7 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Digital Planner 2027",
+          "text": "562 linked pages. You use three of them a day."
+        },
+        {
+          "title": "Begin with the year",
+          "text": "Every date opens its own day. The months stand at the right edge of every page."
+        },
+        {
+          "title": "Three goals, and a first step",
+          "text": "Once a quarter. Write how you will know that it is done."
+        },
+        {
+          "title": "The month shows what is coming",
+          "text": "Tap a number for the day. Tap the side for the week."
+        },
+        {
+          "title": "The week is where you decide",
+          "text": "Ten lines a day, and a box for what can wait."
+        },
+        {
+          "title": "The day is where you do it",
+          "text": "Hours on the left. Three things that matter. Notes on the right."
+        },
+        {
+          "title": "Eight habits, three questions",
+          "text": "At the end of the month. Ten minutes are enough."
+        },
+        {
+          "title": "Twelve projects",
+          "text": "Write what “done” looks like, then the steps."
+        },
+        {
+          "title": "Ninety-six note pages",
+          "text": "Write the title in the list. The number opens the page."
+        },
+        {
+          "title": "Sixty stickers",
+          "text": "Words, pictures, notes, flags and strips, as PNG files with a clear background."
+        },
+        {
+          "title": "Dark pages, too",
+          "text": "For the evening. And each planner comes with Monday or Sunday first."
+        },
+        {
+          "title": "If a tap draws a dot",
+          "text": "Your app is writing. Hold the link, or change to reading mode. The guide shows how."
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 12,
+    "ngn": 16800
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/digital-planner-cover-900.webp",
+    "small": "/images/products/digital-planner-cover-480.webp",
+    "alt": "Cover of the Digital Planner 2027: a tablet with month tabs, and a fan of paper leaves on its screen",
+    "width": 900,
+    "height": 1273,
+    "ground": "lavender"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/digital-planner-day.webp",
+      "alt": "Filled digital planner page for Tuesday 9 March with hours, three tasks and handwritten notes",
+      "caption": "Filled example: a day"
+    },
+    {
+      "src": "/images/previews/digital-planner-month.webp",
+      "alt": "March 2027 in a digital planner with handwritten dates and stickers",
+      "caption": "Filled example: a month"
+    },
+    {
+      "src": "/images/previews/digital-planner-week.webp",
+      "alt": "Week 10 of 2027 in a digital planner with a to-do list for each day",
+      "caption": "Filled example: a week"
+    },
+    {
+      "src": "/images/previews/digital-planner-dark.webp",
+      "alt": "Dark day page of the 2027 digital planner with month tabs on the right",
+      "caption": "Dark edition, Sunday first"
+    },
+    {
+      "src": "/images/previews/digital-planner-review.webp",
+      "alt": "Monthly review page with a habit tracker and three questions",
+      "caption": "Filled example: habits and review"
+    },
+    {
+      "src": "/images/previews/digital-planner-stickers.webp",
+      "alt": "Sixty digital planner stickers: words, small pictures, notes, flags and strips",
+      "caption": "The sticker set"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Does it work in Goodnotes and Notability?",
+      "a": "Goodnotes opens links in imported PDFs on iPad, Android, Windows and the web, by its own help pages. Notability’s help pages do not say that links printed in a planner open, so there you use the page outline that each file contains. We tested the files, and not every app on a tablet."
+    },
+    {
+      "q": "Which tablet do I need?",
+      "a": "Any tablet with an app that lets you write on a PDF. The pages are in the 4:3 shape of an iPad, lying on its side. On other screens you see a small margin."
+    },
+    {
+      "q": "Is it dated?",
+      "a": "Yes, for 2027: every month, week and day from 1 January to 31 December. Public holidays are not printed, because they differ between countries."
+    },
+    {
+      "q": "Does the week start on Monday or Sunday?",
+      "a": "Both. You get one edition for each, and each comes in light and dark."
+    },
+    {
+      "q": "Is the year already running? Is it still worth it?",
+      "a": "Start at today’s page and leave the earlier ones empty. Nothing in the planner needs January first."
+    },
+    {
+      "q": "Can I print it?",
+      "a": "You can, but it was made for a screen, and the day pages alone are 365 sheets."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Digital Planner 2027: Hyperlinked PDF for iPad and Tablet",
+    "what": "A hyperlinked 2027 digital planner in PDF for iPad and tablet, with monthly, weekly and daily pages.",
+    "description": "Digital planner 2027 with 562 linked pages: months, weeks, a page for each day, habits, projects and notes. Light and dark, Monday or Sunday start."
+  }
+}
