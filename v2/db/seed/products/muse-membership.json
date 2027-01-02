@@ -1,0 +1,195 @@
+{
+  "name": "Muse Workroom",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 21,
+  "buyLabel": "Join for a month",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A monthly membership: one new tool and one small clinic call each month, for people who work alone. $15 a month. Stop when you like.",
+  "overview": [
+    "Working alone means that nobody sits at the next desk. You cannot ask “would you take this job?” over a coffee. The Workroom gives you that desk once a month: a tool for one question, and an hour in which a small group uses it on real cases.",
+    "There is no forum to follow and no course to finish. In the first month the question is “Should I take this job?”. You get a workbook that answers by your own rules, and seven replies, from yes to a friendly no."
+  ],
+  "benefits": [
+    "Use a new tool each month that solves one question",
+    "Bring your own case to a call with a small group",
+    "Hear how other people who work alone decide",
+    "Read notes after the call, without names, if you could not come",
+    "Ask a question by e-mail and get an answer",
+    "Keep every tool, also after you leave"
+  ],
+  "forWho": [
+    "Freelancers and people who run a business alone",
+    "People who have tools enough, and want to talk about how to use them",
+    "Anyone who says yes too quickly"
+  ],
+  "notFor": [
+    "People who want a daily community. There is no chat and no forum.",
+    "Anyone who needs advice on law or taxes."
+  ],
+  "included": [
+    {
+      "title": "Month 1: “Should I take this job?” (Excel)",
+      "detail": "Your rules once, then one line for each request. It says yes, no, or what price or date would make it a yes."
+    },
+    {
+      "title": "Filled example",
+      "detail": "One week with eight requests to Noor, an invented translator."
+    },
+    {
+      "title": "Seven replies (Word)",
+      "detail": "Yes, yes at this price, yes but later, questions first, with a deposit, and two ways to say no."
+    },
+    {
+      "title": "Clinic page (Word)",
+      "detail": "One page to prepare your case for the call."
+    },
+    {
+      "title": "Guide for the month (4 pages, PDF)",
+      "detail": "How to use the tool, an example, and the house rules."
+    },
+    {
+      "title": "The clinic",
+      "detail": "A call of 60 minutes each month with a small group. It is not recorded. You get notes without names."
+    },
+    {
+      "title": "Walk-through video (1 min 7 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 5,
+    "files": 4,
+    "summary": "Each month one ZIP download (Excel, Word, PDF and a short video) and one video call.",
+    "delivery": "The first download link comes by email after payment. The link to the call follows in the welcome e-mail.",
+    "video": {
+      "src": "/videos/muse-workroom-walk-through.mp4",
+      "poster": "/images/previews/muse-workroom-video.webp",
+      "length": "1 min 7 s",
+      "size": "1.7 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Should I take this job?",
+          "text": "The first tool of the Muse Workroom."
+        },
+        {
+          "title": "Your rules, once",
+          "text": "The lowest price for an hour, your free hours, and when you ask for a deposit."
+        },
+        {
+          "title": "One line for each request",
+          "text": "Write what they offer, what you expect, and the day that they need it."
+        },
+        {
+          "title": "The answer follows your rules",
+          "text": "Yes, no, or yes at your price and your date."
+        },
+        {
+          "title": "And how it is found",
+          "text": "Five steps in plain words. You may still decide in another way."
+        },
+        {
+          "title": "Seven replies",
+          "text": "One for each answer. Change the words until they sound like you."
+        },
+        {
+          "title": "Then bring one to the clinic",
+          "text": "A page to fill in before the monthly call."
+        },
+        {
+          "title": "Ten minutes",
+          "text": "Write down your rules today. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    }
+  },
+  "price": {
+    "usd": 15,
+    "ngn": 21000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/muse-workroom-cover-900.webp",
+    "small": "/images/products/muse-workroom-cover-480.webp",
+    "alt": "Cover of Muse Workroom: a long table seen from above with fans of pages on both sides, one of them dark",
+    "width": 900,
+    "height": 1273,
+    "ground": "gold"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/muse-workroom-requests.webp",
+      "alt": "Worksheet with eight job requests, the real price for an hour and an answer for each",
+      "caption": "Eight requests, eight answers"
+    },
+    {
+      "src": "/images/previews/muse-workroom-replies.webp",
+      "alt": "Printed page with reply letters to customers, from yes to yes but later",
+      "caption": "A reply for each answer"
+    },
+    {
+      "src": "/images/previews/muse-workroom-guide.webp",
+      "alt": "Guide page that explains the rules, the answers and which reply fits",
+      "caption": "The guide for the month"
+    },
+    {
+      "src": "/images/previews/muse-workroom-clinic.webp",
+      "alt": "Page to prepare a case for a group call, with the request, the problem and one question",
+      "caption": "Your case for the clinic"
+    },
+    {
+      "src": "/images/previews/muse-workroom-welcome.webp",
+      "alt": "Welcome page with what members get each month and the house rules",
+      "caption": "What you get, and the house rules"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "When does the Workroom open?",
+      "a": "When the dates of the first three clinics are fixed. Until then you can see here what the first month looks like, but you cannot join yet."
+    },
+    {
+      "q": "Is this a subscription?",
+      "a": "Yes, $15 for each month. You can stop before the next payment, and you keep all tools that you have received."
+    },
+    {
+      "q": "Is it still a test?",
+      "a": "Yes. We start with at most 25 people and for three months. After that we decide if it goes on, and we tell members a month before if it ends."
+    },
+    {
+      "q": "What if I cannot come to the call?",
+      "a": "Send your case two days before. You will find our thoughts on it in the notes."
+    },
+    {
+      "q": "Will there be a new tool every month?",
+      "a": "That is the plan while the Workroom is open. The tool for the first month is ready. We show later ones only when they are built and tested."
+    },
+    {
+      "q": "Are the calls recorded?",
+      "a": "No. People talk about real customers and prices. You get written notes without names."
+    },
+    {
+      "q": "Which programs do I need?",
+      "a": "Something that opens Excel and Word files, and a browser for the call. We tested the workbook in LibreOffice, and not in Microsoft Excel or Google Sheets."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Muse Workroom: Monthly Membership for Solo Businesses",
+    "what": "A monthly membership for freelancers and solo businesses: one tool, one small group call.",
+    "description": "A monthly membership for freelancers and solo business owners: one new tool and one small group call each month. Month 1: should I take this job?"
+  }
+}
