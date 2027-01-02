@@ -32,15 +32,15 @@
   ],
   "included": [
     {
-      "title": "The Notion template",
+      "title": "The Notion template (by link)",
       "detail": "A home page, four connected lists (notes, tasks, projects, topics), a ten-minute start and a weekly look back."
     },
     {
-      "title": "Five half-written pages",
+      "title": "Five half-written pages (in the template)",
       "detail": "For a meeting, a source, a how-to, a decision and a new project."
     },
     {
-      "title": "The filled example",
+      "title": "The filled example (by link)",
       "detail": "The same template with six projects, 11 tasks and 14 notes of an invented translator who is moving house."
     },
     {
@@ -54,7 +54,6 @@
   ],
   "format": {
     "pages": 12,
-    "files": 1,
     "summary": "One ZIP download: a guide (PDF) with the links to the Notion template and the example, and a walk-through video (MP4).",
     "video": {
       "src": "/videos/notion-brain-walk-through.mp4",
@@ -166,7 +165,7 @@
     },
     {
       "q": "Do I need a paid Notion plan?",
-      "a": "No, you can start on the free one. But free accounts for one person that were opened since 23 November 2026 can hold 5,000 blocks, and each paragraph counts as one. At ten blocks a day that is about sixteen months. Older free accounts and paid plans have no limit. This was so in December 2026; look at Notion’s page about block usage before you buy."
+      "a": "No, you can start on the free one. But free accounts for one person that were opened since 23 November 2026 can hold 5,000 blocks, and each paragraph counts as one. At ten blocks a day that is about sixteen months. Older free accounts and paid plans have no block limit. This was so in December 2026; look at Notion’s page about block usage before you buy."
     },
     {
       "q": "How do I get the template into my Notion?",
@@ -174,7 +173,7 @@
     },
     {
       "q": "Does it work on a phone?",
-      "a": "Yes, in the Notion app. Copy it on a computer first. We checked it through Notion’s own connection and not on a row of phones."
+      "a": "Notion has a phone app, and the template should open there. We have not tried it on a phone yet. Copy it on a computer first."
     },
     {
       "q": "How is the search different?",
