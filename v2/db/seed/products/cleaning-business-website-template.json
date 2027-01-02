@@ -1,0 +1,210 @@
+{
+  "name": "Cleaning Business Website Template",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 12,
+  "buyLabel": "Buy the template",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Fill in one form and get a finished website for your cleaning business: 15 to 18 pages, with the words already written. No monthly fee to us.",
+  "overview": [
+    "Most templates give you an empty page that looks good. Here the page is full. Eight cleaning services are written out, with what is included, what is not, and the questions people ask before they let somebody into their home.",
+    "You fill in a form on your computer and watch the site change. Then one button saves it as ordinary files, which nearly every web host can show. To change a price later, open your settings and save again."
+  ],
+  "benefits": [
+    "Have a complete site without writing it from nothing",
+    "Show prices, and a calculator with your own numbers",
+    "Get requests by WhatsApp, email or a form service",
+    "Tell people what is included before they argue about it",
+    "Change anything yourself, without code",
+    "Own the files, and move to another host when you like"
+  ],
+  "forWho": [
+    "Cleaners and small cleaning businesses without a website",
+    "Businesses whose old site says too little",
+    "People who build a first site for a friend who cleans"
+  ],
+  "notFor": [
+    "Anyone who needs online booking, payment or customer accounts. The site takes requests, and you answer them.",
+    "Other trades. The words are about cleaning."
+  ],
+  "included": [
+    {
+      "title": "Website Maker (one file for your browser)",
+      "detail": "A form on the left, your site on the right, and a list of what is left to do."
+    },
+    {
+      "title": "The website it writes (15 to 18 pages)",
+      "detail": "Start, services, a page for each service, prices with calculator, areas, about, questions, contact, privacy and a page for wrong addresses."
+    },
+    {
+      "title": "Eight services, written out",
+      "detail": "Regular, deep, moving out, offices, after building work, holiday homes, carpets and windows. Every word can be changed."
+    },
+    {
+      "title": "Three looks and six colour sets",
+      "detail": "With drawings that work without photos. Or add your logo, photos and colours."
+    },
+    {
+      "title": "Three finished examples",
+      "detail": "The whole site of an invented business, in each look."
+    },
+    {
+      "title": "Guide (PDF) and walk-through video (1 min 37 s)",
+      "detail": "Publishing, your own address, the form, and being found. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the maker (HTML), three example websites, a guide (PDF) and a walk-through video (MP4).",
+    "video": {
+      "src": "/videos/cleaning-website-walk-through.mp4",
+      "poster": "/images/previews/cleaning-website-video.webp",
+      "length": "1 min 37 s",
+      "size": "2.4 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Cleaning Business Website",
+          "text": "One form on the left. Your finished site on the right."
+        },
+        {
+          "title": "Fill in your business",
+          "text": "Name, town, phone. The site changes while you type."
+        },
+        {
+          "title": "See what is left to do",
+          "text": "The list tells you what is missing, or still from the example."
+        },
+        {
+          "title": "Choose a look",
+          "text": "Three looks and six colour sets, or your own colours and photos."
+        },
+        {
+          "title": "Services with words",
+          "text": "Eight services: what is included, what is not, and three questions each."
+        },
+        {
+          "title": "Keep only true promises",
+          "text": "Your site says what you will do. Delete what you will not."
+        },
+        {
+          "title": "A price calculator",
+          "text": "Visitors type their rooms and see a guess, from your numbers."
+        },
+        {
+          "title": "A form that needs no set-up",
+          "text": "It writes the message. The visitor sends it by WhatsApp or email."
+        },
+        {
+          "title": "Window",
+          "text": "The first look. Press one button, and the whole site is saved."
+        },
+        {
+          "title": "Linen",
+          "text": "The same words, warm and quiet."
+        },
+        {
+          "title": "Tiles",
+          "text": "And strong and clear. Put the folder on any web host."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open Website-Maker.html on a computer. The guide shows how to put your site on the internet."
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 39,
+    "ngn": 54600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/cleaning-website-cover-900.webp",
+    "small": "/images/products/cleaning-website-cover-480.webp",
+    "alt": "Cover of the Cleaning Business Website: a browser window drawn as a real window with morning light",
+    "width": 900,
+    "height": 1273,
+    "ground": "champagne"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/cleaning-website-maker.webp",
+      "alt": "Website maker with a form on the left and a finished cleaning website on the right",
+      "caption": "The form, and your site beside it"
+    },
+    {
+      "src": "/images/previews/cleaning-website-linen.webp",
+      "alt": "Cleaning website in warm colours with a drawing of a window, a bucket and a plant",
+      "caption": "The look called Linen"
+    },
+    {
+      "src": "/images/previews/cleaning-website-tiles.webp",
+      "alt": "Cleaning website in blue with a large headline and a drawn room",
+      "caption": "The look called Tiles"
+    },
+    {
+      "src": "/images/previews/cleaning-website-service.webp",
+      "alt": "Service page for regular home cleaning beside the form that changes its words",
+      "caption": "Every service can be changed"
+    },
+    {
+      "src": "/images/previews/cleaning-website-price.webp",
+      "alt": "Price list and calculator for a cleaning business website",
+      "caption": "Prices and calculator"
+    },
+    {
+      "src": "/images/previews/cleaning-website-phone.webp",
+      "alt": "Quote form of a cleaning website on a phone",
+      "caption": "The quote form on a phone"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "How much does a cleaning business website cost?",
+      "a": "This template costs one price, once. After that you pay for your web address each year and, depending on the service you choose, for hosting. Some hosts have free plans: check that they allow business sites."
+    },
+    {
+      "q": "Do I need WordPress, Wix or code?",
+      "a": "No. The maker runs in your browser and saves ordinary web files. You upload the folder to a host. The guide shows the steps."
+    },
+    {
+      "q": "Is there a quote form?",
+      "a": "Yes. It asks for rooms, area and service. Without any set-up, it writes the message, and the visitor sends it by WhatsApp or email. Or you connect a form service, which delivers it to your mailbox."
+    },
+    {
+      "q": "Does it work on phones?",
+      "a": "The website does: we checked every page from 320 to 1,280 pixels wide. Use the maker itself on a computer."
+    },
+    {
+      "q": "Will I be on the first page of Google?",
+      "a": "Nobody can promise that. The site has clean titles, a page for each service, business details for search engines and a sitemap. The guide lists what else helps."
+    },
+    {
+      "q": "Are there photos of cleaners?",
+      "a": "No. You get drawings in your colours, and a place for your own photos, which people trust more."
+    },
+    {
+      "q": "Can I use it for several businesses?",
+      "a": "One copy is for one business. If you make sites for others, please buy one for each."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Cleaning Business Website Template with the Words Written",
+    "what": "A cleaning business website template with the words written: services, prices, quote form, areas and questions.",
+    "description": "Cleaning business website template: fill in one form, get 15 to 18 finished pages with services, prices, calculator and quote form. No code, yours to keep."
+  }
+}
