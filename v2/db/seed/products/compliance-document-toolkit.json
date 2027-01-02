@@ -1,0 +1,216 @@
+{
+  "name": "Small-Firm Toolkit for Cyber Essentials",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 14,
+  "buyLabel": "Get the toolkit",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Prepare for Cyber Essentials without sixty policies: ten short Word files, and a workbook that shows what is missing. For small firms.",
+  "overview": [
+    "A customer asks for Cyber Essentials, and you look after the IT next to your real work. Big toolkits give you sixty documents. Most of them are not what you need: you need to know which laptop is too old, who still has an account, and if the updates come in time.",
+    "This toolkit follows the requirements in version 3.3, which has applied since April 2026. You fill in lists, and the workbook says in red what is left to do. Ten short files cover the rules, the forms and the letters. We have no connection with the NCSC or IASME, and the kit does not promise that you pass."
+  ],
+  "benefits": [
+    "See on one page what is missing in each of the five controls",
+    "Find devices and programs that their makers no longer support",
+    "Count the 14 days for serious updates",
+    "Close accounts of people who left, and prove it",
+    "Ask your IT firm the right six questions",
+    "Show the director what to look at before they sign"
+  ],
+  "forWho": [
+    "Firms with up to about 20 people that prepare for Cyber Essentials",
+    "The person in the office who “also does the IT”",
+    "Small firms outside the UK that want a simple order for their IT"
+  ],
+  "notFor": [
+    "Anyone who needs Cyber Essentials Plus, ISO 27001 or the GDPR covered",
+    "Firms that run their own servers or write software. You need a specialist."
+  ],
+  "included": [
+    {
+      "title": "Workbook with eight sheets (Excel)",
+      "detail": "How far are we, the check with thirty points, devices, software, cloud, accounts, updates, firewall."
+    },
+    {
+      "title": "How we keep our IT safe (Word, 2 pages)",
+      "detail": "Five habits for the whole team, and what nobody does."
+    },
+    {
+      "title": "Scope, and the page for the director",
+      "detail": "What is inside and outside, and what to check before the signature."
+    },
+    {
+      "title": "People come and go",
+      "detail": "The process for accounts, with a form for the first and for the last day."
+    },
+    {
+      "title": "Passwords, updates and own phones",
+      "detail": "One page each, for the wall or as an agreement."
+    },
+    {
+      "title": "Firewall and emergencies",
+      "detail": "A yes with a reason for each opening, and one page for the first ten minutes."
+    },
+    {
+      "title": "Three letters",
+      "detail": "To your IT firm, to a service on the internet, and to your team."
+    },
+    {
+      "title": "Filled example",
+      "detail": "Seven Word files and the workbook of Marrow & Finch, an invented joinery with nine people."
+    },
+    {
+      "title": "Guide (PDF)",
+      "detail": "A plan for four weeks, the five controls in plain words, and the proof to collect."
+    },
+    {
+      "title": "Walk-through video (1 min 12 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 5,
+    "files": 11,
+    "summary": "One ZIP download: Word, Excel, PDF and a short video.",
+    "video": {
+      "src": "/videos/cyber-essentials-toolkit-walk-through.mp4",
+      "poster": "/images/previews/cyber-essentials-toolkit-video.webp",
+      "length": "1 min 12 s",
+      "size": "1.9 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Small-Firm Toolkit for Cyber Essentials",
+          "text": "Thirty points, ten short files, one workbook."
+        },
+        {
+          "title": "First: what is inside?",
+          "text": "Write the scope in plain words. Private phones with work e-mail count too."
+        },
+        {
+          "title": "List your devices",
+          "text": "The workbook says which ones to replace, and what to switch on."
+        },
+        {
+          "title": "The second step, everywhere",
+          "text": "Each service on the internet is one line. Red is work."
+        },
+        {
+          "title": "It counts the 14 days",
+          "text": "Serious updates have to be installed in two weeks."
+        },
+        {
+          "title": "Thirty points, and your proof",
+          "text": "In our own words, after version 3.3 of the requirements."
+        },
+        {
+          "title": "How far are we?",
+          "text": "One page shows what is left."
+        },
+        {
+          "title": "Before the director signs",
+          "text": "Six things to look at, not only to ask about."
+        },
+        {
+          "title": "Begin with the list",
+          "text": "Only a certification body can say if you pass. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 39,
+    "ngn": 54600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/cyber-essentials-toolkit-cover-900.webp",
+    "small": "/images/products/cyber-essentials-toolkit-cover-480.webp",
+    "alt": "Cover of Small-Firm Toolkit for Cyber Essentials: five rings of pages around a small lit door",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-progress.webp",
+      "alt": "Overview of the five Cyber Essentials controls with open points marked in red",
+      "caption": "One page shows what is left"
+    },
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-devices.webp",
+      "alt": "List of eight devices with support dates and what to switch on or replace",
+      "caption": "Each device is one line"
+    },
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-updates.webp",
+      "alt": "List of serious updates with the last day and the state",
+      "caption": "It counts the 14 days"
+    },
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-people.webp",
+      "alt": "Process for accounts with a filled form for a new colleague",
+      "caption": "People come and go"
+    },
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-director.webp",
+      "alt": "Filled page for the director with six checks before signing",
+      "caption": "Before the director signs"
+    },
+    {
+      "src": "/images/previews/cyber-essentials-toolkit-guide.webp",
+      "alt": "Guide page with a plan for four weeks",
+      "caption": "A plan for four weeks"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Does this toolkit give me the Cyber Essentials certificate?",
+      "a": "No. Only a certification body can give it, and you pay them separately. The toolkit helps you to get ready and to find what is missing."
+    },
+    {
+      "q": "Which version of Cyber Essentials does it follow?",
+      "a": "Requirements for IT Infrastructure, version 3.3, for assessments opened after 26 April 2026. We read it on 1 January 2027. Check on the official page that it is still valid."
+    },
+    {
+      "q": "Has an assessor checked it?",
+      "a": "Not yet. We plan that check before we start to sell it."
+    },
+    {
+      "q": "Do private phones count?",
+      "a": "Yes, if somebody reads work e-mail or opens work files on them. File 06 is an agreement for this case."
+    },
+    {
+      "q": "Is it useful outside the UK?",
+      "a": "The certificate is a UK scheme. The lists and rules help any small firm, but other countries and customers may ask for other papers."
+    },
+    {
+      "q": "Do I need an IT specialist?",
+      "a": "For an office with laptops, phones and services on the internet, often not, we think. With own servers or your own software, yes."
+    },
+    {
+      "q": "Which programs do I need?",
+      "a": "Something that opens Word and Excel files. We tested in LibreOffice, and not in Microsoft Office or Google files."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Cyber Essentials Templates for Small Firms, Version 3.3",
+    "what": "Cyber Essentials templates and checklist workbook for small firms, version 3.3.",
+    "description": "Cyber Essentials templates for small firms: ten short Word files and a checklist workbook for version 3.3, with devices, accounts and 14-day updates."
+  }
+}
