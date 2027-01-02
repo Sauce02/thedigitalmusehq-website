@@ -1,0 +1,216 @@
+{
+  "name": "AI Ground Rules Kit",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 6,
+  "buyLabel": "Get the kit",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "An AI policy for small teams that people really read: two pages, a tool register, a 30-minute training and a maker that writes your version.",
+  "overview": [
+    "Your team is already using AI. Somebody pastes a customer’s letter into a free tool, and nobody has said if that is allowed. Long policies do not help, because nobody reads them.",
+    "This kit has ten short files for firms with 2 to 50 people. You answer a few questions, and the rule maker writes two pages in plain words. A register decides what may go into which tool, and ten slides explain it all to your team in 30 minutes."
+  ],
+  "benefits": [
+    "Write your own AI rules from a few answers, and save them as Word",
+    "Decide for each tool what may go in, with six yes or no points",
+    "Check a new idea with seven questions before somebody starts",
+    "Train your team in 30 minutes and keep the signatures in one list",
+    "Know what to do on the day when something goes wrong",
+    "Tell customers the truth about AI with words that are ready"
+  ],
+  "forWho": [
+    "Owners and managers of firms with 2 to 50 people",
+    "Agencies, accountants, charities, shops and trades that use finished AI tools",
+    "Anyone who was asked by a customer “do you have an AI policy?”"
+  ],
+  "notFor": [
+    "Firms that build AI, or that let AI decide about people. You need a lawyer first.",
+    "Anyone who needs a document that proves that a law is fulfilled."
+  ],
+  "included": [
+    {
+      "title": "Rule maker (works in the browser)",
+      "detail": "Answers on the left, two pages of rules on the right. Save as Word, copy or print. Works without the internet, and sends nothing."
+    },
+    {
+      "title": "Our AI ground rules (Word, 2 pages)",
+      "detail": "Five rules, what to do when something goes wrong, and who is responsible."
+    },
+    {
+      "title": "Yes, ask, no (Word, 1 page)",
+      "detail": "Sixteen cases from daily work, and space for your own."
+    },
+    {
+      "title": "AI register (Excel)",
+      "detail": "Four sheets: tools, uses, people, and what went wrong. Green fields give the answer."
+    },
+    {
+      "title": "Six more Word files",
+      "detail": "Customer data, signature page with three questions, quick check, note for mistakes, words for customers, and the check every three months."
+    },
+    {
+      "title": "Training (PowerPoint, 10 slides)",
+      "detail": "30 minutes with notes for the speaker and six cases to decide together."
+    },
+    {
+      "title": "Poster (PDF, A4)",
+      "detail": "“Before you paste it into AI”: four questions for the wall."
+    },
+    {
+      "title": "Filled example",
+      "detail": "Seven files of Birch Lane Accounts, an invented firm with six people."
+    },
+    {
+      "title": "Guide and country notes (PDF)",
+      "detail": "The plan for one afternoon, and what to ask about in the UK, the EU, the US and Canada."
+    },
+    {
+      "title": "Walk-through video (1 min 15 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 8,
+    "files": 10,
+    "summary": "One ZIP download: Word, Excel, PowerPoint, PDF, one page for the browser and a short video.",
+    "video": {
+      "src": "/videos/ai-ground-rules-walk-through.mp4",
+      "poster": "/images/previews/ai-ground-rules-video.webp",
+      "length": "1 min 15 s",
+      "size": "2.2 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "AI Ground Rules Kit",
+          "text": "Safe AI use for a small team, agreed in one afternoon."
+        },
+        {
+          "title": "Answer a few questions",
+          "text": "The rule maker writes two pages from your answers. It works without the internet."
+        },
+        {
+          "title": "Two pages that people read",
+          "text": "The same rules are there as a Word file. This is the filled example."
+        },
+        {
+          "title": "Yes, ask, no",
+          "text": "One page for the wall. Add two cases from your own work."
+        },
+        {
+          "title": "What may go into which tool?",
+          "text": "Six answers for each tool. The green field decides."
+        },
+        {
+          "title": "Check a new idea first",
+          "text": "Seven questions. Red means stop."
+        },
+        {
+          "title": "Train in 30 minutes",
+          "text": "Ten slides with notes for the speaker, and six cases to decide."
+        },
+        {
+          "title": "And when something goes wrong",
+          "text": "A note for the same day, without guilt."
+        },
+        {
+          "title": "This week",
+          "text": "Have your two pages checked by somebody who knows your law. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 39,
+    "ngn": 54600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/ai-ground-rules-cover-900.webp",
+    "small": "/images/products/ai-ground-rules-cover-480.webp",
+    "alt": "Cover of AI Ground Rules Kit: ten fans of pages in a ring around a gold circle with one closed document",
+    "width": 900,
+    "height": 1273,
+    "ground": "navy"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/ai-ground-rules-maker.webp",
+      "alt": "Rule maker in the browser, with questions on the left and the finished AI rules on the right",
+      "caption": "Answer on the left, read your rules on the right"
+    },
+    {
+      "src": "/images/previews/ai-ground-rules-yes-ask-no.webp",
+      "alt": "One page with cases for AI at work in three groups: yes, ask first and never",
+      "caption": "One page for the wall"
+    },
+    {
+      "src": "/images/previews/ai-ground-rules-register.webp",
+      "alt": "Register with four AI tools, six yes or no points and a green answer for each",
+      "caption": "The register decides what may go in"
+    },
+    {
+      "src": "/images/previews/ai-ground-rules-training.webp",
+      "alt": "Training slide with six cases: yes, ask or no",
+      "caption": "Six cases for the team"
+    },
+    {
+      "src": "/images/previews/ai-ground-rules-countries.webp",
+      "alt": "Guide page with notes on AI rules in the UK, the EU and the US",
+      "caption": "Country notes, with the places to look"
+    },
+    {
+      "src": "/images/previews/ai-ground-rules-poster.webp",
+      "alt": "Poster with four questions before you paste something into AI",
+      "caption": "The poster"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Is this legal advice?",
+      "a": "No. It is a practical start that you have checked by an adviser in your country. The guide has a list of questions for that talk. No lawyer has checked the kit yet. We plan that check before we start to sell it."
+    },
+    {
+      "q": "How long does it take to write our AI policy?",
+      "a": "We planned one afternoon for a team with up to ten tools. It is our estimate and not tested with real firms yet."
+    },
+    {
+      "q": "Does it cover the EU AI Act?",
+      "a": "The country notes name the points that meet small firms most often: the knowledge of your people, telling people that it is a machine, and the dates. They do not replace a check of your own case."
+    },
+    {
+      "q": "Which AI tools does it work with?",
+      "a": "With all of them, because the rules do not name a product. You write your own list and answer six points for each tool."
+    },
+    {
+      "q": "Where does the rule maker save my answers?",
+      "a": "Only in your browser on your computer. It has no connection to us or to anybody else, and one button empties it."
+    },
+    {
+      "q": "Which programs do I need?",
+      "a": "Something that opens Word, Excel and PowerPoint files, and a browser. We tested in LibreOffice and Chromium, and not in Microsoft Office, Google files or Safari."
+    },
+    {
+      "q": "May I use it in more than one firm?",
+      "a": "The price is for one firm. Write to us if you want to use it for your customers."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "AI Policy Template for Small Business: 2 Pages + Training",
+    "what": "AI policy template for small teams, with tool register, training slides and rule maker.",
+    "description": "An AI policy template for small business that people read: two pages, a tool register, staff training slides and a maker that writes your version."
+  }
+}
