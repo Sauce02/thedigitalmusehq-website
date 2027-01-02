@@ -1,0 +1,201 @@
+{
+  "name": "Client Agreements: England and Wales",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 27,
+  "buyLabel": "Get the agreements",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Five agreements for coaches, designers, web makers, agencies and consultants, with eight helpers and a calculator for late invoices.",
+  "overview": [
+    "Most trouble with a client starts with something that nobody wrote down: how many rounds, who brings the texts, what happens if the money is late. These five agreements put the facts of the job in one table, and the rules in short sentences under it.",
+    "Each paper has a filled example, and the guide gives a reason for every clause, so you can answer when a client asks. The agreement desk leads you to the right paper with seven questions, and works out the interest on a late invoice. It also tells you when these papers do not fit."
+  ],
+  "benefits": [
+    "Know in two minutes which paper you need",
+    "Show what is included, and what is not",
+    "Say what happens when texts or payments come late",
+    "Work out interest and the fixed sum for a late invoice",
+    "Explain every clause in your own words",
+    "Write the three letters that come before a claim"
+  ],
+  "forWho": [
+    "Coaches and trainers with business clients",
+    "Designers, web makers, agencies and consultants",
+    "Small businesses in England and Wales"
+  ],
+  "notFor": [
+    "Clients who buy as private persons",
+    "Scotland, Northern Ireland and other countries",
+    "Anyone who needs legal advice for a certain case"
+  ],
+  "included": [
+    {
+      "title": "Five agreements (Word)",
+      "detail": "Coaching and training, design project, website and care, monthly retainer, consulting."
+    },
+    {
+      "title": "Five helpers (Word)",
+      "detail": "Change note, data processing terms, confidentiality, working with another freelancer, and notice to end."
+    },
+    {
+      "title": "Three letters for late payments (Word)",
+      "detail": "First reminder, second letter with interest, and a letter before a claim to a company."
+    },
+    {
+      "title": "13 filled examples (Word)",
+      "detail": "The same papers with invented people and numbers."
+    },
+    {
+      "title": "Agreement desk (works in the browser)",
+      "detail": "Seven questions to the right paper, and a calculator for late invoices. It saves nothing."
+    },
+    {
+      "title": "Guide (5 pages, PDF)",
+      "detail": "When not to use the papers, a reason for every clause, and what to do when the money does not come."
+    },
+    {
+      "title": "Walk-through video (1 min 4 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 36,
+    "files": 26,
+    "summary": "One ZIP download: Word files, a PDF guide, one page for the browser and a short video.",
+    "video": {
+      "src": "/videos/client-agreements-walk-through.mp4",
+      "poster": "/images/previews/client-agreements-video.webp",
+      "length": "1 min 4 s",
+      "size": "2.4 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Client Agreements",
+          "text": "For small businesses in England and Wales that work for other businesses."
+        },
+        {
+          "title": "Find the right paper",
+          "text": "Seven questions, and a stop sign when these papers do not fit."
+        },
+        {
+          "title": "The facts first",
+          "text": "What the client gets, dates and price, in one table."
+        },
+        {
+          "title": "Then clear terms",
+          "text": "Short sentences with numbers, so that you can point to them."
+        },
+        {
+          "title": "When the work grows",
+          "text": "A change note, before you start."
+        },
+        {
+          "title": "When the money is late",
+          "text": "Three letters, with sums that you can work out in a minute."
+        },
+        {
+          "title": "A reason for every clause",
+          "text": "And what you can say if the client wants to change it."
+        },
+        {
+          "title": "Read the guide first",
+          "text": "General information, not legal advice. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 39,
+    "ngn": 54600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/client-agreements-cover-900.webp",
+    "small": "/images/products/client-agreements-cover-480.webp",
+    "alt": "Cover of Client Agreements: two fans of leaves that meet in one point, on navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "navy"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/client-agreements-agreement.webp",
+      "alt": "First page of a design project agreement with the two businesses and a table of key facts",
+      "caption": "Design project agreement, filled in"
+    },
+    {
+      "src": "/images/previews/client-agreements-desk.webp",
+      "alt": "Agreement desk with seven questions and a calculator for a late invoice",
+      "caption": "The agreement desk"
+    },
+    {
+      "src": "/images/previews/client-agreements-terms.webp",
+      "alt": "Clauses about payment, late payment and who owns the work",
+      "caption": "Short clauses with numbers"
+    },
+    {
+      "src": "/images/previews/client-agreements-letter.webp",
+      "alt": "Letter with a table of invoice, interest and fixed sum",
+      "caption": "The second letter"
+    },
+    {
+      "src": "/images/previews/client-agreements-data.webp",
+      "alt": "Data processing terms with a table about the data",
+      "caption": "Data processing terms"
+    },
+    {
+      "src": "/images/previews/client-agreements-guide.webp",
+      "alt": "Guide page with a reason for each clause",
+      "caption": "A reason for every clause"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Did a solicitor write these agreements?",
+      "a": "No. We wrote them from public sources. A solicitor of England and Wales has to check and correct them before we start to sell them. Until then they are not on sale."
+    },
+    {
+      "q": "Is this legal advice?",
+      "a": "No. It is general information and a starting point. For a large or unusual job, ask a solicitor."
+    },
+    {
+      "q": "Can I use them with private clients?",
+      "a": "No. Private persons have more rights, such as 14 days to cancel many contracts made online. These papers do not cover that."
+    },
+    {
+      "q": "Do they work outside England and Wales?",
+      "a": "No. They name the law and the courts of England and Wales."
+    },
+    {
+      "q": "How is this different from the Freelance Client Kit?",
+      "a": "The Client Kit has one general agreement and papers for the whole client journey, for any country. This set has five agreements for certain kinds of work under one law, and a guide to every clause."
+    },
+    {
+      "q": "How much interest can I ask for when a client pays late?",
+      "a": "Between businesses, the law allows 8% over the base rate of the Bank of England and a fixed sum of £40, £70 or £100, if your agreement has no other rate. The calculator does the sum."
+    },
+    {
+      "q": "Which programs do I need?",
+      "a": "Something that opens Word files, a PDF reader and a browser. We tested the Word files in LibreOffice, and not yet in Microsoft Word."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Client Agreement Templates for England and Wales",
+    "what": "Five client agreements for small businesses, with letters for late payment.",
+    "description": "Client agreement templates for England and Wales: coaching, design, web, retainer, consulting, a guide to every clause and a late payment calculator."
+  }
+}
