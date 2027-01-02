@@ -1,0 +1,200 @@
+{
+  "name": "Find It Again",
+  "kind": "download",
+  "collection": "ai-productivity",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 16,
+  "buyLabel": "Buy the template",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "A second brain for Notion, for one person. Write a note down once, and find it with the words of the problem that you have on that day.",
+  "overview": [
+    "Most second brains are good at taking notes in. Two years later you need the plumber who came on a Sunday, and you do not remember his name. Here each note has a field called “I will need this when”. You wrote “water, leak, emergency” there, so you type “leak”, and there he is.",
+    "Tasks, projects and topics hang together with the notes. One home page shows what is for today, the next step of each project, and the notes that wanted to come back."
+  ],
+  "benefits": [
+    "Write a note with only a title, and sort it later",
+    "Find it with a word from the problem, and not with its name",
+    "See the next step of each project without writing it twice",
+    "Let a note come back on a day that you choose",
+    "Look back in fifteen minutes a week, on one page",
+    "Start with an empty copy or look into a filled one"
+  ],
+  "forWho": [
+    "People who use Notion, or want to, and lose things in it",
+    "Anyone with notes in four apps and two notebooks",
+    "People who stopped using a larger system because it was too much work"
+  ],
+  "notFor": [
+    "Teams. It is made for one person and has no rules for sharing work.",
+    "Passwords, card numbers and papers about your health. They belong in a safer place.",
+    "People who want to write a great deal on a new free Notion account. Notion gives those 5,000 blocks."
+  ],
+  "included": [
+    {
+      "title": "The Notion template (by link)",
+      "detail": "A home page, four connected lists (notes, tasks, projects, topics), a ten-minute start and a weekly look back."
+    },
+    {
+      "title": "Five half-written pages (in the template)",
+      "detail": "For a meeting, a source, a how-to, a decision and a new project."
+    },
+    {
+      "title": "The filled example (by link)",
+      "detail": "The same template with six projects, 11 tasks and 14 notes of an invented translator who is moving house."
+    },
+    {
+      "title": "Guide (12 pages, PDF)",
+      "detail": "How to copy it, set it up, search, change it, and what the free plan of Notion holds. With three AI prompts."
+    },
+    {
+      "title": "Walk-through video (1 min 41 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 12,
+    "summary": "One ZIP download: a guide (PDF) with the links to the Notion template and the example, and a walk-through video (MP4).",
+    "video": {
+      "src": "/videos/notion-brain-walk-through.mp4",
+      "poster": "/images/previews/notion-brain-video.webp",
+      "length": "1 min 41 s",
+      "size": "2.3 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Find It Again",
+          "text": "A second brain for Notion. Write it down once, and find it on the day you need it."
+        },
+        {
+          "title": "One page to open",
+          "text": "The pictures in this video are drawn from the template. Mara and her notes are invented."
+        },
+        {
+          "title": "Write it down",
+          "text": "Press New and write a title. You sort it later, or never."
+        },
+        {
+          "title": "The next step writes itself",
+          "text": "Each project shows what to do now, and says so when there is nothing."
+        },
+        {
+          "title": "A project knows its tasks",
+          "text": "Open it and press the tab Tasks. The notes are one tab further."
+        },
+        {
+          "title": "The field that matters",
+          "text": "What is happening on the day when you need this note? Write those words."
+        },
+        {
+          "title": "Two years later",
+          "text": "You have forgotten his name. You type “leak”, and there he is."
+        },
+        {
+          "title": "Notes that come back",
+          "text": "Give a note a date, and on that day it waits on your home page."
+        },
+        {
+          "title": "Fifteen minutes a week",
+          "text": "One page, from the top to the bottom. Then close it."
+        },
+        {
+          "title": "Five kinds of note",
+          "text": "Four of them have a page that is half written for you."
+        },
+        {
+          "title": "Get your copy",
+          "text": "Open the guide and press the first link. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 19,
+    "ngn": 26600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/notion-brain-cover-900.webp",
+    "small": "/images/products/notion-brain-cover-480.webp",
+    "alt": "Cover of Find It Again: many loose pages in a slow whirl, and one dark page that stands up in the middle",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/notion-brain-home.webp",
+      "alt": "Home page with new notes, tasks for today, notes that come back and three projects with their next step",
+      "caption": "The home page, drawn from the filled example"
+    },
+    {
+      "src": "/images/previews/notion-brain-note.webp",
+      "alt": "Note about a plumber with the field I will need this when filled with water, leak, sink, tap, emergency, Sunday",
+      "caption": "One note, and the field that matters"
+    },
+    {
+      "src": "/images/previews/notion-brain-project.webp",
+      "alt": "Project page with what done means, its next step and a table of five tasks",
+      "caption": "A project and its tasks"
+    },
+    {
+      "src": "/images/previews/notion-brain-kinds.webp",
+      "alt": "Notes in five columns: idea, meeting, source, how-to and decision",
+      "caption": "Five kinds of note"
+    },
+    {
+      "src": "/images/previews/notion-brain-week.webp",
+      "alt": "Weekly page with unsorted notes, projects and tasks that wait for somebody",
+      "caption": "Fifteen minutes a week"
+    },
+    {
+      "src": "/images/previews/notion-brain-guide.webp",
+      "alt": "Guide page about the words to write into the search field",
+      "caption": "From the guide"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Do I need a paid Notion plan?",
+      "a": "No, you can start on the free one. But free accounts for one person that were opened since 23 November 2026 can hold 5,000 blocks, and each paragraph counts as one. At ten blocks a day that is about sixteen months. Older free accounts and paid plans have no block limit. This was so in December 2026; look at Notion’s page about block usage before you buy."
+    },
+    {
+      "q": "How do I get the template into my Notion?",
+      "a": "The guide has a link. Open it in a browser, press Duplicate, and choose your workspace. Your copy is private."
+    },
+    {
+      "q": "Does it work on a phone?",
+      "a": "Notion has a phone app, and the template should open there. We have not tried it on a phone yet. Copy it on a computer first."
+    },
+    {
+      "q": "How is the search different?",
+      "a": "The search inside a Notion list reads titles and fields, and not the text inside a note. That is why this template has a field for the words that you will search for."
+    },
+    {
+      "q": "Is this the method from a book about second brains?",
+      "a": "No. It is our own, with four plain words: topic, project, task and note."
+    },
+    {
+      "q": "Can I change it?",
+      "a": "Yes, everything is open. The guide says which three fields to be careful with."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Notion Second Brain Template: Find It Again",
+    "what": "A second brain template for Notion with notes, tasks and projects.",
+    "description": "A Notion second brain template for one person: notes you find by the problem, tasks, projects with their next step, a weekly look back and a guide."
+  }
+}
