@@ -1,0 +1,204 @@
+{
+  "name": "Cleaning Business Social Media Pack",
+  "kind": "download",
+  "collection": "business-entrepreneurship",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 26,
+  "buyLabel": "Buy the pack",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "30 cleaning business social media posts and 12 stories you can edit, with captions, replies, a posting plan and a check for offers.",
+  "overview": [
+    "General template packs give you 300 squares that say “Your text here”. This one already knows your trade. It has the spray that needs time to work, the sofa with a story, and the question about who gets your key.",
+    "18 of the 30 posts are ready as pictures, so the first one can go out today. The plan puts a date on the rest and tells you which photos and permissions to collect first."
+  ],
+  "benefits": [
+    "Post today with one of 18 ready pictures",
+    "Change words, photos and colours in PowerPoint",
+    "Have a caption with a question for each post",
+    "Answer “Price?” in a way that gets you a visit",
+    "Ask for permission before you show somebody’s home",
+    "See if a discount costs more than the clean earns",
+    "Count which kind of post brings messages"
+  ],
+  "forWho": [
+    "People who run a cleaning business by themselves or with a small team",
+    "Cleaners who are good at the work and never know what to post",
+    "Anyone who looks after social media for a cleaning business"
+  ],
+  "notFor": [
+    "Businesses in another trade. The words are about cleaning.",
+    "Anyone who wants posts to be sent automatically. You post them yourself."
+  ],
+  "included": [
+    {
+      "title": "30 posts in three colours (PowerPoint)",
+      "detail": "1080 x 1350: tips, before and after, offers, questions, your team, and how you work."
+    },
+    {
+      "title": "12 stories in three colours (PowerPoint)",
+      "detail": "1080 x 1920: a free place, a poll, thank you, a day off and more."
+    },
+    {
+      "title": "18 ready pictures in three colours (PNG)",
+      "detail": "The posts that need no changes."
+    },
+    {
+      "title": "30 captions and 12 replies (Word)",
+      "detail": "From “Spray. Wait. Wipe.” to an answer for a complaint everybody can read."
+    },
+    {
+      "title": "Photo permission page (Word)",
+      "detail": "One page for customers, before you post pictures from their home."
+    },
+    {
+      "title": "Posting plan and offer check (Excel)",
+      "detail": "Dates for your weekdays, results for each kind of post, and three kinds of offers side by side."
+    },
+    {
+      "title": "Filled example, guide and video (1 min 35 s)",
+      "detail": "All posts for an invented business in Leeds, an eight-page guide, and a video with written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: six PowerPoint files, 54 PNG pictures, three Word files, one Excel file, two PDFs, two free fonts and a video (MP4).",
+    "pages": 30,
+    "files": 10,
+    "video": {
+      "src": "/videos/cleaning-social-walk-through.mp4",
+      "poster": "/images/previews/cleaning-social-video.webp",
+      "length": "1 min 35 s",
+      "size": "3.1 MB",
+      "uploaded": "2027-01-01",
+      "captions": [
+        {
+          "title": "Cleaning Business Social Media Pack",
+          "text": "30 posts, 12 stories, and the words to go with them."
+        },
+        {
+          "title": "Thirty posts",
+          "text": "Tips, people, offers and questions. All about cleaning, and not about “business”."
+        },
+        {
+          "title": "Made to be changed",
+          "text": "PowerPoint files. Click a word, and type. Here with the name of an invented business."
+        },
+        {
+          "title": "Three colours",
+          "text": "Or your own. Change the theme once, and all pages follow."
+        },
+        {
+          "title": "Twelve stories",
+          "text": "A free place, a poll, a thank-you, a day off."
+        },
+        {
+          "title": "A caption for each post",
+          "text": "Short, with a question at the end. The number is the same."
+        },
+        {
+          "title": "Answer faster",
+          "text": "Twelve replies, from “Price?” to a complaint everybody can read."
+        },
+        {
+          "title": "Ask before you show a home",
+          "text": "One page to sign for pictures."
+        },
+        {
+          "title": "Put a date on all thirty",
+          "text": "Choose your days. The plan also says what to get ready."
+        },
+        {
+          "title": "Check an offer first",
+          "text": "Here, a free hour costs more than the clean brings in."
+        },
+        {
+          "title": "See what works",
+          "text": "Count messages, and not likes."
+        },
+        {
+          "title": "Your turn",
+          "text": "Pick one ready picture, and post it today. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 9,
+    "ngn": 12600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/cleaning-social-cover-900.webp",
+    "small": "/images/products/cleaning-social-cover-480.webp",
+    "alt": "Cover of the Cleaning Business Social Media Pack: a broom made of paper leaves sweeping small leaves aside, on gold",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/cleaning-social-posts.webp",
+      "alt": "Ten cleaning business social media posts with tips, offers and questions",
+      "caption": "Posts 1 to 10, filled in for an invented business"
+    },
+    {
+      "src": "/images/previews/cleaning-social-stories.webp",
+      "alt": "Twelve story templates for a cleaning business in navy and peach",
+      "caption": "Twelve stories, in the Navy colours"
+    },
+    {
+      "src": "/images/previews/cleaning-social-captions.webp",
+      "alt": "Word page with captions for cleaning posts and lavender words to change",
+      "caption": "Captions"
+    },
+    {
+      "src": "/images/previews/cleaning-social-example.webp",
+      "alt": "Two cleaning posts next to their captions",
+      "caption": "Filled example: post and caption"
+    },
+    {
+      "src": "/images/previews/cleaning-social-offer.webp",
+      "alt": "Excel sheet that compares a discount, a free hour and a small extra",
+      "caption": "Offer check"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Which program do I need?",
+      "a": "PowerPoint, Google Slides or Canva. The files are PowerPoint files, and the others can open them. We tested them in LibreOffice, so look at the line breaks after you open them."
+    },
+    {
+      "q": "Can I use my own colours and logo?",
+      "a": "Yes. Change the theme colours once, and all pages follow. Put your logo next to the name at the bottom."
+    },
+    {
+      "q": "Are photos included?",
+      "a": "No. The pictures are drawings. Before and after posts have places for your own photos, which show your real work."
+    },
+    {
+      "q": "Will it bring me customers?",
+      "a": "We cannot promise that, and no cleaning business has used the pack yet. The plan helps you count messages and bookings, so that you can see it yourself."
+    },
+    {
+      "q": "May I use it for several businesses?",
+      "a": "One pack is for one cleaning business. If you work for more than one, please buy one for each."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "30 Cleaning Business Social Media Posts, Editable Templates",
+    "what": "Cleaning business social media posts to edit in PowerPoint, Google Slides or Canva, with captions, replies and a posting plan.",
+    "description": "30 cleaning business social media posts and 12 stories with captions, replies and a posting plan. Edit them in PowerPoint, Google Slides or Canva."
+  }
+}

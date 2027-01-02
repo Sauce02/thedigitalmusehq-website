@@ -1,0 +1,213 @@
+{
+  "name": "Automate Five Jobs",
+  "kind": "download",
+  "collection": "learning-professional-development",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 1,
+  "buyLabel": "Buy the course",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "An n8n course for beginners. In seven modules you build five automations yourself, two of them with AI, and you learn what to do when one stops.",
+  "overview": [
+    "Copying somebody else’s workflow is easy, until it stops on a Tuesday and you do not know why. In this course you build each one from an empty page, step by step, and you break it on purpose before it matters.",
+    "You begin with a note that only you receive. You end with an AI agent that looks up an order, writes an answer, and waits for your yes. Everything runs on practice data with your own email address, so no stranger gets a test message."
+  ],
+  "benefits": [
+    "Find out which of your jobs are worth automating, in hours and in money",
+    "Learn triggers, nodes, items, filters and expressions on real office jobs",
+    "Automate invoice reminders without reminding anyone twice",
+    "Let AI sort your messages, and give it marks before you trust it",
+    "Build an AI agent that can only see what it needs, and asks you first",
+    "Read an error message and know where to look"
+  ],
+  "forWho": [
+    "People who have never used n8n and want to understand what they build",
+    "Freelancers and small offices with the same jobs every week",
+    "Office staff and virtual assistants who want to offer automation as a skill"
+  ],
+  "notFor": [
+    "People who only want ready files. Our Automation Blueprints are nine finished workflows, and they cost less.",
+    "Developers. There is no code to write, and little that is new to them.",
+    "Anyone who needs a certificate or a teacher. There is neither."
+  ],
+  "included": [
+    {
+      "title": "Course book (47 pages, PDF)",
+      "detail": "Seven modules. Every field of every step, what to type and why, pictures of the real screens, exercises with answers, and a list of error messages."
+    },
+    {
+      "title": "Seven tutorial videos",
+      "detail": "One for each module, about 12 minutes together. Each step is shown on the real n8n screen with written captions. No sound."
+    },
+    {
+      "title": "Nine workflow files (JSON)",
+      "detail": "The five finished jobs to compare with yours, a set-up that makes practice tables, the marking workflow for AI, an alarm, and one that reads a mailbox."
+    },
+    {
+      "title": "Forty marked messages",
+      "detail": "To test how well your AI model sorts. Our small test model got 37 right, and the book shows the three mistakes."
+    },
+    {
+      "title": "Cost sheet (Excel)",
+      "detail": "Which job is worth it, when it has paid for itself, how many runs it uses, and what the AI costs."
+    },
+    {
+      "title": "Words to copy",
+      "detail": "All long texts and expressions, numbered like the steps in the book."
+    },
+    {
+      "title": "Walk-through video (1 min 51 s)",
+      "detail": "A quick look at the whole course."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: a PDF book, eight videos (MP4), nine n8n workflow files (JSON), an Excel sheet and a text file.",
+    "pages": 47,
+    "files": 11,
+    "video": {
+      "src": "/videos/five-jobs-walk-through.mp4",
+      "poster": "/images/previews/five-jobs-video.webp",
+      "length": "1 min 51 s",
+      "size": "2.8 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Automate Five Jobs",
+          "text": "Seven modules. Five automations that you build yourself, in n8n."
+        },
+        {
+          "title": "First: is it worth it?",
+          "text": "Three questions for each job, and a sheet that counts the hours."
+        },
+        {
+          "title": "Job 1 writes you a note",
+          "text": "Every Monday at eight: what is due, and what is late."
+        },
+        {
+          "title": "Every field is in the book",
+          "text": "What to choose, what to type, and why."
+        },
+        {
+          "title": "Job 2 takes requests",
+          "text": "A form on your website that tells you when it is urgent."
+        },
+        {
+          "title": "Job 3 reminds late payers",
+          "text": "Three reminders, a week apart, and never one too many."
+        },
+        {
+          "title": "You break it on purpose",
+          "text": "So you know the error before it matters."
+        },
+        {
+          "title": "Job 4 sorts messages with AI",
+          "text": "Then you give the AI marks, with forty messages."
+        },
+        {
+          "title": "Job 5 is an AI agent",
+          "text": "It looks up the order. It sees only the orders of this customer."
+        },
+        {
+          "title": "And it asks you first",
+          "text": "Nothing goes out without your yes."
+        },
+        {
+          "title": "When it breaks",
+          "text": "What n8n says, what it means, and what to do."
+        },
+        {
+          "title": "Begin with job 1",
+          "text": "Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 79,
+    "ngn": 110600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/five-jobs-cover-900.webp",
+    "small": "/images/products/five-jobs-cover-480.webp",
+    "alt": "Cover of Automate Five Jobs: five fans of paper leaves on sage, each larger than the one before, the last one in navy",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/five-jobs-agent.webp",
+      "alt": "AI agent workflow in n8n: trigger, order question, agent with a model and one tool, approval, answer",
+      "caption": "Job 5: the AI agent, with one tool"
+    },
+    {
+      "src": "/images/previews/five-jobs-ask-first.webp",
+      "alt": "Email with a customer question, a draft answer and the buttons I will answer myself and Send it",
+      "caption": "It asks you first"
+    },
+    {
+      "src": "/images/previews/five-jobs-invoice-reminders.webp",
+      "alt": "n8n workflow for invoice reminders with nine steps and a second road for errors",
+      "caption": "Job 3: invoice reminders"
+    },
+    {
+      "src": "/images/previews/five-jobs-step.webp",
+      "alt": "Course book page that explains the filter step with the fields to fill in and the n8n screen",
+      "caption": "Course book: every field of every step"
+    },
+    {
+      "src": "/images/previews/five-jobs-marks.webp",
+      "alt": "Course book page with the score of the AI sorter and its three mistakes",
+      "caption": "Giving the AI marks"
+    },
+    {
+      "src": "/images/previews/five-jobs-breaks.webp",
+      "alt": "Table of n8n error messages with their meaning and what to do",
+      "caption": "When it breaks"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Is n8n hard to learn?",
+      "a": "The first hour is the hardest, because of the words: workflow, trigger, node, item. Module 1 explains them, and job 1 uses each of them once. You do not write code. You do copy short expressions, and the book says what they do."
+    },
+    {
+      "q": "What do I need, and what does it cost?",
+      "a": "n8n, a mailbox that lets other programs send email, and for modules 5 and 6 an account with an AI company, where you pay for what you use. On 1 January 2027 n8n Cloud had a free trial of 14 days, and then cost from €20 a month, paid by the year. The Community Edition has no licence fee on your own computer or server."
+    },
+    {
+      "q": "How to automate invoice reminders with n8n?",
+      "a": "That is job 3. A clock starts the workflow, it reads the unpaid invoices, counts the days, chooses one of three texts, sends it, and writes down that it was sent. That last step keeps it from sending the same email tomorrow."
+    },
+    {
+      "q": "Which AI can I use?",
+      "a": "The files use the step for OpenAI, and n8n has the same kind of step for Anthropic, Google and others. We tested with one free model, Qwen3 4B, on our own computer. We have not run the course with paid models, so the first thing you do is give yours marks."
+    },
+    {
+      "q": "Has anyone taken this course yet?",
+      "a": "No. It is new. We built and tested every workflow ourselves in n8n 2.50.24, but no learner outside The Digital Muse has worked through it, and we have not tested n8n Cloud or Gmail. If you get stuck, write to us and we will help."
+    },
+    {
+      "q": "How is this different from Automation Blueprints?",
+      "a": "The Blueprints are nine finished workflows that you import and use. This course teaches you to build your own, and only here do you work with AI."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "n8n Course for Beginners: Build Five Automations, Two with AI",
+    "what": "n8n course for beginners: an AI automation course in which you build five workflows yourself.",
+    "description": "Learn n8n by building five automations: a weekly note, a form, invoice reminders, an AI sorter and an AI agent that asks you first. Book, videos, files."
+  }
+}
