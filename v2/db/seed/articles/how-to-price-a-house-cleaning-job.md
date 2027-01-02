@@ -67,7 +67,7 @@ Now ask for three local prices. If yours is higher, you have four honest choices
 
 1. Clean less for less money, and write down what is left out.
 2. Take homes that are closer together. Twenty minutes less travel is money.
-3. Show why you cost more: insurance, the same person each time, a checklist.
+3. Show why you cost more: insurance, the same person each time, a checklist. A clear, [consistent look](/journal/one-page-brand-guide/) helps too.
 4. Let that customer go.
 
 Working an extra hour without pay is also a choice, but it is not on the list.
