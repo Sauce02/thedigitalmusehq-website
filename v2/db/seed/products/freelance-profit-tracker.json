@@ -2,7 +2,7 @@
   "name": "Freelance Profit Tracker",
   "kind": "download",
   "collection": "business-entrepreneurship",
-  "status": "coming-soon",
+  "status": "live",
   "featured": false,
   "order": 6,
   "buyLabel": "Buy the tracker",
@@ -112,12 +112,12 @@
     }
   },
   "price": {
-    "usd": 12,
-    "ngn": 16800
+    "usd": 9,
+    "ngn": 12000
   },
   "checkout": {
     "provider": "Selar",
-    "url": ""
+    "url": "https://selar.com/8882770171"
   },
   "cover": {
     "src": "/images/products/profit-tracker-cover-900.webp",
