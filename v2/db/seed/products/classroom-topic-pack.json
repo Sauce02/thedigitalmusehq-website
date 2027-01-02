@@ -1,0 +1,205 @@
+{
+  "name": "Fractions That Match: Grade 4 Pack",
+  "kind": "download",
+  "collection": "learning-professional-development",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 15,
+  "buyLabel": "Get the pack",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Two weeks of equivalent fractions and comparing for Grade 4: ten lesson plans, 20 student pages, games, two checks and a fraction board.",
+  "overview": [
+    "Many children can say “times two, times two” and still believe that 6/8 is more than 3/4. This pack starts with the picture, and the rule comes from it. Children cut, fold, compare and explain before they calculate.",
+    "There are ten lessons of about 45 minutes for standards 4.NF.A.1 and 4.NF.A.2. Each one has a short plan, a page with some help, a page for children who work on their own, and an exit ticket. Two checks with the same plan show what has changed."
+  ],
+  "benefits": [
+    "Teach two weeks without looking for pages every evening",
+    "Give two levels to one class, with the same goal",
+    "Show every step on the screen with the fraction board",
+    "See after each lesson who needs another look",
+    "Compare check A and check B for each child",
+    "Use answer pages that look like the student pages"
+  ],
+  "forWho": [
+    "Teachers of Grade 4 in the US",
+    "Tutors and parents who teach at home and follow the Common Core",
+    "Teachers of Grade 5 whose class needs fractions again"
+  ],
+  "notFor": ["Classes that are ready to add and subtract fractions", "Anyone who needs a whole year of math"],
+  "included": [
+    {
+      "title": "Teacher guide (PDF)",
+      "detail": "Ten lesson plans with a start, something to show, something to do, and the mistake to watch for."
+    },
+    {
+      "title": "Student pages (20 pages, PDF)",
+      "detail": "Two for each lesson: with some help, and on your own."
+    },
+    {
+      "title": "Exit tickets and two checks (6 pages, PDF)",
+      "detail": "One question after each lesson. Check A before you start, check B at the end."
+    },
+    {
+      "title": "Fraction strips and 36 cards (6 pages, PDF)",
+      "detail": "Strips from halves to twelfths, and cards for three games."
+    },
+    {
+      "title": "Answers (24 pages, PDF)",
+      "detail": "Every student page and both checks again, with the answers in color."
+    },
+    {
+      "title": "Fraction board (works in the browser)",
+      "detail": "Shade, cut, put together, compare, and show both on a number line. Without the internet."
+    },
+    {
+      "title": "Class record (Excel)",
+      "detail": "For up to 30 children. It suggests which pages come next. With a filled example."
+    },
+    {
+      "title": "Walk-through video (1 min 10 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 62,
+    "files": 2,
+    "summary": "One ZIP download: PDF pages in US Letter, Excel, one page for the browser and a short video.",
+    "video": {
+      "src": "/videos/fractions-that-match-walk-through.mp4",
+      "poster": "/images/previews/fractions-that-match-video.webp",
+      "length": "1 min 10 s",
+      "size": "1.8 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Fractions That Match",
+          "text": "Ten lessons for Grade 4, standards 4.NF.A.1 and 4.NF.A.2."
+        },
+        {
+          "title": "One goal for each lesson",
+          "text": "Each page starts with a picture and a short sentence."
+        },
+        {
+          "title": "Two pages for each lesson",
+          "text": "With some help, or on your own. The goal is the same."
+        },
+        {
+          "title": "Show it on the screen",
+          "text": "Cut every part, put parts together, compare. Without the internet."
+        },
+        {
+          "title": "Strips and cards",
+          "text": "Cut them out once. Three games are in the guide."
+        },
+        {
+          "title": "All answers",
+          "text": "Each page again, with the answers in color."
+        },
+        {
+          "title": "See who needs what",
+          "text": "Two checks with the same plan. The record suggests the next step."
+        },
+        {
+          "title": "A plan for each lesson",
+          "text": "Start, show, do, and what to watch for."
+        },
+        {
+          "title": "Begin with check A",
+          "text": "It takes about 25 minutes. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 12,
+    "ngn": 16800
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/fractions-that-match-cover-900.webp",
+    "small": "/images/products/fractions-that-match-cover-480.webp",
+    "alt": "Cover of Fractions That Match: three rows of pages cut in 3, 6 and 12 parts, two thirds of each row dark",
+    "width": 900,
+    "height": 1273,
+    "ground": "gold"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/fractions-that-match-student-page.webp",
+      "alt": "Student page on equivalent fractions with bars, missing numbers and a sentence to finish",
+      "caption": "A page with some help"
+    },
+    {
+      "src": "/images/previews/fractions-that-match-board.webp",
+      "alt": "Fraction board on a screen with two bars that show four sixths",
+      "caption": "The fraction board"
+    },
+    {
+      "src": "/images/previews/fractions-that-match-cards.webp",
+      "alt": "Nine cards with fractions and bars",
+      "caption": "Cards for three games"
+    },
+    {
+      "src": "/images/previews/fractions-that-match-answers.webp",
+      "alt": "Answer page with the right answers circled and written in purple",
+      "caption": "Answer pages look like the student pages"
+    },
+    {
+      "src": "/images/previews/fractions-that-match-record.webp",
+      "alt": "Class record with points for nine questions and the next step for each child",
+      "caption": "The class record"
+    },
+    {
+      "src": "/images/previews/fractions-that-match-plans.webp",
+      "alt": "Lesson plans with start, show, do and what to watch for",
+      "caption": "Short plans for each lesson"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Which standards does it cover?",
+      "a": "4.NF.A.1, equivalent fractions, and 4.NF.A.2, comparing fractions. We use only the denominators that the Common Core names for Grade 4."
+    },
+    {
+      "q": "Has a teacher used it?",
+      "a": "Not yet. We calculated every answer twice with a program, but a practicing teacher has to read and try it before we start to sell it."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Ten lessons of about 45 minutes, and two checks. That is our estimate."
+    },
+    {
+      "q": "Can I use it for Grade 3 or Grade 5?",
+      "a": "Lessons 1 and 2 fit at the end of Grade 3. In Grade 5 it is useful as a repeat before adding fractions with different denominators."
+    },
+    {
+      "q": "May I share it with colleagues?",
+      "a": "You may print it for your own classes every year. A colleague needs their own copy. Write to us if the whole school wants to use it."
+    },
+    {
+      "q": "Which programs do I need?",
+      "a": "A PDF reader, a browser, and something that opens Excel files if you want the record. We tested the record in LibreOffice and the board in Chromium."
+    },
+    {
+      "q": "Does it print well in black and white?",
+      "a": "Yes, we chose light colors that turn into light gray. Try one page first."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Equivalent Fractions Grade 4: 10 Lessons and Worksheets",
+    "what": "Grade 4 equivalent fractions unit: lesson plans, worksheets, games and checks.",
+    "description": "Equivalent fractions for Grade 4: ten lesson plans, 20 worksheets on two levels, games, answer pages and two checks. For 4.NF.A.1 and 4.NF.A.2."
+  }
+}
