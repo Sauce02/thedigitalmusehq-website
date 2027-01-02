@@ -96,7 +96,7 @@
           "text": "Three letters, with sums that you can work out in a minute."
         },
         {
-          "title": "A reason for every clause of the five agreements",
+          "title": "A reason for every clause",
           "text": "And for some of them, what you can say if the client wants to change it."
         },
         {
@@ -152,7 +152,7 @@
     {
       "src": "/images/previews/client-agreements-guide.webp",
       "alt": "Guide page with a reason for each clause",
-      "caption": "A reason for every clause of the five agreements"
+      "caption": "A reason for every clause"
     }
   ],
   "faqs": [
@@ -178,7 +178,7 @@
     },
     {
       "q": "How is this different from the Freelance Client Kit?",
-      "a": "The Client Kit has one general agreement and papers for the whole client journey, for any country. This set has five agreements for certain kinds of work under one law, and a guide to every clause of the five agreements."
+      "a": "The Client Kit has one general agreement and papers for the whole client journey, for any country. This set has five agreements for certain kinds of work under one law, and a guide to every clause in them."
     },
     {
       "q": "How much interest can I ask for when a client pays late?",
@@ -196,6 +196,6 @@
   "seo": {
     "title": "Client Agreement Templates for England and Wales",
     "what": "Five client agreements for small businesses, with letters for late payment.",
-    "description": "Client agreement templates for England and Wales: coaching, design, web, retainer, consulting, a guide to every clause of the five agreements and a late payment calculator."
+    "description": "Client agreement templates for England and Wales: coaching, design, web, retainer, consulting, a guide to every clause and a late payment calculator."
   }
 }
