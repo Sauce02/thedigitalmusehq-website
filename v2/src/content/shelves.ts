@@ -31,7 +31,7 @@ Our guide to [Claude skills and prompts](/journal/claude-skills-or-prompts/) exp
 
 **Work that should run without you** is a job for the [Automation Blueprints](/products/automation-blueprints/), nine n8n workflows for a small service business. You need your own n8n account or server.
 
-**Using AI with other people's information?** [Stand-In](/products/stand-in/) hides names and numbers before you paste, and the [AI Ground Rules Kit](/products/ai-ground-rules-kit/) helps a small team agree what is allowed.
+**Using AI with other people's information?** [Stand-In](/products/stand-in/) finds and hides many names and numbers before you paste. No tool finds every one, so read the text before you send it. The [AI Ground Rules Kit](/products/ai-ground-rules-kit/) helps a small team agree what is allowed.
 
 **Planning your own day** needs no AI at all. The [Offline Life Planner](/products/offline-life-planner/) is one file for your computer. The [Low-Clutter Planner](/products/low-clutter-planner/) is twelve calm pages to print or fill in.`,
   },
@@ -88,7 +88,7 @@ For contracts, invoices and profit sheets for freelancers, see the [business she
 
 **Getting better at Excel?** [Excel Through Job Tasks](/products/excel-job-task-training/) gives you twelve messy files from an office and shows which cell is not right yet.
 
-**Studying for Microsoft's AI exam?** The [AB-730 Practice Questions](/products/ab-730-practice-questions/) explain every answer. They are our own questions, not real exam questions.
+**Studying for Microsoft's AI Business Professional exam?** The [AB-730 Practice Questions](/products/ab-730-practice-questions/) explain every answer. They are our own questions, not real exam questions.
 
 **Want to build automations?** [Automate Five Jobs](/products/automate-five-jobs/) teaches n8n from the beginning. If you only want finished workflows, the [Automation Blueprints](/products/automation-blueprints/) cost less.
 
