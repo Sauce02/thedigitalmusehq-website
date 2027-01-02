@@ -1,0 +1,189 @@
+{
+  "name": "Between Sessions: Therapy Worksheets",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 17,
+  "buyLabel": "Get the worksheets",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "22 CBT worksheets for licensed clinicians: fields to type in, a filled example for each, a note on when not to use it, and a packet maker.",
+  "overview": [
+    "A worksheet often fails for simple reasons. It is too full, the client does not know what to write, or it was the wrong sheet for that week. Each of these 22 sheets is one clear page with enough room to write by hand, and each one has a filled example.",
+    "The clinician guide has a short note for every sheet: what it is good for, when to take care, a sentence to begin with, and what often goes wrong. With the packet maker you choose the sheets for one client, add your practice and the right crisis line, and print."
+  ],
+  "benefits": [
+    "Find the right sheet by topic in a minute",
+    "Show the client an example before they begin",
+    "Know when a sheet is not a good idea",
+    "Print one packet with your practice on every page",
+    "Use your own crisis line, in any country",
+    "Send a PDF with fields, or write on paper"
+  ],
+  "forWho": [
+    "Licensed or registered therapists, counselors, psychologists and clinical social workers",
+    "Trainees who work with a supervisor",
+    "Clinicians who use CBT methods with adults"
+  ],
+  "notFor": ["Self-help without a clinician, or an emergency", "Work with children, or with trauma memories"],
+  "included": [
+    {
+      "title": "22 worksheets (PDF with fields)",
+      "detail": "In US Letter and A4. Planning, thoughts, activity, worry and fear, body and sleep, people, and the time after therapy."
+    },
+    {
+      "title": "22 filled examples (PDF)",
+      "detail": "The same sheets, filled in by an invented person."
+    },
+    {
+      "title": "Packet maker (works in the browser)",
+      "detail": "Choose sheets, change the order, add your practice and a crisis line, and print. It saves nothing and needs no internet."
+    },
+    {
+      "title": "Clinician guide (8 pages, PDF)",
+      "detail": "A note for each sheet, ideas for a start, and what research says about work between sessions."
+    },
+    {
+      "title": "Walk-through video (1 min 1 s)",
+      "detail": "With written captions and no sound."
+    }
+  ],
+  "format": {
+    "pages": 52,
+    "files": 3,
+    "summary": "One ZIP download: PDF files with fields to type in, one page for the browser and a short video.",
+    "video": {
+      "src": "/videos/between-sessions-walk-through.mp4",
+      "poster": "/images/previews/between-sessions-video.webp",
+      "length": "1 min 1 s",
+      "size": "1.9 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Between Sessions",
+          "text": "22 worksheets for clinicians and their adult clients."
+        },
+        {
+          "title": "One small thing each week",
+          "text": "A plan that is small enough, and room for what happened."
+        },
+        {
+          "title": "Clear pages",
+          "text": "Each sheet is one page, with space to write by hand."
+        },
+        {
+          "title": "Every sheet has an example",
+          "text": "Filled in by Jo, who is invented."
+        },
+        {
+          "title": "Fear, step by step",
+          "text": "A ladder, and a page for what you learned."
+        },
+        {
+          "title": "Make a packet",
+          "text": "Choose sheets, add your practice and a crisis line, and print."
+        },
+        {
+          "title": "A note for each sheet",
+          "text": "When to use it, when not, and how to begin."
+        },
+        {
+          "title": "Read the guide first",
+          "text": "It is for licensed clinicians. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 29,
+    "ngn": 40600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/between-sessions-cover-900.webp",
+    "small": "/images/products/between-sessions-cover-480.webp",
+    "alt": "Cover of Between Sessions: seven leaves along a path of seven days, on sage green",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/between-sessions-circle.webp",
+      "alt": "Worksheet with four boxes for thoughts, feelings, body and actions, filled in by Jo",
+      "caption": "How it fits together, filled in"
+    },
+    {
+      "src": "/images/previews/between-sessions-packet-maker.webp",
+      "alt": "Packet maker with a list of sheets and five pages of a packet",
+      "caption": "The packet maker"
+    },
+    {
+      "src": "/images/previews/between-sessions-ladder.webp",
+      "alt": "Worksheet with seven steps from a hard one to an easy one",
+      "caption": "My ladder"
+    },
+    {
+      "src": "/images/previews/between-sessions-week.webp",
+      "alt": "Week table with morning, midday, afternoon and evening",
+      "caption": "My week as it is"
+    },
+    {
+      "src": "/images/previews/between-sessions-sleep.webp",
+      "alt": "Sleep diary for seven days with an example",
+      "caption": "Sleep diary"
+    },
+    {
+      "src": "/images/previews/between-sessions-notes.webp",
+      "alt": "Short notes for clinicians about five worksheets",
+      "caption": "A note for each sheet"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Has a clinician checked the worksheets?",
+      "a": "Not yet. A licensed clinician has to read every sheet and every note before we start to sell them, and we will name them here if they agree."
+    },
+    {
+      "q": "Which methods do the worksheets use?",
+      "a": "Common methods of cognitive behavioral therapy: thought records, behavioral experiments, activity planning, graded exposure, problem solving and a sleep diary. No DBT and no trauma sheets."
+    },
+    {
+      "q": "May I give them to all my clients?",
+      "a": "Yes. One clinician may print or send them to their own clients as often as needed. Each colleague needs their own copy."
+    },
+    {
+      "q": "Is there a safety plan?",
+      "a": "No, on purpose. Please use the one of your service and your training."
+    },
+    {
+      "q": "Are they only for the US?",
+      "a": "The PDF files name 988, the crisis line in the US. For other countries, type your own line into the packet maker and print from there."
+    },
+    {
+      "q": "Does the packet maker store client data?",
+      "a": "No. It saves nothing and sends nothing. Please do not type the names of clients there."
+    },
+    {
+      "q": "Can clients fill them in on a phone?",
+      "a": "The PDF files have fields, but not every phone app supports them. We checked them with two PDF programs on a computer, and not yet in Adobe Acrobat or Apple Preview."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "CBT Therapy Worksheets for Clinicians: 22 Fillable PDFs",
+    "what": "CBT worksheets for licensed therapists, with filled examples and clinician notes.",
+    "description": "Therapy worksheets for licensed clinicians: 22 fillable CBT sheets with filled examples, notes on when to use each one, and a packet maker."
+  }
+}
