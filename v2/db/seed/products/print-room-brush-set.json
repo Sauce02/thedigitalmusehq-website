@@ -1,0 +1,210 @@
+{
+  "name": "Print Room Brush and Texture Set",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 22,
+  "buyLabel": "Buy the set",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "40 brushes, 24 seamless textures and six palettes for digital drawings that look carved, rolled and pressed.",
+  "overview": [
+    "Most drawings on a tablet look too clean. Prints do not: the roller leaves gaps, the blade leaves marks, and no two colours fit exactly. This set gives you those faults, one at a time.",
+    "It is small on purpose. Five families with eight brushes each, all different enough that you will know them by name after a week. The guide shows a whole print in four layers."
+  ],
+  "benefits": [
+    "Give a flat colour the skin of real ink",
+    "Carve with a brush instead of an eraser",
+    "Shade with dots, hatching and wax",
+    "Put your picture on paper, kraft or newsprint",
+    "Use the textures in any program that opens PNG pictures",
+    "Sell what you make, without a limit"
+  ],
+  "forWho": [
+    "Illustrators who like lino, woodcut and screen prints",
+    "Makers of cards, posters, patterns and packaging",
+    "Beginners who want few brushes and a clear first picture"
+  ],
+  "notFor": [
+    "People who look for watercolour or oil brushes. There are none here.",
+    "Anyone who needs a ready-made .brushset file. Procreate reads the Photoshop file (.abr), or you build the brush from the pictures."
+  ],
+  "included": [
+    {
+      "title": "40 brushes (.abr)",
+      "detail": "All in one file, and in five files by family: rollers, cut lines, chalk and wax, dry brushes, grain and dots."
+    },
+    {
+      "title": "The same 40 for GIMP and Krita (.gbr)",
+      "detail": "Single files with names."
+    },
+    {
+      "title": "40 brush shapes and 5 grains (PNG)",
+      "detail": "To build or repair a brush in any program that lets you import a shape."
+    },
+    {
+      "title": "24 textures (PNG, 2,048 pixels)",
+      "detail": "Paper, ink, wood and lino, dots and lines. They repeat without a seam."
+    },
+    {
+      "title": "Six palettes",
+      "detail": "Six colours each, as .ase, .gpl and picture."
+    },
+    {
+      "title": "Three example prints",
+      "detail": "Made only with this set."
+    },
+    {
+      "title": "Guide (PDF) and walk-through video (1 min 19 s)",
+      "detail": "How to load the brushes, all strokes at a glance, and a print in four layers. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: brushes (ABR, GBR), shapes and textures (PNG), palettes (ASE, GPL, PNG), examples (JPG), a guide (PDF) and a walk-through video (MP4).",
+    "video": {
+      "src": "/videos/print-room-walk-through.mp4",
+      "poster": "/images/previews/print-room-video.webp",
+      "length": "1 min 19 s",
+      "size": "4.6 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Print Room",
+          "text": "40 brushes and 24 textures for drawings that look carved, rolled and pressed."
+        },
+        {
+          "title": "Rollers",
+          "text": "Full, tired, and the last of the ink."
+        },
+        {
+          "title": "Cut lines",
+          "text": "Draw with them, or use them as an eraser."
+        },
+        {
+          "title": "Chalk and wax",
+          "text": "The grain stays on the paper."
+        },
+        {
+          "title": "Dry brushes",
+          "text": "Hair, sponge and rag."
+        },
+        {
+          "title": "Dots and dust",
+          "text": "Mostly stamps. Tap, do not draw."
+        },
+        {
+          "title": "24 textures",
+          "text": "Paper, ink, wood and dots. They repeat without a seam."
+        },
+        {
+          "title": "A print: the background",
+          "text": "Pink, rubbed on by hand. The lemons stay empty."
+        },
+        {
+          "title": "Second ink",
+          "text": "Yellow, moved by a few pixels. That is the thin white line."
+        },
+        {
+          "title": "Third ink",
+          "text": "Green leaves. The veins are cut out."
+        },
+        {
+          "title": "Last ink",
+          "text": "Orange, for shade and skin. Done."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open the guide, and load the brushes. Questions? support@thedigitalmusehq.com"
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 15,
+    "ngn": 21000
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/print-room-cover-900.webp",
+    "small": "/images/products/print-room-cover-480.webp",
+    "alt": "Cover of Print Room: a printed picture of a moon over blue hills and a small boat",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/print-room-rollers.webp",
+      "alt": "Strokes of eight ink roller brushes with gaps and worn edges",
+      "caption": "Rollers"
+    },
+    {
+      "src": "/images/previews/print-room-cuts.webp",
+      "alt": "Strokes of eight brushes like lino and woodcut lines",
+      "caption": "Cut lines"
+    },
+    {
+      "src": "/images/previews/print-room-chalk.webp",
+      "alt": "Strokes of eight chalk, pencil and wax crayon brushes",
+      "caption": "Chalk and wax"
+    },
+    {
+      "src": "/images/previews/print-room-textures.webp",
+      "alt": "Overview of 24 seamless textures with paper, ink, wood, lino and halftone dots",
+      "caption": "All 24 textures"
+    },
+    {
+      "src": "/images/previews/print-room-steps.webp",
+      "alt": "A print of two lemons built up in four layers of ink",
+      "caption": "A print in four layers"
+    },
+    {
+      "src": "/images/previews/print-room-jug.webp",
+      "alt": "Example print of a blue jug with pink flowers on a red table",
+      "caption": "One of three examples"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "Do the brushes work in Procreate?",
+      "a": "Procreate’s handbook says that it imports Photoshop brushes (.abr), and this is such a file. We have not opened it on an iPad ourselves. The set also has every shape and grain as a picture, which you can import in the Brush Studio."
+    },
+    {
+      "q": "Do they work in Photoshop?",
+      "a": "They are written for Photoshop’s brush format, with spacing, pen pressure and grain. We checked the files with other software that reads this format, and not in Photoshop itself."
+    },
+    {
+      "q": "Which programs did you test?",
+      "a": "GIMP 2.10, where all 40 brushes load and paint, and Krita 5.2, which finds all 40 tips. If the files do not open in your version, write to us within 14 days and you get your money back."
+    },
+    {
+      "q": "May I sell pictures that I make with them?",
+      "a": "Yes: prints, books, patterns, packaging and client work, without a limit and without naming us. You may not pass on the brushes and textures themselves."
+    },
+    {
+      "q": "Are the textures seamless?",
+      "a": "Yes. All 24 repeat in both directions, and we checked every edge."
+    },
+    {
+      "q": "Were the brushes copied or scanned?",
+      "a": "No. Every tip and texture was made by us from calculated noise and drawn shapes. So were the example prints, which a program put together from this set."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Lino and Print Texture Brushes, Seamless Paper Textures",
+    "what": "A set of 40 print texture brushes and 24 seamless textures for digital drawing: lino, rollers, chalk, halftone and paper.",
+    "description": "40 print texture brushes and 24 seamless textures: lino cuts, ink rollers, chalk, halftone and paper, as ABR, GBR and PNG files. With palettes and a guide."
+  }
+}
