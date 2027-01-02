@@ -1,0 +1,210 @@
+{
+  "name": "Small Business Brand Kit",
+  "kind": "download",
+  "collection": "templates-digital-tools",
+  "status": "coming-soon",
+  "featured": false,
+  "order": 30,
+  "buyLabel": "Buy the brand kit",
+  "tagline": "Think better. Work smarter. Build more.",
+  "short": "Type your business name and leave with a logo, colours, fonts, posts, cards and a brand guide. One file, no subscription, no internet needed.",
+  "overview": [
+    "The kit is a small program in one file. Type your name, begin with the trade nearest to yours, and change the mark, the type and the colours until it looks like you. A box at the top tells you when a colour cannot be read.",
+    "Then one button saves 69 files: logos as SVG, PNG and PDF, posts in three shapes, a business card for the printer, a letter in Word, an email signature and your settings for next time."
+  ],
+  "benefits": [
+    "Make a logo today, in five layouts and three versions",
+    "Choose colours that people can read",
+    "Send a printer, a web designer or a marketplace the right file",
+    "Make the next post in your own look in a minute",
+    "Write down how you sound, with an example",
+    "Print a four-page guide for everyone who works with you"
+  ],
+  "forWho": [
+    "New and small businesses without a designer",
+    "Freelancers and makers who have a name and no look",
+    "Shops whose logo exists only as a blurry picture"
+  ],
+  "notFor": [
+    "Anyone who wants to register a logo as a trade mark. Every buyer can use the same twelve shapes, so ask a designer and a lawyer.",
+    "Anyone who needs a drawn symbol, such as a portrait or an animal."
+  ],
+  "included": [
+    {
+      "title": "Brand Kit Maker (one file for your browser)",
+      "detail": "Twelve starting points, twelve marks, ten font pairs, twelve colour sets or your own, four layouts."
+    },
+    {
+      "title": "What it saves for you (69 files)",
+      "detail": "Logos in SVG, PNG and PDF, posts and stories, banners, icons, business card with bleed, letter (Word), email signature, colour list."
+    },
+    {
+      "title": "Brand guide (4 pages, print or PDF)",
+      "detail": "Logo, colours with readable pairs, type and voice, filled in by the maker."
+    },
+    {
+      "title": "19 open font families",
+      "detail": "For your documents. Each comes with its licence, and business use is allowed."
+    },
+    {
+      "title": "Finished example",
+      "detail": "The whole kit of an invented bakery."
+    },
+    {
+      "title": "Guide (PDF) and walk-through video (1 min 32 s)",
+      "detail": "Which file goes where, and what to check before you print. The video has written captions and no sound."
+    }
+  ],
+  "format": {
+    "summary": "One ZIP download: the maker (HTML), fonts, a finished example, a guide (PDF) and a walk-through video (MP4).",
+    "video": {
+      "src": "/videos/brand-kit-walk-through.mp4",
+      "poster": "/images/previews/brand-kit-video.webp",
+      "length": "1 min 32 s",
+      "size": "2.3 MB",
+      "uploaded": "2027-01-02",
+      "captions": [
+        {
+          "title": "Small Business Brand Kit",
+          "text": "From your name to a finished brand, in one file."
+        },
+        {
+          "title": "Type your name",
+          "text": "And a short line that says what you do."
+        },
+        {
+          "title": "Begin near your trade",
+          "text": "Twelve starting points set the colours, the type and a mark."
+        },
+        {
+          "title": "Try another mark",
+          "text": "Twelve shapes, four layouts. Your initial is cut out of the shape."
+        },
+        {
+          "title": "And another font",
+          "text": "Ten pairs, shown with your own name."
+        },
+        {
+          "title": "It tells you what cannot be read",
+          "text": "Grey on yellow? The box at the top says what to change."
+        },
+        {
+          "title": "Twelve colour sets that work",
+          "text": "Or your own five colours, checked at once."
+        },
+        {
+          "title": "Decide how you sound",
+          "text": "One rule, three words, and two sentences."
+        },
+        {
+          "title": "Make the next post",
+          "text": "Change the words, choose a look, save the picture."
+        },
+        {
+          "title": "Print your guide",
+          "text": "Four pages for everyone who works with you."
+        },
+        {
+          "title": "Press one button",
+          "text": "Logos, posts, cards, a letter, an email signature: 69 files."
+        },
+        {
+          "title": "Your turn",
+          "text": "Open Brand-Kit-Maker.html. It works without the internet, and nothing leaves your computer."
+        }
+      ]
+    },
+    "delivery": "Instant download link by email after payment."
+  },
+  "price": {
+    "usd": 29,
+    "ngn": 40600
+  },
+  "checkout": {
+    "provider": "Selar",
+    "url": ""
+  },
+  "cover": {
+    "src": "/images/products/brand-kit-cover-900.webp",
+    "small": "/images/products/brand-kit-cover-480.webp",
+    "alt": "Cover of the Small Business Brand Kit: nine simple logo marks on coloured tiles",
+    "width": 900,
+    "height": 1273,
+    "ground": "sage"
+  },
+  "previews": [
+    {
+      "src": "/images/previews/brand-kit-maker.webp",
+      "alt": "Brand kit maker with colour sets on the left and a finished logo, badge and post on the right",
+      "caption": "The maker, with colour sets"
+    },
+    {
+      "src": "/images/previews/brand-kit-start.webp",
+      "alt": "List of twelve starting points by trade beside a logo for a cleaning business",
+      "caption": "Begin with the nearest trade"
+    },
+    {
+      "src": "/images/previews/brand-kit-warn.webp",
+      "alt": "Brand kit maker warning that grey text on yellow cannot be read",
+      "caption": "It says which colours cannot be read"
+    },
+    {
+      "src": "/images/previews/brand-kit-guide.webp",
+      "alt": "Brand guide page with four versions of a bakery logo and three rules",
+      "caption": "Brand guide: the logo page"
+    },
+    {
+      "src": "/images/previews/brand-kit-colour.webp",
+      "alt": "Brand guide page with five colours, readable pairs and two fonts",
+      "caption": "Brand guide: colour and type"
+    },
+    {
+      "src": "/images/previews/brand-kit-post.webp",
+      "alt": "Post, business card and voice sample made with the brand kit",
+      "caption": "Posts, card and voice"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "How do I receive it?",
+      "a": "After payment you get an email with your download link. The download is one ZIP file."
+    },
+    {
+      "q": "What is a brand kit?",
+      "a": "The few things that make a business look the same everywhere: logo, colours, fonts, and a way of writing, with the files that people will ask you for."
+    },
+    {
+      "q": "Is this a logo template or a logo maker?",
+      "a": "A maker. You do not edit a file in a design program. You type, choose, and save your own logo."
+    },
+    {
+      "q": "Will another business have the same logo?",
+      "a": "The twelve shapes are shared by all buyers. Your name, initial, font and colours make the whole different, but a similar one can exist. That is also why we do not recommend it for a trade mark."
+    },
+    {
+      "q": "Do I need the internet or an account?",
+      "a": "No. The maker runs in your browser on your own computer, and nothing you type is sent anywhere. We tested it in Chromium, which Chrome and Edge are built on, and not in Safari or Firefox."
+    },
+    {
+      "q": "May I use the fonts in my business?",
+      "a": "Yes. All 19 families have the SIL Open Font License, which allows use in logos, print and websites. Only selling the font files by themselves is not allowed."
+    },
+    {
+      "q": "Can I use it for clients?",
+      "a": "For your own businesses, as often as you like. For clients, please buy one copy for each client."
+    },
+    {
+      "q": "Can I change my logo later?",
+      "a": "Yes. Save your settings file, open it again at any time, change something, and save a new kit."
+    },
+    {
+      "q": "Can I get a refund?",
+      "a": "Yes. You can ask for a refund within 14 days of purchase. See the refund policy for details."
+    }
+  ],
+  "seo": {
+    "title": "Small Business Brand Kit: Logo, Colours, Fonts and Guide",
+    "what": "A small business branding kit that makes your logo, colours, posts, cards and brand guide from your name.",
+    "description": "Brand kit for small business: type your name, get a logo in SVG, PNG and PDF, colours, fonts, posts, cards and a brand guide. One price, works offline."
+  }
+}
