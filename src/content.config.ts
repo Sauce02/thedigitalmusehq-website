@@ -20,7 +20,7 @@ const products = defineCollection({
     forWho: z.array(z.string()),
     notFor: z.array(z.string()).default([]),
     included: z.array(z.object({ title: z.string(), detail: z.string() })),
-    format: z.object({ summary: z.string(), pages: z.number().optional(), files: z.number().optional(), delivery: z.string() }),
+    format: z.object({ summary: z.string(), pages: z.number().optional(), files: z.number().optional(), fileTypes: z.string().default('Word and Excel'), delivery: z.string() }),
     price: z.object({ usd: z.number().nullable(), ngn: z.number().nullable() }),
     checkout: z.object({ provider: z.string(), url: z.string() }),
     // back = colour of the 3D book's back and spine; stage = backdrop behind the book (use a light one for dark covers).

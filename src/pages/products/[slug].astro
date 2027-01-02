@@ -41,7 +41,7 @@ if (isBuyable(p) && d.price.usd !== null) {
         <p class="lede">{d.short}</p>
         <dl class="facts">
           {d.format.pages && <div><dt>Book</dt><dd>{d.format.pages}-page PDF</dd></div>}
-          {d.format.files && <div><dt>Editable files</dt><dd>{d.format.files} Word and Excel files</dd></div>}
+          {d.format.files && <div><dt>Editable files</dt><dd>{d.format.files} {d.format.fileTypes} files</dd></div>}
           <div><dt>Delivery</dt><dd>{d.format.delivery}</dd></div>
           <div><dt>Refunds</dt><dd>Within 14 days, see the <a href="/refund-policy/">refund policy</a></dd></div>
         </dl>
