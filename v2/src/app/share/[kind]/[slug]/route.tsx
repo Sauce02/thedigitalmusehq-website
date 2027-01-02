@@ -1,3 +1,4 @@
+import { STILL } from '@/lib/still';
 import { getCloudflareContext } from '@opennextjs/cloudflare';
 import { ImageResponse } from 'next/og';
 import { categories, product } from '@/lib/catalog';
@@ -100,8 +101,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ kind: st
   const key = [title, line, bg, art?.length].join('|'),
     had = drawn.get(key);
   if (had) return png(had);
-  // Drawing takes about 70 ms of work, so one place cannot ask for it without end.
-  if (!(await allow('share', await clientIp(), 60, 600)))
+  // Drawing takes about 70 ms of work, so one place cannot ask for it without end. The static build asks for all of them once.
+  if (!STILL && !(await allow('share', await clientIp(), 60, 600)))
     return new Response('Too many requests', { status: 429, headers: { 'retry-after': '600' } });
   const long = title.length > 44,
     size = art ? (long ? 58 : 72) : long ? 80 : 104;

@@ -483,6 +483,14 @@
     font-size: 0.95rem;
     line-height: 1.55;
   }
+  /* Words to copy: an email, a rule, an answer. */
+  .prose blockquote {
+    padding: 1rem 1.25rem;
+    background: var(--color-sunk);
+  }
+  .prose blockquote > * + * {
+    margin-top: 0.8em;
+  }
   .prose li + li {
     margin-top: 0.5em;
   }

@@ -67,6 +67,8 @@ A low rate does not always mean a bad client. Try these in order.
 
 It gives a reason, a date and a choice. Send it at least a month ahead, and check your contract for a notice period first.
 
+For a new request, go through [six questions before you say yes](/journal/should-i-take-this-freelance-job/).
+
 ## Sources
 
 - [Upwork Support, Learn about the Freelancer Service Fee](https://support.upwork.com/hc/en-us/articles/211062538-Learn-about-the-Freelancer-Service-Fee), read in January 2027. Platform fees change, so check yours.
